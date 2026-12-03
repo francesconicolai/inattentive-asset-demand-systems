@@ -1,0 +1,919 @@
+\documentclass[11pt,twoside]{article}
+\usepackage{chadstyle, bbm, graphicx, booktabs, longtable, afterpage, subcaption, float, amsmath, amssymb, amsthm, mathtools, bm, array}
+\usepackage[section]{placeins}
+\usepackage{adjustbox}
+\usepackage{enumitem}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{cmap}
+
+% Float placement tuned for JF exhibit density
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+% Math operators and macros
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\diag}{diag}
+\providecommand{\E}{\mathbb{E}}
+\renewcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\sym}[1]{\rlap{$^{#1}$}}
+
+% =============================================================================
+% DRAFTING SKELETON TOGGLE
+% Keep \outlinetrue while writing; switch to \outlinefalse to hide all prompts.
+% =============================================================================
+\newif\ifoutline
+\outlinefalse
+
+\newcommand{\para}[2]{%
+  \ifoutline
+  \par\smallskip\noindent
+  {\small\setstretch{1.15}\sloppy\textbf{\color{ChadBlue}[#1]}~#2\par}\smallskip
+  \fi
+}
+
+\newcommand{\abspoint}[2]{%
+  \ifoutline
+  \par\noindent{\footnotesize\textbf{\color{ChadBlue}[#1]}\enspace #2\par}\vspace{3pt}
+  \fi
+}
+
+\hypersetup{
+  pdftitle={Inattentive Asset Demand Systems},
+  pdfauthor={Francesco Nicolai and Simona Risteska},
+  pdfsubject={Asset demand systems; limited consideration; investor inattention; Slutsky symmetry; market inelasticity},
+  pdfkeywords={asset demand systems, consideration sets, limited attention, Slutsky symmetry, institutional investors, market inelasticity}
+}
+
+\runningheads{Nicolai and Risteska}{Inattentive Asset Demand Systems}
+\setlength{\headheight}{14.5pt}
+
+\begin{document}
+
+% =============================================================================
+% TITLE PAGE
+% =============================================================================
+\begin{spacing}{0.9}
+\begin{titlepage}
+\title{Inattentive Asset Demand Systems}
+\author{%
+  \large Francesco Nicolai\\[-2pt]
+  \normalsize BI Norwegian Business School
+  \and
+  \large Simona Risteska\\[-2pt]
+  \normalsize Warwick Business School}
+\date{\small December, 2026}
+\maketitle
+\thispagestyle{empty}
+
+\vspace{-0.25in}
+\begin{abstract}
+Institutional portfolios are sparse. Standard asset-demand systems treat zero weights as the result of full-consideration short-sale constraints. We devise model-free tests based on the symmetry of cross-price elasticities and on replacement purchases after delistings of vanishingly small positions to evaluate workhorse portfolio choice models. We reject standard full-consideration models and show that a two-stage limited-attention model fits mutual fund and 13F holdings data. The estimated model solves two puzzles in the demand-based asset pricing literature, eliminating apparent upward-sloping demand and extreme implied switching costs. We document limited attention across most institutional investors, except arbitrageurs. Using the estimated model, we show how shocks affect investors' consideration across horizons and decompose the index inclusion premium into a part explained by increased attention and a residual due to exogenous supply.
+
+\par\medskip\noindent\keywords{asset demand systems, consideration sets, limited attention, Slutsky symmetry, institutional investors, market inelasticity.}
+\par\smallskip\noindent\JEL{G11, G12, G14, G23, D83, C35.}
+\end{abstract}
+\end{titlepage}
+\end{spacing}
+
+\onehalfspacing
+
+% =============================================================================
+% SECTION 1: INTRODUCTION
+% =============================================================================
+\section{Introduction}\label{sec:intro}
+The typical active US equity mutual fund holds roughly $70$ stocks and assigns zero weights to more than $3{,}200$ listed equities. In any given quarter it exits only $12\%$ of those positions. Workhorse asset-demand systems \citep{KY19} implicitly assume that zero weights represent corner solutions of no short-sale constraints problems. This forces preferences and trading cost parameters to explain portfolio sparsity, stock selection at the extensive margin and persistence. Yet a manager might hold fewer positions because she has a hard cap on the number of open positions, or because she never considered investing in a certain asset, while leaving existing positions untouched because of lack of attention. To separate these explanations, we first derive testable cross-substitution and stock-deletion restrictions for full-consideration portfolios, and reject those benchmarks in model-free tests using related stock exits and a comprehensive panel of delistings after all-cash mergers. Based on these rejections we estimate a two-stage model of inattentive asset demand in which active mutual fund managers review $13.6\%$ of existing holdings and screen $10.4\%$ of peer stocks with zero weights to fill $K_f$ portfolio slots with the most attractive stocks they examine, before sizing those chosen positions according to downward-sloping logit demand. When we account for Stage-1 inattention, we are able to exclude apparent upward-sloping demand anomalies. We also show that implied switching costs are lower than if they are naively estimated, even statistically indistinguishable from zero. We also show that short term multipliers are lower than the ones that are usually estimated, because they conflate the effect that shocks have directly on prices and on changes in attention.
+
+When standard demand-based models treat zero weights as corner solutions due to short-sale constraints, two empirical puzzles arise. In the cross section, unconstrained single-stage estimates that pool zero and non-zero positions frequently imply upward-sloping demand curves \citep{vBDO25}, which happens across $67.6\%$ of mutual-fund-family assets and more than half of active mutual fund styles in our sample. Researchers often constrain demands to be downward sloping to avoid this problem. On the other hand, we show that limited attention can deal with this puzzle. Higher prices raise a firm's market capitalisation and, at the same time, its visibility, making it more likely that it is considered by investors in Stage~1 even when, conditional on consideration, managers display downward-sloping intensive demands in Stage~2. A single-stage demand system conflates these two margins and attributes large-cap visibility to low elasticity. The second puzzle appears over time when dynamic full-consideration models have to confront low turnover. If a manager is assumed to consider and re-evaluate every positive- and zero-weight stock all the time, matching the low measured turnover requires extremely high switching costs. We show that to be consistent with the behaviour of active mutual funds, incumbent stocks need to have $535$- to $989$-fold higher odds of being held than otherwise identical zero-weight stocks. Once visibility characteristics are included, even assuming these large switching costs leads to the contradiction that more attractive stocks, according to measurable characteristics, are less likely to be owned.
+
+To discriminate between these competing explanations, we start by establishing in Section~\ref{sec:benchmarks} what full-consideration models of portfolio choice imply. For the standard workhorse models of portfolio choice (expected utility, mean-variance, and \citet{EZ89} recursive utility), compensated cross-price responses are symmetric; moreover, losing a vanishingly small position should trigger no replacement purchase. We show in Section~\ref{sec:prop2} that in a model with conditional logit weights, as in \citet{KY19}, and a hard limit on the number of nonzero positions with full consideration, cross-price symmetry is maintained, but a delisting of a held stock leads to a discrete replacement even when the weight in the delisted stock is vanishingly small. On the other hand, cross-price and stock-removal responses become asymmetric under limited attention, when shocks affect the consideration set of investors. In Section~\ref{sec:id} we extend the nonparametric discrete-choice identification of \citet{AA21} from small single-product menus to institutional portfolios to derive structural and model-free predictions of limited-attention models. We show that because investors hold dozens of positions out of a large cross-section of potential stocks, idiosyncratic shocks average out, leading to a single desirability threshold for stock selection at the extensive margin that keeps estimation tractable. We also take advantage of all-cash takeover delisting episodes to improve the identification of extensive-margin quantities, while we rely on standard asset-demand system techniques to identify intensive-margin demand parameters conditional on the first-stage choice.
+
+
+Before imposing any parametric structure, we test these theoretical predictions directly in Section~\ref{sec:rf} on active US equity mutual funds. Normally, the decision to exit a stock with positive weight shows no sensitivity to the average attractiveness of unheld stocks among those owned by funds in the same Lipper style category. On the other hand, managers appear to monitor roughly the top $20\%$ to $25\%$ of unheld peer stocks and ignore the remaining three-quarters. All-cash merger-induced delistings of tiny positions at or below $10$ basis points trigger $0.959$ replacement purchases, ruling out short-sale corners and slack per-stock monitoring costs in favour of binding portfolio slots. Losing an atypical peripheral stock redirects new purchases asymmetrically into stocks near the centre of the fund's style ($4.654$ basis points per unheld core stock, compared with $0.476$ basis points into peripheral stocks when a core holding is deleted), while continuing positions scale proportionally without tilting toward either group.
+
+We then proceed to estimate the two-stage model in Section~\ref{sec:struct} using active US mutual fund holdings and, separately, 13F investors' holdings. We show that, in the second stage, running the exact same instrumented portfolio-weight specification with and without zero holdings eliminates apparent upward-sloping demand across every active mutual fund style and across every 13F investor group. The bias that arises from estimating demands in one stage lines up almost perfectly with how market capitalisation predicts portfolio inclusion. Differencing consideration sets out using lagged as well as contemporaneous extensive-margin decisions, as suggested by \citet{CGI21}, leaves estimated elasticities virtually the same, ruling out contemporaneous entry selection. We then plug second-stage estimates into the first stage and evaluate various consideration models based on their out-of-sample performance. Our proposed attention model improves forecast accuracy even relative to parameter-matched full-consideration specifications and restores a positive weight on stock attractiveness. Modelling attention margins cuts implied switching costs by $81\%$, making them statistically indistinguishable from zero, including when we allow attention to load directly on stock attractiveness \citep{BMT21} or include IBES analyst coverage as a control. We perform the same estimation on 13F holdings, and show that the two-stage attention model also improves out-of-sample forecasts in every group of investors and cuts implied switching costs by $61\%$ to $94\%$ among banks, insurers, investment advisors, mutual fund families, and pension funds, rendering them statistically zero for advisors and pensions. We do not impose any prior restrictions on parameters, yet our estimator recovers near-full attention ($98.6\%$ of unheld universe stocks are actively screened and $81.7\%$ of existing positions are reviewed quarterly) for the other-institutions group that includes hedge funds and high-turnover investors, matching raw turnover patterns both across institutional classes and within active mutual funds.
+
+Finally, in Section~\ref{sec:cf} we aggregate our estimates from 13F institutional holdings to study how limited attention affects equilibrium prices. We run two counterfactuals, studying the effect of a hypothetical index addition and tracing the effect of limited attention on demand at different horizons. Around S\&P~500 index additions, a pure visibility shock with no fundamental news and no passive demand leaves prices unchanged by construction under full consideration. In our two-stage model, an index addition leads to an increase in visibility, which raises equilibrium prices by $0.94\%$ to $4.72\%$; these figures are comparable to the $5.45\%$ announcement return documented by \citet{CNS04}. When we combine a $5\%$ forced passive purchase with the jump in visibility, we show that the increase in attention in the first stage accounts for $37.1\%$ of the total price increase. We therefore argue that standard index event studies misattribute more than a third of short-run inclusion returns to intensive price inelasticity. We then study the decomposition of elasticities at different horizons in Section~\ref{sec:cf2}. When we separate second-stage intensive-margin decisions from attention in the first stage, we show that the median one-quarter individual-stock price multiplier is lower ($1.61$), more than a third below the $2.47$ implied by a single-stage demand model. This is because existing holders absorb short-run shocks at the intensive margin. As time goes on, sleeping managers wake up and higher market capitalisation leads to more attention; more investors include the stock in their consideration set and the multiplier reaches $2.09$ at one year and $3.04$ in the long run. Near-fully attentive other institutions have flat multipliers ($1.39$ at one quarter versus $1.48$ in the long run). The upward-sloping multiplier profile across horizons reconciles why cross-sectional demand systems \citep{KY19, HHL25} estimate larger stock-level multipliers than short-run event studies \citep{CHL15}, and implies that the shift from active to passive investing removes more short-run price-stabilising capacity than one-stage models suggest.
+
+\subsection{Related literature}\label{sec:lit}
+
+Our paper contributes to three strands of literature. First, we build on the demand-system approach to asset pricing \citep{KY19}.\footnote{The portfolio-balance tradition goes back to \citet{BT68}, \citet{Tob69}, \citet{Fri77}, and \citet{BBST80}. Recent demand-system applications span equities, bonds, and international markets, including \citet{KY20}, \citet{GK21}, \citet{KKNY21}, \citet{JRZ24}, \citet{KRY24}, \citet{DKL25}, \citet{HHL25}, \citet{vBDO25}, \citet{BSSS26}, \citet{CD26}, and \citet{Graves26}.} \citet{KY19} already justify including zero weights in the estimation following \citet{ST06}. \citet{vBDO25} critique papers in this literature because they exogenously impose downward-sloping demand curves, even though many unconstrained solutions lead to upward-sloping demands. We contribute by showing that extensive-margin visibility bias explains why pooling zeros makes single-stage demand upward-sloping, providing an attention-based mechanism complementary to dynamic instrument confounding \citep{vBDO25} and short-sale belief censoring \citep{Graves26}. Separating Stage-1 attention from Stage-2 conditional logit weight scaling (whose intensive-margin IIA is documented in \citealp{NR26}) yields an increasing term structure of individual-stock price multipliers across horizons, which reconciles why cross-sectional demand systems \citep{KY19, HHL25} estimate larger stock-level multipliers than short-run index event studies \citep{CHL15}.
+
+Second, we connect to the almost forgotten literature that tries to estimate uncompensated Slutsky demand elasticities for assets. \citet{BG68}, \citet{Fis72}, \citet{Epps75}, and \citet{Ste98} derive asset Slutsky matrices under smooth unconstrained portfolio choice, which we extend using variational sensitivity \citep{Rob80} to recursive preferences, short-sale constraints, and hard caps on the number of assets. Following \citet{BT68}, a vast empirical literature in the 1970s and 1980s tested cross-return symmetry across aggregate financial asset classes \citep{Par70, BMR80, Rol83, Fra85, Cou88, ACKK90, BC91}, repeatedly rejecting static symmetry except when cross-asset effects were indistinguishable from zero \citep{Rol83} while finding that dynamic adjustment terms softened static rejections \citep{BMR80, BC91}. Most of these tests relied on aggregate holdings, since modern micro holdings were not available at the time. To the best of our knowledge, we are the first to bring symmetry tests to security-level institutional holdings, and devise model-free and structural tests of limited attention in the context of asset demand systems. In particular, as far as we are aware, we are the first to provide a direct microfoundation inattentive asset demand systems. Our two-stage model also links concentrated institutional holdings and investor recognition \citep{Mer87, BS03, BO08, PW08, VNV10, KVNV16} and infrequent portfolio review \citep{AEP07, AGL12, AEP13} directly to equilibrium asset pricing, quantifying the visibility channel alongside forced passive demand in index-addition studies \citep{Shl86, DMOY03, CNS04, CHL15, PS23}.
+
+Third, we port methods used in industrial organisation for the detection and identification of consideration-set identification to finance. \citet{Honka14} and \citet{AA21} separate search, switching costs, and limited consideration in unit discrete choice over small consumer menus. To the best of our knowledge, we are the first to generalise cross-derivative attention identification to continuous-plus-discrete portfolios, and resolve the combinatorial problem inherent in the consideration set literature by relying on a large cross section of assets. Institutional equity data also provide clean empirical realisations of three econometric identification strategies for our problem. All-cash acquisitions supply exogenous menu removals at finite prices in the spirit of \citet{MM14} and \citet{CMMS20}; predetermined lagged holding sets implement the panel sufficient-set estimator of \citet{CGI21} to rule out contemporaneous entry selection in Stage~2; and fund-by-stock fixed effects, preference-dependent consideration \citep{BMT21}, and excluded IBES analyst-coverage shifters address unobserved taste heterogeneity \citep{BCMT21}.
+
+% =============================================================================
+% SECTION 2: BENCHMARK FULL-CONSIDERATION ASSET-DEMAND MODELS
+% =============================================================================
+\section{Full-Consideration Asset-Demand Benchmarks}\label{sec:benchmarks}
+
+An investor $f$ with wealth $W_f > 0$ chooses nonnegative share quantities $n_f = (n_{f1}, \dots, n_{fJ})' \in \R_+^J$ across $J$ risky assets with current prices $p = (p_1, \dots, p_J)' \in \R_{++}^J$, and places the rest $b_f = W_f - p'n_f$ in a risk-free asset paying gross return $R_f > 0$ with unit price $p_0 = 1$. Let $\tilde{X} = (p' + D')/R_f$ denote discounted next-period gross payoffs, $y = \tilde{X} - p$ discounted excess dollar payoffs per share, and $e_f$ discounted background income (or flows). Discounted terminal wealth, portfolio weights, and the active holding set are
+\begin{equation}\label{eq:wealth_def}
+  \tilde{W}_f = W_f + y'n_f + e_f, \qquad w_{fk} = \frac{p_k n_{fk}}{W_f}, \qquad S_f = \{k \in \mathcal{J} : w_{fk} > 0\}.
+\end{equation}
+The residual weight in the risk-free asset is $w_{f0} = 1 - \sum_{k=1}^J w_{fk}$. Holding the conditional distribution of $(\tilde{X}, e_f, s')$ fixed, we denote the compensated Slutsky substitution matrix
+\begin{equation}\label{eq:slutsky_def}
+  S_f(p, W_f) = \frac{\partial n_f^\star(p, W_f)}{\partial p'} + \frac{\partial n_f^\star(p, W_f)}{\partial W_f}\,n_f^\star(p, W_f)'.
+\end{equation}
+It measures the share response to a price perturbation $dp$ under wealth compensation $dW_f = (n_f^\star)'dp$, which leaves terminal wealth unchanged to first order ($d\tilde{W}_f = y'dn_f$).
+
+\subsection{Slutsky matrices under Expected Utility, Epstein-Zin, and Mean-Variance}\label{sec:prop1}
+
+Before introducing limited attention, we establish the results for a standard full-consideration model with short-sale constraints ($n_f \ge 0$). To build intuition, start with a CARA mean-variance investor who holds a set of active stocks $A$ and has zero weights on all the remaining stocks $I$. A small price change leaves zero-weight stocks at zero, portfolio adjustment occurs only in group $A$, where the compensated Slutsky block equals $S_{f,AA} = -\gamma_a^{-1}\Sigma_{X,AA}^{-1}$. \citet{Ste98} shows that every entry of $\Sigma_{X,AA}^{-1}$ has a direct hedging-regression interpretation. Regressing stock $j$'s excess payoff on the excess payoffs of all other held stocks $A \setminus \{j\}$,
+\begin{equation}\label{eq:stevens_reg}
+  y_j = \sum_{k \in A \setminus \{j\}} \beta_{j,k}\, y_k + \varepsilon_j, \qquad \Var(\varepsilon_j) = \sigma_{\varepsilon,j}^2,
+\end{equation}
+gives diagonal Slutsky entry $S_{f,jj} = -1/(\gamma_a \sigma_{\varepsilon,j}^2)$ and off-diagonal entry $S_{f,jk} = +\beta_{j,k}/(\gamma_a \sigma_{\varepsilon,j}^2)$. Demand for stock $j$ is more elastic when the rest of the portfolio replicates stock $j$ closely (small residual variance $\sigma_{\varepsilon,j}^2$), and a compensated price increase in stock $j$ shifts shares into stock $k$ in proportion to stock $k$'s hedging weight $\beta_{j,k}$. \citet{DKL25} use the diagonal term $1/(\gamma_a \sigma_{\varepsilon,j}^2)$ to show that large unspanned return variance lowers own-price demand elasticities even under frictionless portfolio choice. Even when unspanned variance makes own-price demand inelastic, full-consideration optimisation preserves cross-price symmetry ($S_{f,jk} = S_{f,kj}$) and zero-stake continuity. Because $\Sigma_{X,AA}^{-1}$ is symmetric, a compensated dollar price rise in stock $j$ moves the exact same number of shares into stock $k$ as a dollar price rise in stock $k$ moves into stock $j$. Moreover, deleting a held stock $j$ whose weight $w_{fj}$ is tiny barely perturbs portfolio risk or marginal utility, so no strictly inactive stock crosses the $n = 0$ boundary to enter as a replacement.
+
+Armed with the intuition we have built in the mean-variance case, we generalise the results. Consider the constrained optimum $n_f^\star(p, W_f)$ with multipliers $\nu_f \in \R_+^J$ on $n_f \ge 0$. Partition $\mathcal{J} = \{1, \dots, J\}$ into strictly active holdings $A = \{j : n_{fj}^\star > 0,\, \nu_{fj} = 0\}$, strictly inactive corners $I = \{j : n_{fj}^\star = 0,\, \nu_{fj} > 0\}$, and the measure-zero degenerate boundary $B = \{j : n_{fj}^\star = 0,\, \nu_{fj} = 0\}$. The first group includes all the stocks with positive weights, the second all the stocks with zero weights that the investor would want to short if possible, and the third group the set of stocks for which the investor is content to have a weight of exactly zero. Since institutional portfolios are very sparse, a natural conjecture is that binding short-sale constraints or non-quadratic preferences break Slutsky symmetry or induce a fund to buy a replacement stock whenever a tiny holding disappears. Proposition~\ref{prop:slutsky_all} makes the benchmark rigorous and shows that both symmetry and continuity survive across expected utility, recursive utility, and mean-variance preferences when short-sale constraints are imposed.
+
+\begin{proposition}\label{prop:slutsky_all}
+Assume full consideration over $\mathcal{J}$ and nondegenerate risky payoffs. Order coordinates as $(A, I)$ at any regular point ($B = \emptyset$).
+\begin{enumerate}[nosep]
+\item \textbf{Smooth expected utility.} For $\max_{n_f \ge 0} \E_f[v_f(\tilde{W}_f, s')]$ with $v_W > 0$, $v_{WW} < 0$, define $m_f = v_W / \E_f[v_W]$, $\E_{Q_f}[\cdot] = \E_f[m_f\,\cdot]$, $a_f = -v_{WW}/v_W > 0$, and $K = \E_{Q_f}[a_f\, y y'] \succ 0$. At any regular point,
+\begin{equation}\label{eq:S_eu}
+  S_f^{\mathrm{EU}}(p, W_f) = \begin{pmatrix} -K_{AA}^{-1} & 0 \\ 0 & 0 \end{pmatrix},
+  \qquad t_{f,A} = \frac{\partial n_{f,A}^\star}{\partial W_f} = -K_{AA}^{-1}\E_{Q_f}[a_f\,y_A], \qquad t_{f,I} = 0.
+\end{equation}
+At a degenerate KKT boundary ($B \neq \emptyset$), $n_f^\star$ is Lipschitz continuous and directionally differentiable, with one-sided compensated response solving the strictly convex quadratic program
+\begin{equation}\label{eq:bdy_qp}
+  dn_f^{\mathrm{comp}}(dp) = \arg\min_{d_I = 0,\, d_B \ge 0}\; \frac{1}{2}\,d' K d + d' dp.
+\end{equation}
+\item \textbf{Homothetic Epstein-Zin recursive utility.} With RRA $\gamma > 0$ ($\gamma \neq 1$), EIS $\psi > 0$, $e_f = 0$, and continuation value $V_{t+1}(W', s') = g(s') W'$,
+\begin{equation}\label{eq:S_ez}
+  S_f^{\mathrm{EZ}}(p, W_f) = \begin{pmatrix} -\dfrac{1}{\gamma}\left(\E_{Q_{\mathrm{EZ}}}\!\left[\dfrac{y_A y_A'}{\tilde{W}_f}\right]\right)^{-1} & 0 \\ 0 & 0 \end{pmatrix}, \qquad t_{f,A} = \frac{n_{f,A}^\star}{W_f}, \qquad t_{f,I} = 0.
+\end{equation}
+\item \textbf{Mean-variance preferences.} With $\mu_W = W_f + (\mu_X - p)'n_f$ and $\sigma_W^2 = n_f'\Sigma_X n_f$, CARA gives $S_{f,AA}^{\mathrm{MV\text{-}abs}} = -\gamma_a^{-1}\Sigma_{X,AA}^{-1}$, general smooth quasiconcave $U(\mu_W, \sigma_W^2)$ gives $S_{f,AA}^{U(\mu,\sigma^2)} = -(\gamma_{\mathrm{eff}}\Sigma_{X,AA} + \allowbreak \alpha_{\mathrm{mv}}(\Sigma_{X,AA} n_{f,A})(\Sigma_{X,AA} n_{f,A})')^{-1}$, and wealth-scaled relative MV gives $S_{f,AA}^{\mathrm{MV\text{-}rel}} = -(W_f/\gamma_r)\Sigma_{X,AA}^{-1} + W_f^{-1} n_{f,A}^\star (n_{f,A}^\star)'$, all symmetric negative semidefinite.
+\item \textbf{Zero-stake continuity.} In all three preference classes, removing an active asset $j \in A$ induces a portfolio change of order $O(w_{fj})$ and zero discrete replacement jump:
+\begin{equation}\label{eq:zero_stake_cont}
+  \lim_{w_{fj} \downarrow 0}\; \E\big[\Delta |S_f \setminus \{j\}|\big] = 0.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+The proof is in Appendix~\ref{app:proofs}. Proposition~\ref{prop:slutsky_all} generalises the \citet{Ste98} hedging decomposition to arbitrary smooth expected utility and recursive utility by replacing the physical covariance matrix $\Sigma_{X,AA}$ with the marginal-utility-weighted curvature matrix $K_{AA} = \E_{Q_f}[a_f y_A y_A']$.\footnote{Even in the knife-edge case where an unheld stock sits right at the entry margin ($\nu_{fj} = 0$), portfolio holdings respond smoothly without jumping. A small price cut pulls the stock into the portfolio continuously via~\eqref{eq:bdy_qp}, while a small price increase leaves it at zero, so cross-price symmetry holds on either side of the kink and deleting a tiny holding still triggers no replacement purchase.} 
+
+\subsection{Logit demand and portfolio slot caps}\label{sec:prop2}
+
+\citet{NR26} test the covariance-hedging predictions of Proposition~\ref{prop:slutsky_all} directly across $2{,}326$ US and $4{,}889$ global all-cash acquisitions in six institutional datasets. On continuing holdings, institutional investors scale surviving weights proportionally without tilting toward correlated, bad-state, or macro-hedging peers, so \citet{KY19} logit weights closely approximate Stage-2 position sizing. At the extensive margin, funds maintain a stable target number of holdings. Fund fixed effects explain $90.5\%$ of holding-count variation, and a cash-merger delisting lowers a fund's holding count by $0.116$ stocks instead of $1.00$, restoring $88\%$ of the lost slot. Those facts motivate a two-stage benchmark in which Stage~1 selects a portfolio subject to a hard cardinality cap $|S| \le K_f$ and Stage~2 allocates weights across $S$ using conditional logit demand. A natural question is whether combining conditional logit weights with a binding slot cap $|S| \le K_f$ can already generate asymmetric cross-price responses under full consideration. We show in Proposition~\ref{prop:roy_kslot} that, conditional on an investment universe, \citet{KY19} weights are rationalised by an exact indirect utility function whenever $b_0 < 1$, and prove that even imposing a slot cap preserves symmetry when Stage~1 is obtained by considering the full market $\mathcal{J}$.
+
+\begin{proposition}\label{prop:roy_kslot}
+Let $C \subseteq \mathcal{J}$ be a fixed consideration set with positive outside share $w_{f0}^\star = 1 - \sum_{m \in C} w_{fm}^\star > 0$.
+\begin{enumerate}[nosep]
+\item \textbf{Exact indirect utility and Slutsky negative definiteness.} Conditional Koijen-Yogo share demand $w_{fk}^\star(p \mid C) = e^{a_{fk}} p_k^{b_0} / (1 + \sum_{m \in C} e^{a_{fm}} p_m^{b_0})$ ($b_0 \neq 0$, Cobb-Douglas limit as $b_0 \to 0$) is rationalised via Roy's identity by
+\begin{equation}\label{eq:roy_ind}
+  V_f(p, p_0, W_f \mid C) = \ln\!\left(\frac{W_f}{p_0}\right) - \frac{1}{b_0}\ln\!\left(1 + \sum_{m \in C} e^{a_{fm}}\left(\frac{p_m}{p_0}\right)^{b_0}\right).
+\end{equation}
+Its active-block compensated Slutsky matrix is symmetric and equals
+\begin{equation}\label{eq:S_ky}
+  S_{f,CC}^\star(p, W_f) = -(1 - b_0)\,W_f\,\diag(p_C)^{-1}\Big[\diag(w_C^\star) - w_C^\star (w_C^\star)'\Big]\diag(p_C)^{-1},
+\end{equation}
+which is negative definite if and only if $b_0 < 1$.
+\item \textbf{Hard cardinality constraint $|S| \le K_f$.} Under full consideration, suppose Stage~1 chooses $S^\star = \arg\max_{|S| \le K_f} g_S(\ln p, \varepsilon_f)$ over the full market $\mathcal{J}$, where $\varepsilon_f$ has a smooth density and
+\[
+  g_S(\ln p, \varepsilon_f) = \frac{W_f}{\lambda}\ln\!\left(1 + \sum_{m \in S} e^{a_{fm}} p_m^{b_0}\right) - \kappa |S| + \varepsilon_{f,S}.
+\]
+Then expected share weights $\bar{w}_{fj}(\ln p) = \E_{\varepsilon_f}[w_{fj}^\star(p \mid S^\star)]$ obey cross-price symmetry everywhere,
+\begin{equation}\label{eq:kslot_sym}
+  \frac{\partial \bar{w}_{fj}(\ln p)}{\partial \ln p_k} = \frac{\partial \bar{w}_{fk}(\ln p)}{\partial \ln p_j} \qquad \text{for all } j, k \in \mathcal{J},
+\end{equation}
+whereas deleting a tiny held stock $j \in S^\star$ breaks zero-stake continuity,
+\begin{equation}\label{eq:kslot_jump}
+  \lim_{w_{fj} \downarrow 0}\;\E\big[\Delta |S^\star \setminus \{j\}|\big] = \Pr(E_{\mathrm{bind}}) > 0,
+\end{equation}
+where $E_{\mathrm{bind}} = \{|S^\star| = K_f \text{ and } (W_f/\lambda)\ln(1 + q_{(K_f+1)}/I_{K_f}) > \kappa\}$ is the event that slot capacity binds.
+\end{enumerate}
+\end{proposition}
+
+The proof is in Appendix~\ref{app:proofs}. Part~1 shows that conditional \citet{KY19} portfolio weights arise from an exact indirect utility function whenever share demand slopes down ($b_0 < 1$). On any fixed set of stocks $C$, the Slutsky matrix~\eqref{eq:S_ky} is symmetric and strictly negative definite because the positive cash share prevents risky weights from summing to one, ruling out flat directions in compensated demand. Whenever $b_0 \ge 1$, the matrix flips sign and violates downward-sloping compensated demand, a diagnostic we return to in Section~\ref{sec:prop4}. In Part~2 we separate two distinct empirical departures from smooth continuous portfolio choice. Under full consideration, a binding slot cap $|S| \le K_f$ breaks zero-stake continuity. When a fund is at capacity, removing even a vanishingly small position frees a slot that had kept the $(K_f + 1)$-ranked stock out of the portfolio, triggering a discrete replacement purchase with probability $\Pr(E_{\mathrm{bind}}) > 0$. Cross-price symmetry survives that discrete cap though. Since they compare every feasible $K_f$-stock portfolio across the full market $\mathcal{J}$, the investors still maximise a single objective function. By the envelope theorem, a small change in stock $j$'s price shifts the fund's expected maximum utility in proportion to its expected weight $\bar{w}_{fj}$, so stock $k$'s price affects stock $j$'s weight by the exact same amount that stock $j$'s price affects stock $k$'s weight. Therefore, a fixed cap on number of holdings can explain why funds immediately replenish their stock count after a delisting, but they cannot explain asymmetric cross-price responses.
+
+% =============================================================================
+% SECTION 3: IDENTIFICATION, ZEROS BIAS, AND TRACTABLE K-RANK ESTIMATION
+% =============================================================================
+\section{Inattentive Asset Demand}\label{sec:id}
+
+\subsection{Identifying limited attention}\label{sec:thm1}
+
+Section~\ref{sec:benchmarks} establishes that every full-consideration asset-demand model imposes cross-price symmetry. Breaking cross-price symmetry requires the set of stocks an investor considers, $C \subseteq \mathcal{J}$, to respond to prices. Because a market with $J$ stocks has $2^J$ possible subsets, an unrestricted probability distribution $\pi_f(C \mid p)$ over which subset $C$ the investor considers has far too many unknowns to recover from observed holdings. Recovering limited attention from portfolio data therefore requires imposing a tractable structure on how stocks enter $C$. Because of this limit, we focus on two tractable consideration mechanisms that map directly to how institutional desks are likely to screen equity markets. Under alternative-specific consideration (ASC), unheld stocks enter consideration independently with price- and visibility-dependent probabilities $\phi_{fm}(p_m)$, formalising investor recognition and attention-driven stock screening where larger, more visible, or style-proximate firms attract research coverage and enter more institutions' choice sets \citep{Mer87, BO08, VNV10, KVNV16}. Under default-specific consideration (DSC), an incumbent portfolio $w_f^{\mathrm{def}}$ stays untouched with probability $1 - \mu_f(p_0)$ and wakes for active review with probability $\mu_f(p_0)$, formalising slow-moving institutional capital and observation-cost-induced portfolio inertia where investors leave existing positions asleep until a review arrival or a large enough price move triggers re-optimisation \citep{AEP07, Duf10, AGL12, AEP13}. A precedent for using cross-price asymmetries to identify ASC and DSC is \citet{AA21} in unit discrete choice, where a consumer selects one health-insurance plan ($K = 1$) from a small menu ($J \le 17$). However, portfolio choice operates in a fundamentally different economic environment. Whereas a consumer buys one discrete product at posted prices, an institutional investor simultaneously decides which $K_f \in [20, 200]$ stocks to hold out of $J \approx 3{,}000$ equities and what continuous portfolio weight $w_{fk} > 0$ to allocate to each, subject to a budget constraint and a binding holding-count cap. Stock prices also play a dual role that has no counterpart in standard product choice, because a higher price lowers expected returns and conditional share demand while simultaneously raising market capitalisation, index eligibility, and investor visibility. Finally, institutional demands aggregate to clear market supply, so limited attention directly governs equilibrium asset prices and how price multipliers evolve across horizons. Theorem~\ref{thm:aa_portfolio} derives the exact identification equations for continuous-plus-discrete portfolio weights in this environment.
+
+\begin{theorem}[Identification of limited attention in portfolio demand]\label{thm:aa_portfolio}
+Suppose conditional portfolio weights $w_{f}^\star(p \mid C)$ satisfy cross-price symmetry $\partial w_{fj}^\star(p \mid C)/\allowbreak\partial \ln p_k = \partial w_{fk}^\star(p \mid C)/\allowbreak\partial \ln p_j$ for every fixed consideration set $C$. Let $\bar{w}_{fj}(p) = \sum_{C \subseteq \mathcal{J}} \pi_f(C \mid p)\,w_{fj}^\star(p \mid C)$ and let $\bar{w}_{fj}^{(-k)}(p)$ denote expected weight when stock $k$ is removed from $\mathcal{J}$.
+\begin{enumerate}[nosep]
+\item \textbf{Alternative-Specific Consideration (ASC).} If $\pi_f(C \mid p) = \prod_{m \in C} \phi_{fm}(p_m) \prod_{m \notin C} (1 - \phi_{fm}(p_m))$ with $\phi_{fm} \in (0, 1)$, then for every distinct pair $j, k \in \mathcal{J}$,
+\begin{equation}\label{eq:aa_asc}
+  \frac{\partial \bar{w}_{fj}}{\partial \ln p_k} - \frac{\partial \bar{w}_{fk}}{\partial \ln p_j}
+  = \frac{\partial \ln \phi_{fk}}{\partial \ln p_k}\big(\bar{w}_{fj} - \bar{w}_{fj}^{(-k)}\big)
+  - \frac{\partial \ln \phi_{fj}}{\partial \ln p_j}\big(\bar{w}_{fk} - \bar{w}_{fk}^{(-j)}\big).
+\end{equation}
+\item \textbf{Default-Specific Consideration (DSC).} If an incumbent portfolio $w_f^{\mathrm{def}}$ is retained with probability $1 - \mu_f(p_0)$ and re-optimised over $\mathcal{J}$ with probability $\mu_f(p_0)$, then for any rival $k \neq 0$,
+\begin{equation}\label{eq:aa_dsc}
+  \frac{\partial \bar{w}_{fk}}{\partial \ln p_0} - \frac{\partial \bar{w}_{f0}}{\partial \ln p_k}
+  = \frac{\partial \ln \mu_f}{\partial \ln p_0}\big(\bar{w}_{fk} - w_{fk}^{\mathrm{def}}\big).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The proof is in Appendix~\ref{app:proofs}. On any fixed consideration set $C$, conditional cross-price derivatives cancel identically when we subtract $\partial \bar{w}_{fk}/\partial \ln p_j$ from $\partial \bar{w}_{fj}/\partial \ln p_k$. Any remaining cross-price asymmetry comes strictly from prices shifting the probability that stocks enter consideration. In~\eqref{eq:aa_asc}, a price increase in stock $k$ alters its consideration probability at rate $\partial \ln \phi_{fk}/\partial \ln p_k$ and shifts stock $j$'s expected weight by the leave-one-out diversion $\bar{w}_{fj} - \bar{w}_{fj}^{(-k)}$. When stock $j$ is always considered ($\partial \ln \phi_{fj}/\partial \ln p_j = 0$, for example a benchmark anchor or an already held incumbent),~\eqref{eq:aa_asc} isolates $\partial \ln \phi_{fk}/\partial \ln p_k$ in closed form. In~\eqref{eq:aa_dsc}, a price move in the default asset wakes the manager at rate $\partial \ln \mu_f/\partial \ln p_0$ and moves rival stock $k$ from its asleep weight $w_{fk}^{\mathrm{def}}$ toward its active weight $\bar{w}_{fk}$, while rival price moves leave the asleep branch untouched.
+
+Equity markets resolve three of the hardest bottlenecks in discrete-choice models of limited attention, delivering sharper, finite-price identification of~\eqref{eq:aa_asc} and~\eqref{eq:aa_dsc}.
+
+\begin{enumerate}[itemsep=4pt, topsep=4pt, leftmargin=1.6em]
+\item \textbf{Finite-price menu removals instead of identification at infinity.} Recovering $\partial \ln \phi_{fk}/\partial \ln p_k$ from~\eqref{eq:aa_asc} requires the counterfactual weight $\bar{w}_{fj}^{(-k)}$ when stock $k$ is absent from the market. In consumer discrete choice, \citet{AA21} never observe a product disappearing from the menu and must extrapolate to infinite prices ($p_k \to \infty$), relying on identification at infinity. In equity markets, 100\%-cash acquisitions terminate stock $k$ exogenously while leaving rival cash flows unchanged. These delistings reveal $\bar{w}_{fj} - \bar{w}_{fj}^{(-k)}$ directly at observed finite prices, providing a clean empirical realisation of \citet{MM14} menu-removal identification.
+
+\item \textbf{Direct recovery of preferences from continuous portfolio weights.} In unit discrete choice ($K = 1$), each consumer reveals a single binary choice, so separating unobserved preferences from unobserved consideration sets requires inverting a $2^J \times 2^J$ mixture matrix across $2^J$ price shifts (\citealp{AA21}, Online Appendix~A.2) and encounters the small-menu confounding analysed by \citet{BCMT21}. For institutional investors, filings disclose continuous positive weights $w_{fk} > 0$ on $20$ to $200$ stocks simultaneously. Within-fund-quarter weight ratios pin down Stage-2 preference slopes directly, decoupling preference estimation from the Stage-1 attention model without inverting a $2^J$ system.
+
+\item \textbf{Linear-time estimation across thousands of stocks.} Exact ASC likelihoods in unit discrete choice sum over $2^{J-1}$ consideration subsets, confining estimation to menus of at most a few dozen options ($17$ plans in \citealp{AA21}). We show in Section~\ref{sec:prop5} that holding $K_f \in [20, 200]$ stocks simultaneously turns this curse of dimensionality into an advantage. Because a fund fills dozens of slots from thousands of candidates, idiosyncratic shocks average out across the portfolio, and the minimum quality bar required to earn a portfolio slot settles around a single fund-quarter hurdle. Conditional on that hurdle, each stock's entry or retention decision can be evaluated one stock at a time, replacing an impossible sum over $2^{3{,}000}$ subsets with a fast likelihood that scales linearly in the number of stocks $J$.
+\end{enumerate}
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lcccc @{}}
+\toprule
+ & (1) & (2) & (3) & (4) \\
+ & Intensive & Zero-stake & Cross-price & Removal diversion \\
+Model class & $\Sigma^{-1}$ tilt & refill limit & symmetry & ($D^{\mathrm{ext}}_{0 \to 1}$ vs.\ $D^{\mathrm{ext}}_{1 \to 0}$) \\
+\midrule
+1.\ Smooth EU, EZ, or MV (KKT $n_f \ge 0$) & Nonzero & $0$ & Symmetric & Symmetric / diagonal \\[3pt]
+2.\ Single-stage full-consideration logit ($b_0 < 1$) & $0$ (IIA) & $0$ & Symmetric & No extensive jump \\[3pt]
+3.\ Entropy Stage~2 + linear cost $\kappa |S|$ & $0$ (IIA) & $0$ & Symmetric & Symmetric \\[3pt]
+4.\ Full-consideration rational $K$-slot ($|S| \le K_f$) & $0$ (IIA) & $> 0$ & Symmetric & Symmetric \\[3pt]
+5.\ Attentive two-stage $K$-slot (DSC + ASC) & $0$ (IIA) & $> 0$ & Asymmetric & $D^{\mathrm{ext}}_{0 \to 1} \gg D^{\mathrm{ext}}_{1 \to 0}$ \\
+\bottomrule
+\end{tabular*}
+\caption{\label{tab:separation}{\color{ChadRed}\bfseries Theoretical predictions across five classes of asset-demand models.}\\
+{\small Summary of the theoretical restrictions from Propositions~\ref{prop:slutsky_all} and~\ref{prop:roy_kslot} and Theorem~\ref{thm:aa_portfolio} across five asset-demand classes. Column~(1) states whether continuing holdings tilt toward covariance-hedging peers ($\phi_{\mathrm{cov}} > 0$) or scale proportionally (IIA). Column~(2) reports the zero-stake replacement limit $\lim_{w_{fj} \downarrow 0} \E[\Delta |S_f \setminus \{j\}|]$ when a vanishingly small holding is deleted. Column~(3) indicates whether expected weights satisfy cross-price symmetry $\partial \bar{w}_{fj}/\partial \ln p_k = \partial \bar{w}_{fk}/\partial \ln p_j$. Column~(4) compares extensive-margin inflows into core stocks after a peripheral deletion ($D^{\mathrm{ext}}_{0 \to 1}$) against inflows into peripheral stocks after a core deletion ($D^{\mathrm{ext}}_{1 \to 0}$). Row~5 combines DSC, ASC, and the cardinality cap $|S| \le K_f$.}}
+\end{table}
+
+Table~\ref{tab:separation} collects the theoretical restrictions from Propositions~\ref{prop:slutsky_all} and~\ref{prop:roy_kslot} and Theorem~\ref{thm:aa_portfolio} across five asset-demand classes, showing how four reduced-form moments isolate one model class at a time. Column~(1) tests whether surviving holdings reallocate toward correlated hedges or proportionally (IIA), separating smooth expected-utility, Epstein-Zin, and mean-variance models (Row~1) from the logit-based Stage-2 classes (Rows~2 through~5). \citet{NR26} test Column~(1) across $2{,}326$ US and $4{,}889$ global all-cash acquisitions in six institutional datasets and find zero covariance-hedging tilt on continuing holdings, ruling out Row~1; Section~\ref{sec:rf} confirms proportional intensive reallocation on the same cash-merger sample used here.
+
+Column~(2) tests the zero-stake slot-refill limit $\lim_{w_{fj} \downarrow 0}\E[\Delta |S_f \setminus \{j\}|]$ when a cash acquisition deletes a tiny holding. Standard smooth preferences (Row~1), single-stage full-consideration logit (Row~2), and entropy Stage-2 demand with a linear per-stock cost $\kappa |S|$ (Row~3) all predict zero discrete replacement as $w_{fj} \downarrow 0$ because a vanishingly small position releases vanishingly little capital and leaves the marginal entry condition unchanged. By Proposition~\ref{prop:roy_kslot}, a binding cardinality cap $|S| \le K_f$ (Rows~4 and~5) breaks zero-stake continuity and produces a strictly positive refill jump even for positions below $10$ basis points.
+
+Columns~(3) and~(4) separate full-consideration $K$-slot choice (Row~4) from limited attention (Row~5). Column~(3) tests cross-price symmetry directly. Under full consideration, Proposition~\ref{prop:roy_kslot} guarantees that cross-price responses remain symmetric even with a binding slot cap, whereas Theorem~\ref{thm:aa_portfolio} shows that price-dependent consideration or waking breaks symmetry. Column~(4) tests the discrete-removal counterpart of symmetry by partitioning stocks for each fund into \emph{core} stocks near the centre of its investment style ($M = 1$) and \emph{peripheral} stocks far from its style centre ($M = 0$). Under smooth preferences or symmetric full-consideration choice, removing a stock shifts demand symmetrically across pairs (or toward close style peers). Under limited attention, an institution's active search pipeline is concentrated in high-attention core stocks ($\phi_1 \gg \phi_0$). Deleting a peripheral holding therefore frees a slot that refills into the core pipeline ($D^{\mathrm{ext}}_{0 \to 1}$), whereas deleting a core holding rarely triggers entry into peripheral stocks ($D^{\mathrm{ext}}_{1 \to 0}$), generating sharp directional asymmetry ($D^{\mathrm{ext}}_{0 \to 1} \gg D^{\mathrm{ext}}_{1 \to 0}$). Section~\ref{sec:rf} tests Columns~(2) through~(4) directly without parametric assumptions.
+
+\subsection{Portfolio cutoffs and price elasticities}\label{sec:prop5}
+
+To take limited attention to the full US equity market ($J \approx 3{,}000$ stocks), we build a pragmatic two-stage model of quarterly portfolio transitions that combines incumbent inertia (DSC), unheld stock screening (ASC), and a fund's target holding count $K_{ft} \in [20, 200]$.
+
+Consider fund $f$ entering quarter $t$ with its existing portfolio ($D_{fk,t-1} = 1$ for held stocks and $0$ otherwise) and aiming to hold $K_{ft}$ stocks at quarter-end. In Stage~1, attention determines which stocks land on the manager's desk. Each incumbent holding stays asleep and rolls over automatically with probability $1 - \mu_{fkt}$, and wakes up for active review with probability $\mu_{fkt} = \Lambda(w_{fkt}'\tau)$. Among unheld stocks, most of the market is ignored, and each stock enters the manager's radar independently with visibility probability $\phi_{fkt} = \Lambda(z_{fkt}'\psi)$, where $z_{fkt}$ captures firm size, index membership, and style proximity.
+
+Suppose, for example, that a $50$-stock fund keeps $43$ sleeping incumbents. That leaves $7$ open slots to fill from the pool of actively reviewed stocks (the $7$ woken incumbents plus the unheld stocks that entered consideration). Every reviewed stock receives a score $U_{fkt} = c\,\delta_{fkt} + s\,D_{fk,t-1} + \varepsilon_{fkt}$, combining its Stage-2 valuation appeal $\delta_{fkt}$, an incumbent switching bonus $s$, and an i.i.d.\ standard logistic shock $\varepsilon_{fkt}$. The manager fills the open slots with the highest-scoring reviewed stocks, which is equivalent to keeping every reviewed stock that beats a portfolio quality bar $U_{fkt} > -\hat{\gamma}_{ft}$. Once the $K_{ft}$ stocks are selected, Stage~2 allocates continuous portfolio weights $w_{fkt}^\star$ across them using conditional \citet{KY19} logit demand.
+
+Evaluating this model appears difficult at first because whether stock $k$ makes the cut depends on which rivals entered consideration, creating $2^J$ possible subsets in single-item discrete choice ($K = 1$). The fact funds hold dozens of stocks at once helps with this issue. Since the fund fills $20$ to $200$ slots from thousands of candidates, idiosyncratic shocks average out across the portfolio, and the realised quality bar $\hat{\gamma}_{ft}$ sits tightly around the single deterministic bar $\gamma_{ft}^\star$ where expected holdings equal $K_{ft}$,
+\begin{align}
+  F_{ft}(\gamma_{ft}^\star)
+  &= \sum_{k : D_{fk,t-1}=0} \phi_{fkt}\,\Lambda(c\,\delta_{fkt} + \gamma_{ft}^\star) \nonumber\\
+  &\quad + \sum_{k : D_{fk,t-1}=1}\Big[(1 - \mu_{fkt}) + \mu_{fkt}\,\Lambda(c\,\delta_{fkt} + s + \gamma_{ft}^\star)\Big]
+  = K_{ft}. \label{eq:slot_clear}
+\end{align}
+Given that single bar $\gamma_{ft}^\star$, whether the fund buys or keeps stock $k$ no longer depends on the random shocks of other individual stocks, so the likelihood of the fund's entire portfolio becomes a simple product across the $J$ stocks in the market. Write $q_{fkt}^E = \Lambda(c\,\delta_{fkt} + \gamma_{ft}^\star)$ and $q_{fkt}^R = \Lambda(c\,\delta_{fkt} + s + \gamma_{ft}^\star)$ for the probabilities of beating the quality bar once reviewed. Each stock's holding probability then reduces to
+\begin{equation}\label{eq:factored_P}
+  P_{fkt}^{\mathrm{entry}}(\gamma_{ft}^\star) = \phi_{fkt}\,q_{fkt}^E, \qquad
+  P_{fkt}^{\mathrm{retain}}(\gamma_{ft}^\star) = (1 - \mu_{fkt}) + \mu_{fkt}\,q_{fkt}^R.
+\end{equation}
+An unheld stock enters the portfolio if it lands on the manager's radar ($\phi_{fkt}$) and beats the quality bar ($q_{fkt}^E$). An incumbent stays in the portfolio if it remains asleep ($1 - \mu_{fkt}$) or wakes up ($\mu_{fkt}$) and still beats the bar ($q_{fkt}^R$). Appendix~\ref{sec:mc} checks~\eqref{eq:factored_P} in Monte Carlo simulations of exact $K_f$-rank selection and confirms accurate parameter recovery across $K_f \in [20, 200]$.
+
+Because incumbents wake up gradually over time,~\eqref{eq:factored_P} distinguishes two horizons for price elasticities. In the short run (one quarter, taking $D_{fk,t-1}$ as given), expected share demand $A_{ft} P_{fkt} w_{fkt}^\star / p_{kt}$ responds through the one-quarter probabilities $P_{fkt}^{\mathrm{entry}}$ and $P_{fkt}^{\mathrm{retain}}$. In the long run, after repeated quarters of waking and turnover equate new entries $\phi_{fkt} q_{fkt}^E(1 - P_{fkt}^{\mathrm{LR}})$ to exits $\mu_{fkt}(1 - q_{fkt}^R)P_{fkt}^{\mathrm{LR}}$, the holding probability settles at its steady-state level $P_{fkt}^{\mathrm{LR}} = \phi_{fkt} q_{fkt}^E /\allowbreak [\phi_{fkt} q_{fkt}^E + \mu_{fkt}(1 - q_{fkt}^R)]$. Differentiating expected share demand with respect to price yields closed-form elasticities at both horizons.
+
+\begin{proposition}[Market-clearing own-price elasticities]\label{prop:elast}
+Write $\psi_p = \partial (z_{fkt}'\psi)/\allowbreak\partial \ln p_{kt}$, $\tau_p = \partial (w_{fkt}'\tau)/\allowbreak\partial \ln p_{kt}$, and $c\,b_{0f} = \partial (c\,\delta_{fkt})/\allowbreak\partial \ln p_{kt}$, and let $\eta_{fkt} = (\partial P_{fkt}/\partial \gamma)/\allowbreak\sum_m (\partial P_{fmt}/\partial \gamma)$ denote stock $k$'s slot-crowding share. Holding AUM $A_{ft}$ and rival prices fixed, fund $f$'s partial own-price elasticity $\varepsilon_{fkt} = -d\ln(A_{ft} P_{fkt} w_{fkt}^\star/p_{kt})/\allowbreak d\ln p_{kt}$ decomposes into three channels (suppressing $fkt$ subscripts on the right-hand side):
+\begin{align}
+  \varepsilon_{fkt}^{\mathrm{entry}}
+  &= \underbrace{\big[1 - b_{0f}(1 - w^\star)\big]}_{\text{Stage-2 intensive}}
+   - \underbrace{(1 - \eta)\,c\,b_{0f}(1 - q^E)}_{\text{Stage-1 conviction hurdle}}
+   - \underbrace{(1 - \eta)\,\psi_p(1 - \phi)}_{\text{Stage-1 visibility}}, \label{eq:el_entry} \\[4pt]
+  \varepsilon_{fkt}^{\mathrm{retain}}
+  &= \underbrace{\big[1 - b_{0f}(1 - w^\star)\big]}_{\text{Stage-2 intensive}}
+   - \underbrace{(1 - \eta)\,\frac{\mu\,q^R(1 - q^R)}{P^{\mathrm{retain}}}\,c\,b_{0f}}_{\text{Stage-1 conviction hurdle}} \nonumber\\
+  &\quad + \underbrace{(1 - \eta)\,\frac{\mu(1 - \mu)(1 - q^R)}{P^{\mathrm{retain}}}\,\tau_p}_{\text{Stage-1 waking}}. \label{eq:el_retain}
+\end{align}
+With expected ownership shares $\theta_{fkt} = A_{ft} P_{fkt} w_{fkt}^\star / ME_{kt}$ ($\sum_f \theta_{fkt} = 1$), the aggregate market-clearing elasticity is $\mathcal{E}_{kt} = \sum_f \theta_{fkt}\,\varepsilon_{fkt}$, with local price multiplier $M_{kt} = 1/\mathcal{E}_{kt}$. At the stationary Markov horizon $P^{\mathrm{LR}} = \phi q^E / (\phi q^E + \mu(1 - q^R))$ (where $\eta_{fkt} = O(K_{ft}^{-1}) \to 0$),
+\begin{align}
+  \varepsilon_{fkt}^{\mathrm{LR}}
+  &= \big[1 - b_{0f}(1 - w^\star)\big]
+   - (1 - P^{\mathrm{LR}})\,c\,b_{0f}\big[(1 - q^E) + q^R\big] \nonumber\\
+  &\quad - (1 - P^{\mathrm{LR}})\big[\psi_p(1 - \phi) - \tau_p(1 - \mu)\big]. \label{eq:el_lr}
+\end{align}
+\end{proposition}
+
+The proof is in Appendix~\ref{app:proofs}. When a stock's price rises by $1\%$, institutional share demand responds through three intuitive channels in~\eqref{eq:el_entry} and~\eqref{eq:el_retain}. First, along the Stage-2 intensive margin, existing holders buy fewer shares because the stock is more expensive ($1 - b_{0f}(1 - w^\star)$). Second, along the Stage-1 conviction hurdle, the price change shifts the stock's Stage-2 appeal $\delta_{fkt}$ by $b_{0f}$, changing the odds that an actively reviewed stock clears the quality bar $\gamma_{ft}^\star$ (scaled by $1 - \eta_{fkt}$ because the bar adjusts slightly to keep total holdings at $K_{ft}$). Third, Stage-1 attention pulls non-holders and incumbents in opposite directions. For an unheld stock, a higher price raises market capitalisation and visibility ($\psi_p > 0$), putting the stock onto more managers' radars and lowering demand elasticity. For an incumbent holding, if a price move wakes sleeping managers ($\tau_p > 0$) who then review and drop the stock, waking raises demand elasticity.
+
+Proposition~\ref{prop:elast} also explains why short-run and long-run market elasticities diverge. Over one quarter, most institutional ownership sits with incumbents who already hold the stock and adjust primarily along the downward-sloping Stage-2 intensive margin, while large-cap visibility ($\psi_p > 0$) acts only on the small quarterly flow of new entrants. Over multi-year steady-state horizons~\eqref{eq:el_lr}, repeated waking and turnover allow that positive visibility feedback ($\psi_p(1 - \phi) > 0$) to build up across the entire non-holding pool $(1 - P^{\mathrm{LR}})$, pulling long-run elasticity well below one-quarter elasticity. As we show in Sections~\ref{sec:prop4} and~\ref{sec:cf}, single-stage cross-sectional estimators mix these two horizons together by attributing long-run visibility-driven ownership to short-run price insensitivity.
+
+% =============================================================================
+% SECTION 4: DATA AND MODEL-FREE DIAGNOSTICS
+% =============================================================================
+\section{Data and Model-Free Diagnostics}\label{sec:rf}
+
+Before estimating any attention model, we test Columns~(2) through~(4) of Table~\ref{tab:separation} directly on institutional equity holdings. Section~\ref{sec:data} describes the data construction, while Sections~\ref{sec:ex1} through~\ref{sec:ex3} present three model-free diagnostics in Tables~\ref{tab:ex1} through~\ref{tab:ex3}.
+
+\subsection{Data construction}\label{sec:data}
+
+Our empirical analysis combines four datasets. First, we obtain quarterly portfolio holdings and fund attributes for active US domestic equity mutual funds from the CRSP Survivor-Bias-Free Mutual Fund database. We restrict the main sample to active domestic equity funds with non-missing Lipper objective codes holding between $20$ and $200$ stocks, and use the concentrated $20$ to $100$ holding-count sample where exact holding-count identities are measured around corporate events. Second, we merge CRSP monthly stock prices, shares outstanding, and $60$-month market betas with quarterly Compustat accounting characteristics, specifically log book equity, operating profitability, asset growth, and dividends-to-book. Following \citet{KY19}, we construct the leave-one-out counterfactual-AUM price instrument from institutional mandates to instrument endogenous log market equity. For visibility robustness checks in Section~\ref{sec:struct}, we also merge quarter-end IBES Summary fiscal-year-one analyst counts ($\mathrm{NumEst}_{kt}$, set to zero for uncovered stocks) onto CRSP via the historical IBES--CRSP link table. Third, we match mutual fund holdings to $2{,}326$ completed US 100\%-cash acquisitions between 2002 and 2024 from \citet{NR26}. All-cash buyouts lead to delistings at a fixed cash payout and leave rival stocks' cash flows unchanged, supplying exogenous stock removals from fund menus, which comes close to the ideal experiment of \cite{MM14}. Fourth, to scale our Stage-2 and Stage-1 estimators to the entire US equity market in Sections~\ref{sec:struct} and~\ref{sec:cf}, we use quarterly Form~13F institutional holdings classified into the six \citet{KY19} investor types (banks, insurance companies, investment advisors, mutual fund families, pension funds, and other institutions).
+
+\subsection{Asymmetric sensitivity to own and rival stocks}\label{sec:ex1}
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lccccc @{}}
+\toprule
+ & \multicolumn{5}{c}{Dependent variable: $\mathrm{Exit}_{fkt} \in \{0, 1\}$} \\
+\cmidrule(lr){2-6}
+ & (1) & (2) & (3) & (4) & (5) \\
+\midrule
+Own attractiveness ($\hat{\delta}^{\mathrm{val}}_{kt}$) & $-0.0268$\sym{***} & $-0.0267$\sym{***} & $0.0100$\sym{**} & $0.0098$\sym{**} & $0.0096$\sym{**} \\
+ & $(0.0021)$ & $(0.0021)$ & $(0.0041)$ & $(0.0041)$ & $(0.0042)$ \\[3pt]
+All unheld Lipper peers ($\bar{\delta}^{\mathrm{val}}_{f,-S,t}$) & $-0.0022$ &  & $-0.0034$ &  &  \\
+ & $(0.0170)$ &  & $(0.0158)$ &  &  \\[3pt]
+Unheld peers: 90--100th pct (Top 10\%) &  & $0.0226$\sym{**} &  & $0.0249$\sym{***} & $-0.0100$ \\
+ &  & $(0.0091)$ &  & $(0.0077)$ & $(0.0106)$ \\[3pt]
+Unheld peers: 80--90th pct &  &  &  &  & $0.0747$\sym{**} \\
+ &  &  &  &  & $(0.0315)$ \\[3pt]
+Unheld peers: 70--80th pct &  &  &  &  & $0.0026$ \\
+ &  &  &  &  & $(0.0396)$ \\[3pt]
+Unheld peers: 50--70th pct &  &  &  &  & $0.0188$ \\
+ &  &  &  &  & $(0.0295)$ \\[3pt]
+Unheld peers: 0--50th pct &  &  &  &  & $0.0077$ \\
+ &  &  &  &  & $(0.0132)$ \\
+\midrule
+Fund FE & Yes & Yes & No & No & No \\
+Fund $\times$ stock FE & No & No & Yes & Yes & Yes \\
+Quarter FE & Yes & Yes & Yes & Yes & Yes \\
+Observations & $235{,}425$ & $235{,}425$ & $228{,}911$ & $228{,}911$ & $228{,}911$ \\
+\bottomrule
+\end{tabular*}
+\caption{\label{tab:ex1}{\color{ChadRed}\bfseries Incumbent exits and rival attractiveness.}\\
+{\small Linear probability regressions of quarterly incumbent exit ($\mathrm{Exit}_{fkt} = 1 - D_{fkt}$, mean $11.66\%$) on instrumented Stage-2 valuation attractiveness $\hat{\delta}^{\mathrm{val}}_{kt}$ and unheld Lipper peer attractiveness in non-event quarters (2006 Q2--2016 Q4, $326$ active US equity mutual funds, $43$ quarters). Columns~(1) and~(3) use the average attractiveness across all unheld stocks in the fund's Lipper objective category ($\bar{\delta}^{\mathrm{val}}_{f,-S,t}$); Columns~(2) and~(4) restrict to the top $10\%$ most attractive unheld stocks (90--100th percentile); Column~(5) enters five disjoint percentile bands of unheld Lipper peers jointly. Columns~(1) and~(2) include fund and quarter fixed effects; Columns~(3) through~(5) replace fund fixed effects with fund-by-stock fixed effects, dropping $6{,}514$ singletons. Standard errors two-way clustered by fund and quarter are in parentheses. $*$, $**$, and $***$ indicate statistical significance at the 10\%, 5\%, and 1\% levels.}}
+\end{table}
+
+Table~\ref{tab:ex1} tests whether incumbent portfolio exits respond to all the unheld stocks or only to a narrow group of salient rivals, adapting the excess-sensitivity diagnostic of \citet{AA21}. We use 2005 Q4--2016 Q4 non-event Stage-2 positive holdings (kept strictly separate from the 2017--2023 out-of-sample holdout). We first estimate a two-stage least-squares valuation index $\hat{\delta}^{\mathrm{val}}_{kt}$ that combines instrumented log market-to-book with book equity, profitability, investment, dividends-to-book, and market beta. For every incumbent holding ($D_{fk,t-1} = 1$), we summarise the attractiveness of the unheld stocks in the fund's Lipper objective category in two ways: the average attractiveness across all unheld stocks in that category ($\bar{\delta}^{\mathrm{val}}_{f,-S,t}$), and the average attractiveness among only the top $10\%$ most attractive unheld stocks ($\bar{\delta}^{\mathrm{top}}_{f,-S,t}$).
+
+Under full consideration, a manager monitors every unheld stock in the fund's category, so when unheld peers become more attractive on average, the opportunity cost of holding an incumbent rises and the manager sells incumbents at a higher rate (roughly equal in magnitude and opposite in sign to the effect of the incumbent's own appeal). Column~(1) shows that fund managers behave very differently. While a more attractive incumbent is much less likely to be sold ($-0.0268$), improvements in the average unheld stock in the fund's Lipper category have no effect on incumbent exits ($-0.0022$, indistinguishable from zero). Managers do react once we focus on the top $10\%$ most attractive unheld rivals in Column~(2), where a higher top-decile rival score raises incumbent exits by $0.0226$, closely matching the magnitude of the own-stock slope ($-0.0267$) with the opposite sign. Adding fund-by-stock fixed effects in Columns~(3) and~(4) absorbs static unobserved fund-stock tastes, addressing the unobserved-preference critique of \citet{BCMT21}; the response to average unheld peers remains zero ($-0.0034$), while the response to top-decile rivals strengthens to $0.0249$.
+
+To locate where manager attention stops, we trace the cutoff across the unheld distribution in two ways. Stepping cumulative top-$q\%$ cutoffs down from the top under fund-by-stock and quarter fixed effects raises the rival slope monotonically from $0.0178$ (top $5\%$) and $0.0249$ (top $10\%$) to $0.0330$ (top $15\%$) and $0.0416$ (top $20\%$), peaking at $0.0474$ at the top $25\%$ before flattening at $30\%$ ($0.0472$) and collapsing to $-0.0034$ once the full category enters. Column~(5) of Table~\ref{tab:ex1} tests disjoint percentile bands simultaneously in a single horse race. Only the 80--90th percentile band, the marginal replacement frontier just inside the top $20\%$, has a positive, statistically significant effect on incumbent exits ($0.0747$, or $0.0866$ with fund and quarter fixed effects), whereas every band below the 80th percentile is statistically indistinguishable from zero ($0.0026$ on 70--80th, $0.0188$ on 50--70th, and $0.0077$ on the bottom $50\%$). In practice, active mutual fund managers monitor the stocks they already own and compare them against a shortlist inside the top $20\%$ to $25\%$ of unheld Lipper peers, paying no attention to the bottom $75\%$ to $80\%$ of their style category.
+
+\subsection{Replacing tiny holdings}\label{sec:ex2}
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lccc @{}}
+\toprule
+ & \multicolumn{3}{c}{Dependent variable: $\mathrm{Refill}_{fe}$ (slots)} \\
+\cmidrule(lr){2-4}
+ & Pooled & By stake size & Local-linear RD \\
+ & holder & bins & ($w_{fj} \le 0.50\%$) \\
+ & (1) & (2) & (3) \\
+\midrule
+Target holder ($\mathbf{1}\{w_{fj} > 0\}$) & $0.882$\sym{***} &  & $0.883$\sym{**} \\
+ & $(0.068)$ &  & $(0.397)$ \\[3pt]
+Micro stakes ($0 < w_{fj} \le 0.10\%$) &  & $0.959$\sym{**} &  \\
+ &  & $(0.422)$ &  \\[3pt]
+Tiny stakes ($0.10\% < w_{fj} \le 0.25\%$) &  & $0.891$\sym{***} &  \\
+ &  & $(0.344)$ &  \\[3pt]
+Small stakes ($0.25\% < w_{fj} \le 0.75\%$) &  & $1.016$\sym{***} &  \\
+ &  & $(0.136)$ &  \\[3pt]
+Medium stakes ($0.75\% < w_{fj} \le 2.00\%$) &  & $0.850$\sym{***} &  \\
+ &  & $(0.085)$ &  \\[3pt]
+Large stakes ($w_{fj} > 2.00\%$) &  & $0.824$\sym{***} &  \\
+ &  & $(0.104)$ &  \\[3pt]
+Target weight ($w_{fj}$, in \%) &  &  & $0.414$ \\
+ &  &  & $(1.218)$ \\
+\midrule
+Deal FE & Yes & Yes & Yes \\
+Fund FE & Yes & Yes & Yes \\
+Flow and portfolio controls & Yes & Yes & Yes \\
+Observations & $111{,}039$ & $111{,}039$ & $93{,}652$ \\
+\bottomrule
+\end{tabular*}
+\caption{\label{tab:ex2}{\color{ChadRed}\bfseries Portfolio replacement around 100\%-cash acquisitions by pre-deal stake size.}\\
+{\small Regressions of net portfolio replacement ($\mathrm{Refill}_{fe} = n^{\mathrm{ent}}_{fe} - n^{\mathrm{oth\_ex}}_{fe}$, equal to new stock purchases minus non-target exits, in stocks) around completed US 100\%-cash acquisitions (2002--2024) among active US equity mutual funds holding $20 \le N_{f,0} \le 100$ stocks prior to announcement ($20{,}676$ target holders). Column~(1) estimates the pooled target-holder indicator; Column~(2) splits holders into five pre-deal target-weight bins (omitted category: non-holders); Column~(3) restricts to fund-deals with $w_{fj} \le 0.50\%$ and estimates a local-linear regression discontinuity as target weight approaches zero ($w_{fj} \downarrow 0^+$). All columns include deal and fund fixed effects, controls for fund flows, pre-deal holding count $N_{f,0}$, $\ln N_{f,0}$, and reporting-window length, and 1\% tail screens. Standard errors two-way clustered by deal and fund are in parentheses. $*$, $**$, and $***$ indicate statistical significance at the 10\%, 5\%, and 1\% levels.}}
+\end{table}
+
+Table~\ref{tab:ex2} tests Column~(2) of Table~\ref{tab:separation} by asking what happens to a fund's stock count when a cash acquisition deletes a tiny holding. Under standard smooth portfolio choice or a slack linear holding cost, losing a tiny position releases almost no cash and leaves the rest of the portfolio unchanged, so net replacement approaches zero as target weight approaches zero. Under a binding cap on the number of holdings, losing even a tiny position frees a slot and triggers a discrete replacement purchase. We measure net replacement directly as new stock purchases minus non-target exits ($\mathrm{Refill}_{fe} = n^{\mathrm{ent}}_{fe} - n^{\mathrm{oth\_ex}}_{fe}$), controlling for deal and fund fixed effects, fund flows, pre-deal holding count $N_{f,0}$ and $\ln N_{f,0}$, and reporting-window length.
+
+When a cash takeover removes a large holding, the fund receives a sizable cash payout and may naturally open a new position to put that cash to work. When a takeover removes a holding below $0.10\%$, the cash payout is negligible and the portfolio's risk profile barely changes, so standard continuous portfolio choice predicts almost zero new stock purchases. But Table~\ref{tab:ex2} shows the opposite. Fund managers replace the delisted stock at the same near-one-for-one rate regardless of how much capital was invested in it. On average in Column~(1), target holders add $0.882$ net stocks. Splitting holders across five stake-size bins in Column~(2) produces a completely flat profile, with micro positions at or below $10$ basis points triggering $0.959$ replacement stocks compared to $0.824$ for positions above $200$ basis points. Restricting to small stakes ($w_{fj} \le 0.50\%$) in Column~(3) confirms a discrete jump of $0.883$ stocks right at zero weight and a flat slope on position size ($0.414$). Because a $10$-basis-point payout is far too small to motivate cash reinvestment, active funds behave as if they manage a fixed number of $K_f$ names, consistent with the holding-count rigidity as funds grow in \citet{PW08} and the limited monitoring capacity in \citet{VNV10} and \citet{KVNV16}, so losing even a tiny holding opens a vacancy that managers immediately fill.
+
+\subsection{Asymmetric entry and proportional scaling}\label{sec:ex3}
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lccc @{}}
+\toprule
+ & \multicolumn{2}{c}{Extensive margin: entry hazard (bp)} & Intensive margin \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}
+ & Core entry & Peripheral entry & Continuing holdings \\
+ & ($M_{fk} = 1$) & ($M_{fk} = 0$) & $\Delta \ln(mv_{\mathrm{core}}/mv_{\mathrm{periph}})$ \\
+ & (1) & (2) & (3) \\
+\midrule
+Core target deleted ($M_{fj} = 1$) & $4.341$\sym{***} & $0.476$\sym{*} & $-0.0007$ \\
+ & $(1.350)$ & $(0.270)$ & $(0.0024)$ \\[3pt]
+Peripheral target deleted ($M_{fj} = 0$) & $4.654$\sym{***} & $0.234$ & $0.0016$ \\
+ & $(1.146)$ & $(0.208)$ & $(0.0019)$ \\
+\midrule
+Off-diagonal asymmetry ($D^{\mathrm{ext}}_{0 \to 1} - D^{\mathrm{ext}}_{1 \to 0}$) & \multicolumn{2}{c}{$4.179$\sym{***}} & --- \\
+ & \multicolumn{2}{c}{$(1.158)$} & \\
+\midrule
+Deal FE & Yes & Yes & Yes \\
+Fund FE & Yes & Yes & Yes \\
+Flow and portfolio controls & Yes & Yes & Yes \\
+Fund-deals & $91{,}135$ & $91{,}135$ & $91{,}135$ \\
+\bottomrule
+\end{tabular*}
+\caption{\label{tab:ex3}{\color{ChadRed}\bfseries Core versus peripheral reallocation around 100\%-cash acquisitions.}\\
+{\small Regressions of new stock entry and continuing-holding growth around completed US 100\%-cash acquisitions (2002--2023) across $91{,}135$ fund-deals ($17{,}960$ target holders: $7{,}018$ core and $10{,}942$ peripheral). For each fund-quarter, stocks are classified as core ($M_{fk} = 1$) if their Euclidean distance from the fund's value-weighted portfolio centroid across five standardised characteristics (log market equity, book-to-market, operating profitability, asset growth, and market beta) lies below the fund's median held distance, and peripheral ($M_{fk} = 0$) otherwise; targets are scored against the leave-target-out centroid. Columns~(1) and~(2) report the effect of holding a deleted core or peripheral target on the entry probability of an unheld core or peripheral stock (in basis points per unheld stock, weighted by candidate-pool size), with deal-by-bucket and fund-by-bucket fixed effects and bucket-interacted controls for fund flows, $N_{f,0}$, $\ln N_{f,0}$, and reporting-window length. The off-diagonal asymmetry row reports the difference between core entry after a peripheral loss and peripheral entry after a core loss ($D^{\mathrm{ext}}_{0 \to 1} - D^{\mathrm{ext}}_{1 \to 0}$). Column~(3) regresses the log market-value growth of core relative to peripheral continuing holdings on the same fund-deals (after a 1\% tail screen) on the same target-holder indicators, fixed effects, and controls. Standard errors two-way clustered by deal and fund are in parentheses. $*$, $**$, and $***$ indicate statistical significance at the 10\%, 5\%, and 1\% levels.}}
+\end{table}
+
+Section~\ref{sec:ex2} showed that when a fund loses a stock in a cash takeover, it immediately refills the open slot. The natural next question is which stocks the fund buys to refill that slot. And does the fund scale existing holdings? To answer both questions, we split the equity market for each fund-quarter into two groups based on how closely each stock resembles the fund's existing portfolio. We use the five standardised characteristics (log market equity, book-to-market, operating profitability, asset growth, and market beta), and compute the fund's value-weighted average style and measure every stock's Euclidean distance from that centre. Stocks closer than the fund's median held distance are core stocks ($M_{fk} = 1$), while stocks farther away are peripheral stocks ($M_{fk} = 0$). Each takeover target $j$ is scored against the fund's leave-target-out style centre so the target itself cannot affect its own classification.
+
+Suppose a fund loses an atypical, peripheral stock in a cash takeover. If the fund held that peripheral stock because it wanted exactly that type of exposure, or if it searched symmetrically across the full universe, losing a peripheral stock should prompt it to buy another peripheral stock. Columns~(1) and~(2) in Table~\ref{tab:ex3} show the exact opposite. When a fund loses a core target, the probability of buying an unheld core stock jumps by $4.341$ basis points, while the probability of buying an unheld peripheral stock moves by only $0.476$ basis points. When a fund loses a peripheral target, the probability of buying an unheld core stock jumps by an almost identical $4.654$ basis points, while peripheral entry stays flat at $0.234$ basis points. The off-diagonal gap between core entry after a peripheral loss and peripheral entry after a core loss is $4.179$ basis points. Regardless of which stock disappears, managers refill the vacated slot from their high-attention core universe. This behaviour matches the directional removal pattern of limited consideration \citep{MM14}.
+
+We then check in column~(3) whether the same funds tilt their continuing holdings toward core or peripheral stocks after the takeover, regressing the relative dollar growth of core versus peripheral continuing holdings on the exact same core and peripheral target deletions. Both estimates are indistinguishable from zero ($-0.0007$ after a core loss and $0.0016$ after a peripheral loss). Institutional portfolios scale existing holdings proportionally in Stage~2 (IIA), while drawing new stock purchases asymmetrically from a narrow core consideration set in Stage~1. Appendix Table~\ref{tab:app_core_rob} shows that the same asymmetric core entry and zero continuing-holdings tilt hold across tighter and wider Euclidean distance cutoffs (25th and 75th percentiles), $L_1$ Manhattan distance, a two-dimensional size-by-book-to-market distance, and coarse $5 \times 5$ size-by-book-to-market cells.
+
+% =============================================================================
+% SECTION 5: STRUCTURAL ESTIMATION
+% =============================================================================
+\section{Model Estimation}\label{sec:struct}
+
+We have established in the previous section three model-free facts that are suggestive of our proposed two-stage mechanism with limited attention. We now estimate the model sequentially on mutual fund and Form~13F holdings. Section~\ref{sec:zeros_emp} estimates Stage-2 conditional portfolio demand ($b_0$ and $\hat{\delta}_{kt}$) and proves why conditioning on held stocks avoids the upward-sloping demand bias of single-stage estimation. Section~\ref{sec:m4} then plugs those Stage-2 valuation scores into Stage~1 to estimate consideration, waking, and switching costs out of sample on active mutual funds and across all six Form~13F investor types.
+
+\subsection{Stage-2 demand estimation and single-stage bias}\label{sec:prop4}\label{sec:zeros_emp}
+
+We start by estimating Stage~2. Conditional portfolio weights help pinning down $\hat{\delta}_{kt}$ and price slope $b_0$, which then enter the Stage-1. Separating Stage~2 from Stage~1 also resolves a well-known puzzle in asset demand estimation. In \citet{KY19}, dollar portfolio weights scale with price as $p_k^{b_0}$, so the number of shares demanded scales as $p_k^{b_0 - 1}$ and slopes downward only when $b_0 < 1$. Yet when a single-stage estimator pools zero holdings with positive holdings across an institution's investment universe, unconstrained estimates frequently hit $b_0 \ge 1$, implying upward-sloping share demand curves \citep{vBDO25}. Applied work therefore constrains $b_0 < 1$ by assumption or drops zeros without modelling selection \citep{KY19}.
+
+Limited attention provides a direct economic explanation for why single-stage estimates end up above one. Higher prices lead to higher market capitalisation. Larger, higher-priced firms receive broader analyst coverage, clear institutional liquidity screens, and enter benchmark indices, so higher prices make a stock more visible and raise the probability $P_{fk}(p, x) = \Pr(D_{fk} = 1 \mid p, x)$ that an institution holds it at all ($D_{fk} = \mathbf{1}\{w_{fk} > 0\}$). Even when an investor's true position sizing slopes down sharply conditional on holding the stock, $\E[w_{fk}/w_{f0} \mid D_{fk} = 1, p, x] = \exp(a_{fk} + b_0 \ln p_k + b_x' x_k)$ with $b_0 < 1$, the law of iterated expectations gives unconditional relative weights across held and zero-weight stocks as $\E[w_{fk}/w_{f0} \mid p, x] = P_{fk}(p, x)\exp(a_{fk} + b_0 \ln p_k + b_x' x_k)$. Taking logarithms and differentiating with respect to $\ln p_k$ yields
+\begin{equation}\label{eq:zeros_bias}
+  \tilde{b}_{0,fk} \equiv \frac{\partial \ln \E[w_{fk}/w_{f0} \mid p, x]}{\partial \ln p_k} = b_0 + \frac{\partial \ln P_{fk}(p, x)}{\partial \ln p_k}.
+\end{equation}
+Any single-stage estimator pooling zeros with positive holdings therefore recovers the sum of the true conditional price slope $b_0$ and the price elasticity of holding probability $\partial \ln P_{fk}/\partial \ln p_k$, violating downward-sloping share demand ($\tilde{b}_0 \ge 1$) whenever $\partial \ln P_{fk}/\partial \ln p_k \ge 1 - b_0$. Portfolio sparsity magnifies that second term. For instance, under a logistic inclusion probability $P_{fk} = \Lambda(\alpha_0 + \alpha_p \ln p_k + \dots)$ with slope $\alpha_p > 0$, the inclusion elasticity equals $\partial \ln P_{fk}/\partial \ln p_k = \alpha_p(1 - P_{fk})$. A typical active institution holds only about $5\%$ of the investable stock universe, therefore the extensive-margin visibility slope passes nearly one-for-one into the single-stage coefficient $\tilde{b}_0$.\footnote{A simple numerical example illustrates how easily visibility flips the sign of estimated demand. Suppose true conditional portfolio demand has $b_0 = 0.20$, so share demand slopes down cleanly with own-price elasticity $1 - b_0 = 0.80$ (consistent with Slutsky negative definiteness in Proposition~\ref{prop:roy_kslot}). Take a baseline holding probability of $P_{fk} = 0.05$ and a large-cap visibility logit slope of $\alpha_p = 0.90$. The extensive-margin elasticity is then $\partial \ln P_{fk}/\partial \ln p_k = 0.95 \times 0.90 = 0.855$, pushing the single-stage pooled slope to $\tilde{b}_0 = 0.20 + 0.855 = 1.055 > 1$. Pooling zeros with positive holdings makes a genuinely downward-sloping demand curve appear upward-sloping, and even when $\tilde{b}_0$ stays below one, omitting Stage~1 biases estimated market-clearing elasticities downward by attributing large-cap visibility to intensive price insensitivity.} Following \citet{ST06}, \citet{KY19} include zero holdings in a nonlinear levels estimator so that taking logs does not drop zeros and create selection bias. That levels estimator recovers $b_0$ cleanly only when the probability of a zero holding is orthogonal to market equity conditional on characteristics; under limited attention, higher-cap stocks are far more likely to be considered, so pooling zeros into a single-stage levels equation introduces the positive extensive-margin bias $\partial \ln P_{fk}/\partial \ln p_k$. Separating the two stages avoids both the extensive-margin visibility bias of single-stage levels estimation and the selection bias of naively dropping zeros. Estimating Stage-2 weights strictly within the set of held stocks $S_{ft}$ (and, to guard against contemporaneous entry selection, within predetermined lagged holding sets $S_{f,t-1}$) acts as a sufficient-set estimator in the sense of \citet{CGI21}, differencing out Stage-1 consideration and visibility bias without imposing any parametric assumption on $\phi$ or $\mu$, while Stage~1 deals explicitly with the zeros.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} llccc @{}}
+\toprule
+Sample / estimator & Support ($N$) & $\hat{b}_0$ (SE) & $1 - \hat{b}_0$ & Cap / $\hat{\alpha}_{\mathrm{lme}}$ \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Panel A: 13F institutional replication (2005--2017, 2SLS on $w > 0$ vs.\ KY19 GMM with 11q zeros; col.\ 5: AUM $\ge 1$)}} \\[2pt]
+Banks ($1{,}413$ mgr-qtrs) & 2SLS / GMM & $0.299$ / $-0.038$ & $0.701$ / $1.038$ & $73.7\%$ / $72.0\%$ \\
+Insurers ($459$ mgr-qtrs) & 2SLS / GMM & $0.417$ / $0.262$ & $0.583$ / $0.738$ & $43.3\%$ / $51.3\%$ \\
+Inv.\ advisors ($12{,}153$ mgr-qtrs) & 2SLS / GMM & $0.242$ / $0.251$ & $0.758$ / $0.749$ & $16.4\%$ / $26.8\%$ \\
+Mutual fund fam.\ ($2{,}092$ mgr-qtrs) & 2SLS / GMM & $0.346$ / $0.473$ & $0.654$ / $0.527$ & $54.8\%$ / $67.6\%$ \\
+Pensions ($323$ mgr-qtrs) & 2SLS / GMM & $0.466$ / $0.553$ & $0.534$ / $0.447$ & $41.3\%$ / $48.1\%$ \\
+Other institutions ($822$ mgr-qtrs) & 2SLS / GMM & $0.256$ / $0.226$ & $0.744$ / $0.774$ & $52.1\%$ / $61.4\%$ \\
+\addlinespace[5pt]
+\multicolumn{5}{@{}l}{\textit{Panel B: Active US mutual funds on identical fund-quarters (counterfactual-AUM control function, fund-quarter FE)}} \\[2pt]
+Single-stage IV-PPML & Full $U_{ft}$ ($1{,}313{,}516$) & $0.7134^{***}$ $(0.0566)$ & $0.2866$ & $53.3\%$ classes $\ge 1$ \\
+Stage-2 IV-PPML & Held $S_{ft}$ ($58{,}057$) & $0.1436^{***}$ $(0.0239)$ & $0.8564$ & $0.0\%$ classes $\ge 1$ \\
+Stage-2 linear 2SLS & Held $S_{ft}$ ($58{,}057$) & $0.1918^{***}$ $(0.0202)$ & $0.8082$ & $0.0\%$ classes $\ge 1$ \\
+Stage-1 inclusion logit ($\hat{\alpha}_{\mathrm{lme}}$) & Full $U_{ft}$ ($1{,}313{,}516$) & $0.7792^{***}$ $(0.0596)$ & --- & $r(\text{wedge},\hat{\alpha}) = 0.977$ \\
+\addlinespace[5pt]
+\multicolumn{5}{@{}l}{\textit{Panel C: Predetermined sufficient-set robustness on active mutual funds \citep{CGI21}}} \\[2pt]
+Stage-2 IV-PPML, continuing & $S_{f,t-1} \cap S_{ft}$ ($52{,}255$) & $0.1494^{***}$ $(0.0241)$ & $0.8506$ & --- \\
+Stage-2 IV-PPML, lagged (incl.\ exits) & $S_{f,t-1}$ ($58{,}321$) & $0.1561^{***}$ $(0.0264)$ & $0.8439$ & --- \\
+Stage-2 IV-PPML, two-quarter union & $S_{f,t-1} \cup S_{ft}$ ($63{,}982$) & $0.1504^{***}$ $(0.0253)$ & $0.8496$ & --- \\
+\addlinespace[5pt]
+\multicolumn{5}{@{}l}{\textit{Panel D: 13F decomposition by institutional type (2005--2017, $U_{11q}$, counterfactual-AUM control function, mgr-quarter FE)}} \\[2pt]
+Banks ($213$ inst., $664$k) & 1-Stage / Stage-2 & $0.369^{***}$ / $0.096^{**}$ & $0.631$ / $0.904$ & $\hat{\alpha}_{\mathrm{lme}} = 0.914^{***}$ \\
+Insurers ($62$ inst., $141$k) & 1-Stage / Stage-2 & $0.344^{***}$ / $0.153$ & $0.656$ / $0.847$ & $\hat{\alpha}_{\mathrm{lme}} = 1.267^{***}$ \\
+Inv.\ advisors ($250$ inst., $687$k) & 1-Stage / Stage-2 & $0.613^{***}$ / $0.327^{***}$ & $0.387$ / $0.673$ & $\hat{\alpha}_{\mathrm{lme}} = 0.671^{***}$ \\
+Mutual fund fam.\ ($250$ inst., $1.09$M) & 1-Stage / Stage-2 & $0.674^{***}$ / $0.333^{***}$ & $0.326$ / $0.667$ & $\hat{\alpha}_{\mathrm{lme}} = 0.632^{***}$ \\
+Pensions ($51$ inst., $240$k) & 1-Stage / Stage-2 & $1.014^{***}$ / $0.521^{***}$ & $-0.014$ / $0.479$ & $\hat{\alpha}_{\mathrm{lme}} = 1.319^{***}$ \\
+Other institutions ($250$ inst., $323$k) & 1-Stage / Stage-2 & $0.411^{***}$ / $0.269^{***}$ & $0.589$ / $0.731$ & $\hat{\alpha}_{\mathrm{lme}} = 0.449^{***}$ \\
+\bottomrule
+\end{tabular*}
+\caption{\label{tab:prop4}{\color{ChadRed}\bfseries Single-stage and Stage-2 price slopes across mutual funds and Form~13F institutions.}\\
+{\small Panel A reports manager-quarter median $\hat{b}_0$ and AUM-weighted shares hitting $\hat{b}_0 \ge 1$ from linear two-stage least squares (positive holdings) and \citet{KY19} GMM (including 11-quarter zero holdings) on 2005--2017 Form~13F filings. Panels B through D hold the leave-one-out counterfactual-AUM price control function, accounting covariates (log book equity, operating profitability, asset growth, dividends-to-book, and market beta), and manager-quarter fixed effects identical across rows. Panel C restricts active mutual fund Stage-2 IV-PPML to predetermined sufficient sets following \citet{CGI21}. Standard errors clustered by fund or institution are in parentheses. In Panel D, standard errors on single-stage and Stage-2 $\hat{b}_0$ are $(0.072 / 0.042)$ for banks, $(0.122 / 0.158)$ for insurers, $(0.053 / 0.037)$ for investment advisors, $(0.041 / 0.027)$ for mutual fund families, $(0.064 / 0.055)$ for pensions, and $(0.040 / 0.037)$ for other institutions. $*$, $**$, and $***$ indicate statistical significance at the 10\%, 5\%, and 1\% levels.}}
+\end{table}
+
+We test~\eqref{eq:zeros_bias} in Table~\ref{tab:prop4} across four complementary samples. Panel~A begins by documenting how often unconstrained estimates hit the $b_0 \ge 1$ boundary in a manager-quarter replication of \citet{KY19} across all six Form~13F institutional types over 2005--2017. Including 11-quarter zero holdings via single-stage GMM raises the AUM-weighted share of manager-quarters hitting $\hat{b}_0 \ge 1$ in five of the six institutional classes, reaching $67.6\%$ of AUM for mutual fund families (up from $54.8\%$), $61.4\%$ for other institutions ($52.1\%$), $51.3\%$ for insurers ($43.3\%$), $48.1\%$ for pensions ($41.3\%$), and $26.8\%$ for investment advisors ($16.4\%$), while banks already sit above $72\%$ under both estimators.
+
+Panel~B tests~\eqref{eq:zeros_bias} directly on active US mutual funds by running the exact same levels estimator with and without zero holdings. We estimate the exponential portfolio-weight equation in levels by Poisson pseudo-maximum likelihood (PPML), which accommodates exact zeros and recovers the same slope $b_0$ as a log-linear model when the conditional mean is exponential. We address price endogeneity with a control function \citep{Woo15}, regressing log market equity in a first stage on the \citet{KY19} leave-one-out counterfactual-AUM instrument, accounting covariates, and quarter fixed effects, and including the resulting first-stage residual inside the PPML regression (which we label IV-PPML) alongside fund-quarter fixed effects that absorb the outside asset weight $w_{f0t}$.
+
+Comparing the first two rows of Panel~B isolates the effect of pooling zeros. Running IV-PPML across each fund's full Lipper investable universe produces a single-stage price slope of $\tilde{b}_0 = 0.7134$, and when estimated separately by Lipper objective class, $53.3\%$ of classes cross $\tilde{b}_0 \ge 1$. Running the exact same IV-PPML specification on held positions $S_{ft}$ alone lowers the Stage-2 slope to $\hat{b}_0 = 0.1436$, with $0.0\%$ of Lipper classes at or above one; standard log-linear 2SLS on $S_{ft}$ yields a nearly identical slope of $0.1918$. To verify that the gap comes from extensive-margin visibility, the fourth row estimates a logit of the binary holding indicator $D_{fkt} = \mathbf{1}\{w_{fkt} > 0\}$ on log market equity using the same control function, covariates, and fund-quarter fixed effects across $U_{ft}$. That Stage-1 inclusion logit recovers a large-cap visibility slope of $\hat{\alpha}_{\mathrm{lme}} = 0.7792$. Figure~\ref{fig:visibility_bias} plots these estimates across all $15$ Lipper objective classes. In Panel~A, Stage-2 conditional price slopes cluster tightly between $0.02$ and $0.31$ in every style, whereas single-stage slopes cross the $b_0 = 1$ upward-sloping boundary in eight of fifteen styles, reaching $2.82$ in Large-Cap Growth. In Panel~B, the empirical single-stage bias $\tilde{b}_0 - \hat{b}_0$ lines up almost one-for-one with the Stage-1 visibility slope $\hat{\alpha}_{\mathrm{lme}}$ ($r = 0.977$), matching the additive decomposition~\eqref{eq:zeros_bias}. Moreover controlling for analyst coverage in Panel~B reduces the single-stage price-slope wedge by only $10.7\%$ ($0.570$ to $0.509$) and leaves $53.3\%$ of Lipper classes above $1$, confirming that the bias reflects broader market-cap visibility beyond sell-side analyst counts alone.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_visibility_bias.pdf}
+\caption{\label{fig:visibility_bias}{\color{ChadRed}\bfseries Single-stage price-slope bias and visibility across mutual fund styles.}\\
+{\small Estimates are obtained separately within each of the $15$ Lipper equity objective classes on active US mutual funds (2005 Q4--2016 Q4, $1{,}313{,}516$ fund-stock-quarter observations across investable universes $U_{ft}$ and $58{,}057$ held positions $S_{ft}$), using the same \citet{KY19} leave-one-out counterfactual-AUM price control function, accounting covariates (log book equity, operating profitability, asset growth, dividends-to-book, and market beta), and fund-quarter fixed effects. Panel~A plots Stage-2 IV-PPML price slopes $\hat{b}_0$ on held stocks $S_{ft}$ (blue circles) and single-stage IV-PPML price slopes $\tilde{b}_0$ across $U_{ft}$ (red triangles), with the shaded region marking $b_0 \ge 1$. Panel~B plots the difference $\tilde{b}_0 - \hat{b}_0$ against the Stage-1 logit slope of $D_{fkt} = \mathbf{1}\{w_{fkt} > 0\}$ on log market equity ($\hat{\alpha}_{\mathrm{lme}}$), with the $45$-degree dashed line and the OLS fit ($r = 0.977$).}}
+\end{figure}
+
+An issue with controlling for contemporaneous holdings is contemporaneous positive demand shocks. We address this selection issue in Panel~C using the predetermined sufficient-set estimator of \citet{CGI21}. Re-estimating Stage-2 IV-PPML on continuing holdings $S_{f,t-1} \cap S_{ft}$, on the predetermined lagged portfolio $S_{f,t-1}$ including exits to zero, and on the two-quarter union $S_{f,t-1} \cup S_{ft}$ yields $\hat{b}_0 = 0.1494$, $0.1561$, and $0.1504$, respectively. 
+
+Finally, in Panel~D we scale the exact same IV-PPML decomposition to all six 13F institutional types over 2005--2017 using each institution's 11-quarter investment universe $U_{11q}$. Pooling zeros with positive holdings raises $\hat{b}_0$ in every single institutional class by $0.142$ to $0.492$, mirroring each type's Stage-1 inclusion slope $\hat{\alpha}_{\mathrm{lme}}$. Pension funds exhibit the strongest large-cap visibility slope ($\hat{\alpha}_{\mathrm{lme}} = 1.319$), pushing single-stage pooled demand to $\tilde{b}_0 = 1.014$, whereas Stage-2 conditioning recovers $\hat{b}_0 = 0.521$. Across all six institutional classes, conditional Stage-2 demand satisfies $\hat{b}_0 \le 0.521$, confirming downward-sloping intensive demand throughout. We therefore conclude from Figure~\ref{fig:visibility_bias} and Panel~D in Table \ref{tab:prop4} that the issue of upward sloping demand in single stage estimation arises from the issue of correlation between market cap and visibility in the first stage, providing an attention-based resolution complementary to dynamic instrument confounding \citep{vBDO25} and short-sale belief censoring \citep{Graves26}.
+
+\subsection{Stage-1 attention estimation}\label{sec:m4}\label{sec:m4_13f}
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lccccccc @{}}
+\toprule
+ & & OOS & Entry & Retain & Top-10\% & Mean $\hat{\phi}$ & Switch.\ cost \\
+Model & Params & log-loss & LL & LL & hit rate & ($\E[|C|]$) & $\hat{s}$ (SE) \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Panel A: Full-consideration benchmarks ($\phi = 1,\; \mu = 1$)}} \\[2pt]
+M1.\ Shared-score full consideration & $4$ & $0.03279$ & $0.02138$ & $0.31439$ & $38.5\%$ & $100.0\%$ ($946$) & $6.897^{***}$ $(0.103)$ \\
+M1-Rich.\ Flexible full consideration & $11$ & $0.03157$ & $0.02045$ & $0.30595$ & $43.6\%$ & $100.0\%$ ($946$) & $6.282^{***}$ $(0.090)$ \\
+\addlinespace[5pt]
+\multicolumn{8}{@{}l}{\textit{Panel B: Limited-attention models}} \\[2pt]
+M2.\ Incumbent inattention ($\phi{=}1, \mu{<}1$) & $7$ & $0.03232$ & $0.02124$ & $0.30584$ & $38.5\%$ & $100.0\%$ ($946$) & $4.285^{***}$ $(1.232)$ \\
+M3.\ Pipeline consideration ($\phi{<}1, \mu{=}1$) & $8$ & $0.03166$ & $0.02049$ & $0.30737$ & $43.8\%$ & $8.7\%$ ($83$) & $4.925^{***}$ $(0.142)$ \\
+M4.\ Hybrid attentive $K$-slot ($\phi{<}1, \mu{<}1$) & $11$ & $0.03152$ & $0.02041$ & $0.30583$ & $43.9\%$ & $10.4\%$ ($99$) & $1.189$ $(0.751)$ \\
+M4-PrefDep.\ Hybrid + $\phi(\hat{\delta}_{kt})$ & $12$ & $0.03147$ & $0.02036$ & $0.30576$ & $43.0\%$ & $7.9\%$ ($75$) & $-0.331$ $(4.152)$ \\
+M4-IBES.\ Hybrid + $\phi(\mathrm{IBES})$ & $12$ & $0.03146$ & $0.02035$ & $0.30575$ & $44.2\%$ & $7.6\%$ ($72$) & $0.164$ $(0.661)$ \\
+\bottomrule
+\end{tabular*}
+\caption{\label{tab:oos_hybrid}{\color{ChadRed}\bfseries Out-of-sample evaluation of nested Stage-1 models on active mutual funds.}\\
+{\small Factored maximum likelihood estimates trained on $703{,}947$ non-event fund-stock-quarter observations (2006 Q2--2016 Q4, $320$ active mutual funds) using pre-holdout Stage-2 valuation scores $\hat{\delta}_{kt}$ and evaluated out of sample on $3{,}559{,}535$ unsubsampled holdout observations (2017 Q1--2023 Q4, $256$ funds). Columns report parameter counts, overall, entry, and retention out-of-sample log-loss, the top-decile entry hit rate, mean consideration probability $\hat{\phi}$ (with expected pipeline size $\E[|C|]$ out of $946$ unheld peers in parentheses), and estimated switching cost $\hat{s}$ (in log-odds units of clearing the portfolio cutoff) with fund-clustered sandwich standard errors ($320$ funds) in parentheses. Delta-method fund-clustered standard errors for $\hat{\phi}$ are $1.0\%$ (M3), $2.8\%$ (M4), $15.5\%$ (M4-PrefDep), and $1.5\%$ (M4-IBES). Out-of-sample log-likelihood differences across the $256$ holdout funds yield fund-clustered $t$-statistics of $10.31$ (M4 vs.\ M1), $0.70$ (M4 vs.\ M1-Rich), $1.88$ (M4-PrefDep vs.\ M4), and $4.13$ (M4-IBES vs.\ M4). M1-Rich interacts all covariates with lagged holding status $D_{fk,t-1}$ under full consideration. M4-PrefDep adds $\hat{\delta}_{kt}$ inside $\phi_{fkt}$ following \citet{BMT21}. M4-IBES adds $\operatorname{arcsinh}(\mathrm{NumEst}_{kt})$ inside $\phi_{fkt}$. $*$, $**$, and $***$ indicate statistical significance at the 10\%, 5\%, and 1\% levels.}}
+\end{table}
+
+We now turn to the estimation of Stage~1. Three economic questions guide the estimation. How large is the universe of zero-weight stocks a fund actively screens each quarter ($\phi$), how often do managers wake up to review existing holdings ($\mu$), and how much of observed portfolio persistence reflects limited attention versus actual trading or switching costs ($s$)? To prevent look-ahead bias, we split the sample at the end of 2016. Both the Stage-2 valuation scores $\hat{\delta}_{kt}$ and the Stage-1 transition probabilities~\eqref{eq:factored_P} are estimated strictly on active US mutual fund holdings through 2016 Q4, and we then freeze all parameters to evaluate how accurately each model predicts quarterly entries and exits out of sample over 2017 Q1--2023 Q4. Taking Stage~2 as given, we build $\hat{\delta}_{kt}$ from the instrumented log market equity of Section~\ref{sec:zeros_emp} so contemporaneous price-demand shocks do not enter Stage~1, pair it with predetermined fund-stock shifters (prior-holding familiarity, style distance from the fund's lagged portfolio, and lagged slot share), and estimate the full-consideration models by binary logit and the limited-attention models as nonlinear mixtures of logits by maximum likelihood.
+
+The results for seven nested specifications are reported in Table~\ref{tab:oos_hybrid}. We evaluate out-of-sample fit using two metrics: log-loss (the negative average log-likelihood per stock-quarter on the 2017--2023 holdout, where lower values indicate better forecasts) and the top-decile entry hit rate (the share of a fund's actual new purchases that fall in the top $10\%$ of its unheld Lipper peers when ranked by predicted purchase probability). The full-consideration baseline (M1) assumes managers review every incumbent and every unheld peer each quarter, so it can match low quarterly turnover only by imputing a very large switching cost ($\hat{s} = 6.897$). Measured in log-odds units of clearing the portfolio cutoff $\gamma_{ft}^\star$, $\hat{s} = 6.897$ implies that an incumbent enjoys $e^{6.897} \approx 989$ times higher odds of clearing the quality bar than an otherwise identical unheld stock. Allowing managers to leave incumbents unreviewed (M2) immediately improves retention forecasts (retention log-loss drops from $0.31439$ to $0.30584$), while leaving entry rankings unchanged ($38.5\%$ top-decile hit rate) because M2 still assumes full consideration over unheld stocks and therefore ranks all unheld peers solely by Stage-2 attractiveness $\hat{\delta}_{kt}$. Allowing managers to screen a narrow subset of unheld peers (M3) improves entry forecasts ($0.02138$ to $0.02049$) and raises the top-decile hit rate to $43.8\%$. Combining both channels in our hybrid model (M4) delivers the best fit on both entries and exits together (overall log-loss $0.03152$, top-decile hit rate $43.9\%$).
+
+A natural objection to comparing M4 against M1 is that M4 has $11$ parameters compared to $4$ and includes additional variables (market capitalisation, style distance, and prior-holding familiarity) in $\phi$ and $\mu$. To separate functional form from parameter count, Table~\ref{tab:oos_hybrid} includes an $11$-parameter full-consideration benchmark (M1-Rich) that puts all of those exact same covariates directly into a standard logit ($\phi = \mu = 1$) with separate slopes for entries and retentions. The two models use identical inputs and differ solely in their structure, because M1-Rich enters visibility and familiarity directly into preferences while M4 places them inside the two-stage attention equations $P_E = \phi q^E$ and $P_R = (1 - \mu) + \mu q^R$. Even with identical inputs and flexibility, hybrid M4 predicts 2017--2023 holdings more accurately than M1-Rich. The most important point, though, is that forcing visibility and inertia into a single full-consideration logit distorts estimated preferences: under M1-Rich, Stage-2 stock attractiveness receives a negative weight ($\hat{c} = -1.088$) and matching low turnover still requires a very large switching cost ($\hat{s} = 6.282$, representing a $535\times$ incumbent odds ratio). When we place visibility and waking in Stage~1 we get again a positive weight on stock attractiveness ($\hat{c} = 0.287$); managers review $13.6\%$ of incumbents each quarter (waking more often when a held stock's valuation appeal falls, $\hat{\tau}_\delta = -0.890$) and screen $10.4\%$ of unheld Lipper peers, roughly $99$ stocks out of $946$. Implied switching costs are cut by $81\%$ to $1.189$ (a $3.3\times$ odds ratio), and become statistically indistinguishable from zero once both attention margins are modelled. The final two rows of Table~\ref{tab:oos_hybrid} confirm that the attention estimates are stable across two extensions. Allowing more attractive stocks to draw attention directly inside $\phi_{fkt}$ (M4-PrefDep, following \citealp{BMT21}) improves out-of-sample log-loss further to $0.03147$, keeps mean consideration and waking near the baseline ($\bar{\phi} = 7.9\%$, $\bar{\mu} = 12.5\%$), raises conviction sensitivity to $\hat{c} = 0.595$, and drives residual switching costs to $-0.331$. Similarly, controlling for IBES FY1 analyst coverage directly inside $\phi_{fkt}$ (M4-IBES, with Stage-2 $\hat{\delta}_{kt}$ unchanged) yields a positive visibility slope ($\hat{\psi}_{\mathrm{cov}} = 0.346$), reduces log-loss to $0.03146$, lowers switching costs to $0.164$, and raises the top-decile entry hit rate to $44.2\%$. Comparing standard errors across the two final rows highlights the value of exclusion shifters: when we remove the exclusion restriction in M4-PrefDep, standard errors increase, whereas adding an excluded visibility measure in M4-IBES tightens them to $1.5\%$ on $\hat{\phi}$ and $0.661$ on $\hat{s}$.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lccccccc @{}}
+\toprule
+ & Holdout & Qtr.\ & OOS LL & LL gain & $\bar{\phi}$ on $U_{11q}$ & $\bar{\mu}$ & $\hat{s}$ (M1 $\to$ M4) \\
+13F investor type & $N$ & exit & (M1 / M4) & (pts) & (SE) & (SE) & (SE on M4) \\
+\midrule
+Banks & $388{,}389$ & $8.3\%$ & $0.2974$ / $0.2936$ & $1{,}475$ & $46.6\%$ $(3.0\%)$ & $25.4\%$ $(3.0\%)$ & $3.72 \to 1.12^{***}$ $(0.12)$ \\
+Insurers & $71{,}851$ & $7.2\%$ & $0.2637$ / $0.2602$ & $258$ & $30.6\%$ $(3.6\%)$ & $41.8\%$ $(4.3\%)$ & $3.82 \to 1.04^{***}$ $(0.27)$ \\
+Inv.\ advisors & $436{,}091$ & $16.1\%$ & $0.3476$ / $0.3424$ & $2{,}297$ & $24.3\%$ $(1.3\%)$ & $78.4\%$ $(2.6\%)$ & $3.19 \to 0.29$ $(0.32)$ \\
+Mutual fund fam.\ & $475{,}477$ & $13.1\%$ & $0.3476$ / $0.3456$ & $922$ & $42.2\%$ $(2.1\%)$ & $64.1\%$ $(2.4\%)$ & $3.58 \to 1.40^{***}$ $(0.06)$ \\
+Pensions & $201{,}583$ & $9.9\%$ & $0.3200$ / $0.3147$ & $1{,}064$ & $26.2\%$ $(1.8\%)$ & $61.3\%$ $(6.8\%)$ & $3.34 \to 0.19$ $(0.30)$ \\
+Other institutions & $231{,}864$ & $19.3\%$ & $0.4402$ / $0.4378$ & $548$ & $98.6\%$ $(0.4\%)$ & $81.7\%$ $(2.3\%)$ & $2.27 \to 2.05^{***}$ $(0.16)$ \\
+\bottomrule
+\end{tabular*}
+\caption{\label{tab:m4_13f}{\color{ChadRed}\bfseries Hybrid attentive $K$-slot estimates across Form~13F investor types.}\\
+{\small Factored maximum likelihood estimates of hybrid attentive $K$-slot M4 versus full-consideration M1 trained on 2005--2016 Form~13F holdings ($120$ banks, $50$ insurers, $120$ investment advisors, $120$ mutual fund families, $48$ pensions, and $116$ other institutions) and evaluated out of sample on 2017--2023 over each institution's 11-quarter investment universe $U_{11q}$. Columns report holdout observations, the raw mean quarterly portfolio exit rate over 2005--2017, out-of-sample log-loss for M1 and M4, total log-likelihood gain in points, mean consideration probability $\bar{\phi}$, mean waking probability $\bar{\mu}$, and switching-cost estimates $\hat{s}$ under M1 and M4. Institution-level Bayesian bootstrap standard errors are in parentheses. $*$, $**$, and $***$ indicate statistical significance at the 10\%, 5\%, and 1\% levels.}}
+\end{table}
+
+We next apply the same Stage-1 estimator to all six 13F institutional types, estimating parameters on 2005--2016 holdings and evaluating out of sample on 2017--2023 in Table~\ref{tab:m4_13f}. Hybrid M4 beats full-consideration M1 out of sample in every institutional class, gaining between $258$ log-likelihood points (insurers) and $2{,}297$ points (investment advisors). Banks ($\bar{\mu} = 25.4\%$) and insurers ($\bar{\mu} = 41.8\%$) review existing positions least often, consistent with their buy-and-hold nature. Investment advisors ($\bar{\phi} = 24.3\%$) and pension funds ($\bar{\phi} = 26.2\%$) screen the narrowest sets of unheld stocks. Across banks, insurers, investment advisors, mutual fund families, and pension funds, modelling limited attention cuts estimated switching costs by $61\%$ to $94\%$, and leaves switching costs statistically indistinguishable from zero for both investment advisors ($0.29$) and pension funds ($0.19$). The other institutions category (which includes hedge funds, endowments, and high-turnover trading firms) has interesting results. Without any prior imposed on its parameters, M4 estimates that other institutions screen $98.6\%$ of their 11-quarter universe and review $81.7\%$ of incumbents each quarter, leaving switching costs nearly unchanged. The model finds near-full attention precisely among the institutions we expect to behave like arbitrageurs, while we uncover substantial inattention across other institutions. Turnover measures validate this cross-sectional pattern both across and within investor classes. Across the six 13F classes in Table~\ref{tab:m4_13f}, raw quarterly portfolio exit rates rise from $7.2\%$ for insurers and $8.3\%$ for banks to $19.3\%$ for other institutions (which also hold the most concentrated portfolios, with a median of $71$ stocks), moving closely in line with estimated waking $\bar{\mu}$. The same pattern holds in splits of active US mutual funds (untabulated). High-turnover mutual funds wake more than three times as often as low-turnover funds ($20.7\%$ vs.\ $6.4\%$), while both groups still screen narrow subsets ($6.5\%$ and $7.3\%$) and see imputed switching costs collapse once attention is modelled ($5.91$ to $-0.17$ for high-turnover funds and $8.38$ to $0.83$ for low-turnover funds).
+
+% =============================================================================
+% SECTION 6: GENERAL-EQUILIBRIUM ASSET-PRICING COUNTERFACTUALS
+% =============================================================================
+\section{Asset-Pricing Counterfactuals}\label{sec:cf}
+
+We now combine our estimates from Tables~\ref{tab:prop4} and~\ref{tab:m4_13f} with the residual household sector ($\hat{b}_{0,\mathrm{HH}} = 0.341$) to evaluate two market-clearing asset-pricing counterfactuals. As in \citet{KY19}, the household sector is defined stock by stock as total CRSP market capitalisation minus aggregate 13F institutional holdings.
+
+\subsection{Index inclusion and visibility shocks}\label{sec:cf1}
+
+\begin{table}[tp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lccc @{}}
+\toprule
+ & Single-stage & Two-stage & Stage-1 \\
+Scenario & KY19 & 1-quarter & visibility share \\
+\midrule
+Pure visibility shock ($0.10$ log-odds, zero flow) & $0.00\%$ & $0.94\%$ & $100.0\%$ \\
+ & & $[0.87,\; 1.02]$ & \\[3pt]
+Pure visibility shock ($0.25$ log-odds, zero flow) & $0.00\%$ & $2.36\%$ & $100.0\%$ \\
+ & & $[2.19,\; 2.54]$ & \\[3pt]
+Pure visibility shock ($0.50$ log-odds, zero flow) & $0.00\%$ & $4.72\%$ & $100.0\%$ \\
+ & & $[4.37,\; 5.09]$ & \\[3pt]
+Pure $5\%$ passive-index buying (zero visibility shift) & $12.23\%$ & $8.00\%$ & $0.0\%$ \\
+ & $[10.84,\; 13.99]$ & $[7.50,\; 8.51]$ & \\[3pt]
+Combined inclusion ($5\%$ passive and $0.50$ visibility) & $12.23\%$ & $12.74\%$ & $37.1\%$ \\
+ & $[10.84,\; 13.99]$ & $[11.91,\; 13.59]$ & $[36.2,\; 37.9]$ \\
+\bottomrule
+\end{tabular*}
+\caption{\label{tab:cf1}{\color{ChadRed}\bfseries One-quarter price impact of visibility and passive-flow shocks in the S\&P~500 addition band.}\\
+{\small Percentage one-quarter market-clearing price impacts aggregating Proposition~\ref{prop:elast} across stock-specific ownership shares of all six Form~13F institutional types (Tables~\ref{tab:prop4} and~\ref{tab:m4_13f}) and the residual household sector ($\hat{b}_{0,\mathrm{HH}} = 0.341$) for stocks in the S\&P~500 addition eligibility band (market-cap ranks 401--600 over 2015 Q4--2017 Q4, $N = 600$ stock-quarters). Columns compare single-stage \citet{KY19} demand against the attentive two-stage model at the one-quarter horizon, together with the Stage-1 visibility share of the total price impact. Brackets report 95\% confidence intervals from $2{,}000$ Krinsky-Robb parametric bootstrap draws propagating the institution-clustered and Bayesian bootstrap parameter standard errors from Tables~\ref{tab:prop4} and~\ref{tab:m4_13f}.}}
+\end{table}
+
+Index additions are the classical natural experiment to measure asset-demand elasticities \citep{Shl86, CHL15}. However, in our setting, when a firm is added to an index two shocks hit the stock at the same time. First, passive index trackers are forced to purchase shares. Second, the visibility of the stock increases \citep{Mer87, DMOY03, CNS04}. Under the classic one-stage full-consideration demand system, every institution already considers every stock in its investment universe ($\phi \equiv 1$), so a pure visibility shock with zero cash-flow news and zero passive buying cannot move prices ($0.00\%$ in Column~1 of Table~\ref{tab:cf1}).
+
+Table~\ref{tab:cf1} quantifies both forces at the one-quarter event horizon for stocks in the S\&P~500 addition eligibility band (market-cap ranks 401 through 600). In our attentive model, a visibility shock raises the Stage-1 consideration log-odds $z_{fkt}'\psi$ across active institutional classes (types~1 through~5, leaving near-fully attentive other institutions untouched). To put these shocks in concrete units, for an institution with baseline consideration $\phi = 30\%$, a $0.10$, $0.25$, or $0.50$ log-odds shock raises consideration probability to $32\%$, $35\%$, or $41\%$. When more non-holding institutions actively consider the stock, aggregate demand shifts outward; to induce existing holders and households to sell enough shares to clear the market, the equilibrium price must rise by $\Delta \ln p = \Delta \ln Q^{\mathrm{vis}} / \mathcal{E}$. Rows~1 through~3 show that pure visibility expansion moves equilibrium prices meaningfully even with zero passive buying. A $0.10$, $0.25$, or $0.50$ log-odds visibility shock raises one-quarter prices by $0.94\%$, $2.36\%$, and $4.72\%$, respectively. These magnitudes align closely with the empirical estimates from the index-addition literature. \citet{CNS04} document an average abnormal announcement return of $5.45\%$ on S\&P~500 additions (1989--2000) and show that additions produce permanent price appreciation while deletions reverse, pointing directly to expanded investor awareness. Our calibration implies that an $11$-percentage-point expansion in active institutional consideration ($0.50$ log-odds) can by itself generate nearly $5\%$ in price appreciation without any forced passive buying. Notice also that while passive buying is quite predictable and easy to front-run, a jump in visibility is harder to be exploited by arbitrageurs. In rows~4 and~5 we combine a $5\%$ forced passive-index buying with a $0.50$ log-odds visibility jump. On the total one-quarter price jump, single-stage \citet{KY19} ($12.23\%$) and our attentive two-stage model ($12.74\%$) predict almost the exact same headline return. However, the economic decomposition is different. In the single-stage demand system $100\%$ of the $12.23\%$ jump is attributed to steep intensive-margin price inelasticity. In our inattentive model a pure $5\%$ passive buying with no visibility shift moves one-quarter prices by $8.00\%$ ($62.9\%$ of the combined jump), while the consideration expansion accounts for the remaining $4.74\%$ ($37.1\%$). Treating S\&P~500 addition returns as pure supply shocks therefore misattributes more than one-third of the short-run price jump to pure price inelasticity.
+
+\subsection{Short-run and long-run price multipliers}\label{sec:cf2}
+
+\begin{table}[tp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lcccc @{}}
+\toprule
+ & Single-stage & Stage-2 & Two-stage 1q & Two-stage LR \\
+Market-cap group (mean inst.\ share) & KY19 $\mathcal{E}$ ($M$) & intensive $\mathcal{E}$ ($M$) & (SR) $\mathcal{E}$ ($M$) & (stat.) $\mathcal{E}$ ($M$) \\
+\midrule
+All US stocks ($88.1\%$ inst.) & $0.406$ ($2.47$) & $0.692$ ($1.45$) & $0.621$ ($1.61$) & $0.329$ ($3.04$) \\
+ & $[0.352,\; 0.459]$ & $[0.658,\; 0.732]$ & $[0.582,\; 0.663]$ & $[0.268,\; 0.391]$ \\[3pt]
+Q1 Small-cap ($74.6\%$ inst.) & $0.399$ ($2.51$) & $0.672$ ($1.49$) & $0.613$ ($1.63$) & $0.357$ ($2.80$) \\
+ & $[0.330,\; 0.469]$ & $[0.631,\; 0.722]$ & $[0.562,\; 0.663]$ & $[0.276,\; 0.427]$ \\[3pt]
+Q2 ($88.8\%$ inst.) & $0.399$ ($2.51$) & $0.683$ ($1.46$) & $0.614$ ($1.63$) & $0.331$ ($3.02$) \\
+ & $[0.339,\; 0.458]$ & $[0.646,\; 0.726]$ & $[0.572,\; 0.660]$ & $[0.266,\; 0.399]$ \\[3pt]
+Q3 Mid-cap ($92.0\%$ inst.) & $0.404$ ($2.48$) & $0.693$ ($1.44$) & $0.620$ ($1.61$) & $0.323$ ($3.10$) \\
+ & $[0.351,\; 0.458]$ & $[0.659,\; 0.732]$ & $[0.581,\; 0.663]$ & $[0.262,\; 0.388]$ \\[3pt]
+Q4 ($92.5\%$ inst.) & $0.408$ ($2.45$) & $0.699$ ($1.43$) & $0.623$ ($1.60$) & $0.320$ ($3.12$) \\
+ & $[0.356,\; 0.461]$ & $[0.665,\; 0.736]$ & $[0.585,\; 0.667]$ & $[0.258,\; 0.385]$ \\[3pt]
+Q5 Mega-cap ($92.8\%$ inst.) & $0.413$ ($2.42$) & $0.703$ ($1.42$) & $0.629$ ($1.59$) & $0.331$ ($3.02$) \\
+ & $[0.361,\; 0.465]$ & $[0.670,\; 0.741]$ & $[0.592,\; 0.670]$ & $[0.271,\; 0.392]$ \\
+\bottomrule
+\end{tabular*}
+\caption{\label{tab:cf2}{\color{ChadRed}\bfseries US equity market elasticities and price multipliers across horizons.}\\
+{\small Median stock-level market-clearing own-price elasticities $\mathcal{E}_{kt}$, with local price multipliers $M_{kt} = 1/\mathcal{E}_{kt}$ in parentheses, aggregating Proposition~\ref{prop:elast} across all six Form~13F institutional types (Tables~\ref{tab:prop4} and~\ref{tab:m4_13f}) and the residual household sector ($\hat{b}_{0,\mathrm{HH}} = 0.341$) over 2015 Q4--2017 Q4 ($N = 10{,}933$ stock-quarters). Brackets report 95\% confidence intervals for $\mathcal{E}_{kt}$ from $2{,}000$ Krinsky-Robb parametric bootstrap draws propagating estimation uncertainty from Tables~\ref{tab:prop4} and~\ref{tab:m4_13f}. Across all US stocks, the corresponding 95\% confidence intervals for multipliers $M_{kt}$ are $[2.18, 2.84]$ (KY19), $[1.37, 1.52]$ (Stage-2 intensive), $[1.51, 1.72]$ (two-stage 1q), and $[2.56, 3.73]$ (two-stage LR); the elasticity gaps $\mathcal{E}_{\mathrm{SR}} - \mathcal{E}_{\mathrm{KY19}} = 0.215$ ($t = 6.33$) and $\mathcal{E}_{\mathrm{SR}} - \mathcal{E}_{\mathrm{LR}} = 0.293$ ($t = 19.14$) are both statistically significant at the 1\% level.}}
+\end{table}
+
+The literature on demand systems has focused on the estimation of price multipliers $M_{kt} = 1/\mathcal{E}_{kt}$, measuring how much a stock's price moves in response to an exogenous supply shock. Table~\ref{tab:cf2} reports individual-stock (micro) multipliers. Under single-stage demand, a $1\%$ supply shock moves the median US stock's price by $2.47\%$ ($\mathcal{E} = 0.406$). Once we separate Stage-2 position sizing from Stage-1 attention, the one-quarter price multiplier drops by more than a third to $1.61\%$ ($\mathcal{E} = 0.621$, close to the $1.45\%$ Stage-2 intensive benchmark and in line with the short-run index-reconstitution micro multipliers of \cite{CHL15}). Every quarter, $90\%$ of a stock's shares in the hands of institutional investors remain with incumbents, whose elasticity is only at the intensive margin. This implies that a one-stage demand system overstates short-run price multipliers by roughly $53\%$. When price shifts persist across multiple quarters, equilibrium demand becomes progressively less elastic. Figure~\ref{fig:horizon_mult} traces the median US equity multiplier $M(h)$ from one quarter to five years (i.e., $20$ quarters). With time, managers wake up; higher market capitalisations pull stocks into more consideration sets. This visibility feedback gradually offsets elasticity at the intensive margin, raising the multiplier from $1.61$ at one quarter to $2.09$ at one year. At around seven quarters, this multiplier crosses the one-stage benchmark ($2.47$) and approaches the long run multiplier of $3.04$. Across investor types, the horizon slope comes from the inattentive investor groups, while near-fully attentive other institutions have almost identical one-quarter ($1.39$) and long-run ($1.48$) multipliers. These horizon dynamics resolve a tension in the asset-demand literature. Standard slow-moving capital theories \citep{Duf10} predict that price multipliers fall over longer horizons as arbitrage capital arrives, yet demand systems that compare long-run holdings levels across stocks \citep{KY19, HHL25} typically recover larger individual-stock multipliers ($2.3$ to $3.3$) than short-run event studies such as \citet{CHL15} (as low as $0.7$). In our model, incumbents absorb one-quarter shocks at the intensive margin, keeping the short-run multiplier low ($1.61$), whereas persistent price increases gradually expand institutional consideration sets ($\psi_p > 0$), pushing the long-run multiplier up to $3.04$ and explaining why cross-sectional level estimates exceed short-run event-study multipliers.
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_counterfactuals.pdf}
+\caption{\label{fig:horizon_mult}{\color{ChadRed}\bfseries Market-clearing price multipliers across horizons.}\\
+{\small Median US equity market price multiplier $M(h) = 1/\mathcal{E}(h)$ across all $10{,}933$ stock-quarters (2015 Q4--2017 Q4) as a function of the shock horizon $h$ in quarters, computed from the exact two-state Markov transition dynamics of each Form~13F institutional class in Proposition~\ref{prop:elast} and the residual household sector ($\hat{b}_{0,\mathrm{HH}} = 0.341$). The solid blue curve plots the attentive two-stage multiplier rising from $1.61$ at one quarter to $3.01$ at $20$ quarters (approaching the stationary long-run dotted line at $3.04$), with the shaded blue band showing 95\% Krinsky-Robb confidence intervals. The dashed red line and shaded red band show the static single-stage \citet{KY19} multiplier ($2.47$, 95\% CI $[2.18, 2.84]$), and the lower dotted line marks the Stage-2 intensive-only benchmark ($1.45$).}}
+\end{figure}
+
+These estimates also speak directly to the debate over the rise of passive investing \citep{KRY24, HHL25}. One-stage demand systems understate active investors' short-run elasticity ($0.406$ vs.\ $0.621$ in Table~\ref{tab:cf2}); they also understate how much short-run price-stabilising capacity is lost when a dollar shifts from an active fund to a zero-elasticity cap-weighted index fund. Table~\ref{tab:cf2} shows that large-cap and small-cap multipliers are nearly identical at one quarter ($1.59$ in Q5 vs.\ $1.63$ in Q1), whereas over multi-year horizons mid- and large-cap stocks become noticeably more inelastic ($3.02$ to $3.12$) than small caps ($2.80$) because visibility feedback compounds. As the passive sector grows, larger forced inflows at index boundaries (Table~\ref{tab:cf1}) meet a smaller pool of active investors, widening both index-inclusion price jumps and long-run large-cap multipliers.
+% =============================================================================
+% SECTION 7: CONCLUSION
+% =============================================================================
+\section{Conclusion}\label{sec:conclusion}
+The portfolios of institutional investors are sparse. The typical active US equity fund holds roughly $70$ stocks out of a menu of more than $3{,}000$ names. Treating zero weights as binding short-sale corners under full consideration is rejected by both theory and data. Theoretically, standard full-consideration portfolio models with short-sale constraints predict cross-price symmetry and no replacement purchases when a vanishingly small position disappears. Three model-free diagnostics reject these benchmarks. Incumbent sales respond only to the top $25\%$ most attractive unheld peers (Table~\ref{tab:ex1}); the cash-merger removal of vanishingly small positions leads to nearly one-for-one replacement purchases (Table~\ref{tab:ex2}); and when an atypical stock is lost, it is replaced by more typical stocks in the fund's core while continuing weights scale proportionally (Table~\ref{tab:ex3}).
+
+We build a two-stage limited-attention portfolio choice model and show that it resolves two puzzles in demand-based asset pricing. First, when zero weights are pooled with strictly positive ones in a one-stage estimator, researchers mix downward-sloping intensive demand with the fact that large caps are more visible at the extensive margin, often leading to estimated price slopes above one that are at odds with equilibrium. When we separate intensive-margin position sizing from the extensive-margin choice of which assets to include in the portfolio, downward-sloping demand is restored across every investor group. Second, if we force full consideration, low quarterly turnover can be rationalised only by assuming extreme switching costs and negative preferences for attractive stocks. Allowing for limited attention resolves this puzzle and rationalises low turnover with switching costs that are statistically indistinguishable from zero for active mutual funds, investment advisors, and pension funds. The estimates also map how attention varies across investors. Banks, insurers, pension funds, investment advisors, and mutual funds display substantial inattention, whereas the other-institutions category, which includes hedge funds and high-turnover trading firms, operates near full attention.
+
+Limited attention also modifies how shocks to demand affect prices in equilibrium. The first difference is that visibility affects prices even when fundamentals are fixed and no passive flow occurs. In our first counterfactual in Section~\ref{sec:cf1}, we show that visibility expansion around S\&P~500 inclusions raises prices by $0.94\%$ to $4.72\%$ even excluding any passive demand from index funds. The pure visibility shock is responsible for $37.1\%$ of the combined S\&P~500 inclusion jump. Second, we explain why individual stock price multipliers depend on the horizons of shocks. On impact, incumbents absorb supply shocks at the intensive margin leading to a multiplier of $1.61$ (more than a third below the $2.47$ implied by one-stage models). At longer horizons, persistent price increases gradually affect consideration sets, pushing long-run multipliers up to $3.04$ (Table~\ref{tab:cf2} and Figure~\ref{fig:horizon_mult}). This upward-sloping relationship between multipliers and horizons reconciles the presence of larger multipliers in cross-sectional demand systems compared to short-run multipliers from event studies. It also implies that, as capital shifts from active to zero-elasticity funds, more short-run elasticity is removed from the market than one-stage models suggest.
+
+For empirical researchers estimating asset demand systems, we offer a practical recipe. First, estimate Stage-2 portfolio weights conditional on positive-weight (and predetermined lagged) holdings. Second, model consideration and incumbent review explicitly, taking advantage of the fact that portfolios of dozens of stocks allow a tractable scalar inclusion cutoff. Third, match the horizon of the elasticity to the shock under study, recognising that shocks act mainly through the intensive margin in the short run and reshape consideration sets over the medium to long run. Many questions follow naturally from this framework. For instance, corporate bond and international equity portfolios are even sparser. In these settings, search and information frictions are likely even more pronounced than in US domestic stocks, making our approach particularly informative. Endogenising attention, with investors adjusting screening intensity and review frequency in response to volatility or the growth of passive investing, is another promising step. All of these are left for future work.
+% =============================================================================
+% APPENDIX
+% =============================================================================
+\clearpage
+\appendix
+\section{Proofs}\label{app:proofs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:slutsky_all}]
+\textit{Part~1.} Strict concavity of $\E_f[v_f(\tilde{W}_f, s')]$ on $\R_+^J$ guarantees a unique maximiser, and sensitivity theory for strongly concave variational inequalities establishes local Lipschitz continuity across KKT faces \citep{Rob80}. At any regular point ($B = \emptyset$), strict complementarity keeps $n_{f,I}^\star \equiv 0$ on an open neighbourhood of $(p, W_f)$, yielding zero rows and columns on $I$. On $A$, differentiating the Euler equations $\E_f[v_W(\tilde{W}_f, s')\,y_A] = 0$ along the compensated direction $dW_f = n_{f,A}' dp_A$ (so $d\tilde{W}_f = y_A' dn_A$ and $dy_A = -dp_A$) gives $\E_f[v_{WW}\,y_A(y_A' dn_A)] - \E_f[v_W]\,dp_A = 0$. Dividing by $\E_f[v_W] > 0$ yields $-K_{AA} dn_A - dp_A = 0$ and hence $S_{f,AA}^{\mathrm{EU}} = -K_{AA}^{-1}$. Differentiating with respect to $W_f$ at fixed $p$ ($d\tilde{W}_f = dW_f + y_A' dn_A$) gives $-K_{AA} t_{f,A} - \E_{Q_f}[a_f\,y_A] = 0$, establishing~\eqref{eq:S_eu}. At a degenerate KKT boundary ($B \neq \emptyset$), the first-order KKT optimality conditions for the directional derivative $d$ along $dp$ are $K_{AA} d_A + K_{AB} d_B + dp_A = 0$ and $K_{BA} d_A + K_{BB} d_B + dp_B \ge 0 \perp d_B \ge 0$ with $d_I = 0$, which are the unique optimality conditions of the strictly convex quadratic program~\eqref{eq:bdy_qp}.
+
+\noindent\textit{Part~2.} Applying the strictly increasing cardinal transformation $z \mapsto z^{1 - \gamma}/(1 - \gamma)$ to the Epstein-Zin certainty equivalent $(\E_t[(g(s') W')^{1 - \gamma}])^{1/(1 - \gamma)}$ produces $v(\tilde{W}_f, s') = g(s')^{1 - \gamma}\tilde{W}_f^{1 - \gamma}/(1 - \gamma)$, so $v_W = g(s')^{1 - \gamma}\tilde{W}_f^{-\gamma}$ and $a_f = -v_{WW}/v_W = \gamma/\tilde{W}_f$. Substituting into~\eqref{eq:S_eu} gives~\eqref{eq:S_ez}, and homotheticity in $W_f$ implies $t_{f,A} = n_{f,A}^\star / W_f$.
+
+\noindent\textit{Part~3.} Under CARA mean-variance, $\mu_{X,A} - p_A = \gamma_a \Sigma_{X,AA} n_{f,A}$ immediately gives $S_{f,AA}^{\mathrm{MV\text{-}abs}} = -\gamma_a^{-1}\Sigma_{X,AA}^{-1}$. Under general smooth quasiconcave $U(\mu_W, \sigma_W^2)$, the active first-order condition is $U_\mu(\mu_{X,A} - p_A) + 2 U_{\sigma^2}\Sigma_{X,AA} n_{f,A} = 0$, so $\mu_{X,A} - p_A = \gamma_{\mathrm{eff}}\Sigma_{X,AA} n_{f,A}$ where $\gamma_{\mathrm{eff}} = -2 U_{\sigma^2}/U_\mu > 0$. Differentiating along $dW_f = n_{f,A}' dp_A$ yields $d\mu_W = (\mu_{X,A} - p_A)'dn_A = \gamma_{\mathrm{eff}} n_{f,A}'\Sigma_{X,AA} dn_A$ and $d\sigma_W^2 = 2 n_{f,A}'\Sigma_{X,AA} dn_A$. Substituting into $d[U_\mu(\mu_{X,A} - p_A) + 2 U_{\sigma^2}\Sigma_{X,AA} n_{f,A}] = 0$ and dividing by $U_\mu$ gives $[\gamma_{\mathrm{eff}}\Sigma_{X,AA} + \alpha_{\mathrm{mv}}(\Sigma_{X,AA} n_{f,A})(\Sigma_{X,AA} n_{f,A})']dn_A = -dp_A$, which is symmetric negative definite. Under wealth-scaled relative mean-variance, $n_{f,A}^\star = (W_f/\gamma_r)\Sigma_{X,AA}^{-1}(\mu_{X,A} - p_A)$ gives $\partial n_{f,A}^\star/\partial p_A' = -(W_f/\gamma_r)\Sigma_{X,AA}^{-1}$ and $t_{f,A} = n_{f,A}^\star/W_f$, so $S_{f,AA}^{\mathrm{MV\text{-}rel}} = -(W_f/\gamma_r)\Sigma_{X,AA}^{-1} + W_f^{-1} n_{f,A}^\star (n_{f,A}^\star)'$; by Schur complement, this matrix is symmetric everywhere and negative semidefinite whenever $(\gamma_r/W_f^2)\allowbreak(n_{f,A}^\star)'\Sigma_{X,AA} n_{f,A}^\star \le 1$.
+
+\noindent\textit{Part~4.} Deleting an active holding $n_{fj} = W_f w_{fj}/p_j$ in exchange for cash $d_{fj} = p_j n_{fj}$ perturbs terminal wealth $\tilde{W}_f$ by $n_{fj} y_j = O(w_{fj})$, shifting $\E_{Q_f}[y_m]$ for each strictly inactive stock $m \in I$ by at most $c_m w_{fj}$ for finite $c_m$. Whenever pre-removal KKT slacks $\Delta_{fm} = -\E_{Q_f}[y_m] \ge 0$ have a bounded density near zero, an unheld stock $m \in I$ enters only if $0 \le \Delta_{fm} \le c_m w_{fj}$, which occurs with probability $O(w_{fj})$ summed over finite $J$ and vanishes as $w_{fj} \downarrow 0$, establishing~\eqref{eq:zero_stake_cont}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:roy_kslot}]
+\textit{Part~1.} Write $D_C(p, p_0) = 1 + \sum_{m \in C} e^{a_{fm}}(p_m/p_0)^{b_0}$. Differentiating~\eqref{eq:roy_ind} with respect to $W_f$ and $p_k$ ($k \in C$) at $p_0 = 1$ gives
+\[
+  \frac{\partial V_f}{\partial W_f} = \frac{1}{W_f}, \qquad
+  \frac{\partial V_f}{\partial p_k} = -\frac{1}{b_0}\,\frac{b_0 e^{a_{fk}} p_k^{b_0 - 1}}{D_C(p, 1)} = -\frac{w_{fk}^\star(p \mid C)}{p_k}.
+\]
+By Roy's identity, Marshallian share demand is
+\[
+  n_{fk}^\star(p, W_f) = -\frac{\partial V_f / \partial p_k}{\partial V_f / \partial W_f} = \frac{W_f w_{fk}^\star(p \mid C)}{p_k},
+\]
+with the Cobb-Douglas limit $V_f(p, p_0, W_f \mid C) = \ln(W_f/p_0) - \sum_{m \in C} w_{fm}^\star \ln(p_m/p_0)$ as $b_0 \to 0$. To compute the compensated Slutsky matrix $S_{f,jk}^\star = \partial n_{fj}^\star/\partial p_k + (\partial n_{fj}^\star/\partial W_f)\,n_{fk}^\star$, note that $\partial w_{fj}^\star/\partial p_j = (b_0/p_j) w_{fj}^\star(1 - w_{fj}^\star)$ and $\partial w_{fj}^\star/\partial p_k = -(b_0/p_k) w_{fj}^\star w_{fk}^\star$ for $k \neq j$. Substituting into $\partial n_{fj}^\star/\partial p_k$ and adding $(w_{fj}^\star/p_j)(W_f w_{fk}^\star/p_k)$ yields
+\[
+  S_{f,jj}^\star = -(1 - b_0)\frac{W_f}{p_j^2} w_{fj}^\star(1 - w_{fj}^\star), \qquad
+  S_{f,jk}^\star = (1 - b_0)\frac{W_f}{p_j p_k} w_{fj}^\star w_{fk}^\star \quad (j \neq k),
+\]
+which establishes~\eqref{eq:S_ky} and symmetry $S_{f,CC}^\star = (S_{f,CC}^\star)'$. For negative definiteness, let $v \in \R^{|C|} \setminus \{0\}$. Because $w_{f0}^\star = 1 - \sum_{m \in C} w_{fm}^\star > 0$, Cauchy-Schwarz gives
+\begin{align*}
+  (v' w_C^\star)^2 &= \left(\sum_{m \in C} \sqrt{w_{fm}^\star}\,\big(\sqrt{w_{fm}^\star}\,v_m\big)\right)^2
+  \le \left(\sum_{m \in C} w_{fm}^\star\right)\left(\sum_{m \in C} w_{fm}^\star v_m^2\right) \\
+  &= (1 - w_{f0}^\star)\,v'\diag(w_C^\star)v < v'\diag(w_C^\star)v.
+\end{align*}
+Hence $\diag(w_C^\star) - w_C^\star (w_C^\star)'$ is strictly positive definite, and $S_{f,CC}^\star \prec 0$ holds if and only if $b_0 < 1$.
+
+\medskip
+\noindent\textit{Part~2.} Define the expected maximised objective $\Phi(\ln p) = \E_{\varepsilon_f}[\max_{|S| \le K_f} g_S(\ln p, \varepsilon_f)]$ with $g_S$ defined in Proposition~\ref{prop:roy_kslot}. Because $\varepsilon_f$ has an absolutely continuous joint density over the finite collection $\{S \subseteq \mathcal{J} : |S| \le K_f\}$, ties among distinct portfolios occur with probability zero and the maximiser $S^\star(\ln p, \varepsilon_f)$ is locally constant in $\ln p$ almost surely. Differentiating $g_S$ with respect to $\ln p_j$ yields $(W_f b_0/\lambda)\,w_{fj}^\star(p \mid S)$, which is uniformly bounded by $|W_f b_0/\lambda|$. Applying the Envelope Theorem almost surely and passing the derivative under the expectation via dominated convergence gives
+\[
+  \frac{\partial \Phi(\ln p)}{\partial \ln p_j} = \frac{W_f b_0}{\lambda}\,\E_{\varepsilon_f}\big[w_{fj}^\star(p \mid S^\star)\big] = \frac{W_f b_0}{\lambda}\,\bar{w}_{fj}(\ln p).
+\]
+Because the density of $\varepsilon_f$ is smooth, $\Phi$ is twice continuously differentiable in $\ln p$. By Schwarz's theorem, $\partial^2 \Phi / (\partial \ln p_k\,\partial \ln p_j) = \partial^2 \Phi / (\partial \ln p_j\,\partial \ln p_k)$, which yields cross-price symmetry~\eqref{eq:kslot_sym} for every pair $j, k \in \mathcal{J}$.
+
+Finally, let $q_m = e^{a_{fm}} p_m^{b_0}$ and order stocks by $q_{(1)} \ge q_{(2)} \ge \dots \ge q_{(J)}$. On the binding-capacity event $E_{\mathrm{bind}} = \{|S^\star| = K_f \text{ and } (W_f/\lambda)\ln(1 + q_{(K_f + 1)}/I_{K_f}) > \kappa\}$ with $I_{K_f} = 1 + \sum_{i=1}^{K_f} q_{(i)}$, deleting any held stock $j \in S^\star$ frees one slot and reduces the logit denominator from $I_{K_f}$ to $I_{K_f} - q_j < I_{K_f}$. The incremental value of adding the $(K_f + 1)$-ranked stock rises to
+\[
+  \frac{W_f}{\lambda}\ln\!\left(1 + \frac{q_{(K_f + 1)}}{I_{K_f} - q_j}\right)
+  > \frac{W_f}{\lambda}\ln\!\left(1 + \frac{q_{(K_f + 1)}}{I_{K_f}}\right) > \kappa,
+\]
+which holds strictly for every $q_j > 0$ and therefore in the limit $w_{fj} \downarrow 0$. Consequently, the fund refills the vacated slot whenever $E_{\mathrm{bind}}$ occurs, yielding $\lim_{w_{fj} \downarrow 0} \E[\Delta |S^\star \setminus \{j\}|] = \Pr(E_{\mathrm{bind}}) > 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:aa_portfolio}]
+\textit{Part~1 (ASC).} Fix distinct $j, k \in \mathcal{J}$. For any subset $S \subseteq \mathcal{J} \setminus \{k\}$, define the reduced consideration weight
+\[
+  \tilde{\pi}_{f,S}(p) = \prod_{m \in S} \phi_{fm}(p_m) \prod_{m' \in (\mathcal{J}\setminus\{k\})\setminus S} \big(1 - \phi_{fm'}(p_{m'})\big).
+\]
+Splitting the sum in $\bar{w}_{fj}(p) = \sum_{C \subseteq \mathcal{J}} \pi_f(C \mid p)\,w_{fj}^\star(p \mid C)$ according to whether $k \in C$ or $k \notin C$ gives
+\[
+  \bar{w}_{fj}(p)
+  = \phi_{fk}(p_k) \sum_{S \subseteq \mathcal{J}\setminus\{k\}} \tilde{\pi}_{f,S}(p)\Big[w_{fj}^\star(p \mid S \cup \{k\}) - w_{fj}^\star(p \mid S)\Big]
+  + \sum_{S \subseteq \mathcal{J}\setminus\{k\}} \tilde{\pi}_{f,S}(p)\,w_{fj}^\star(p \mid S).
+\]
+The second sum equals $\bar{w}_{fj}^{(-k)}(p)$, the expected weight when stock $k$ is removed ($\phi_{fk} = 0$). Rearranging expresses the first sum as $(\bar{w}_{fj}(p) - \bar{w}_{fj}^{(-k)}(p))/\phi_{fk}(p_k)$. Because neither $\tilde{\pi}_{f,S}(p)$ nor $w_{fj}^\star(p \mid S)$ depends on $p_k$, differentiating $\bar{w}_{fj}(p)$ with respect to $\ln p_k$ yields
+\[
+  \frac{\partial \bar{w}_{fj}(p)}{\partial \ln p_k}
+  = \frac{\partial \ln \phi_{fk}(p_k)}{\partial \ln p_k}\big(\bar{w}_{fj}(p) - \bar{w}_{fj}^{(-k)}(p)\big)
+  + \sum_{C \subseteq \mathcal{J}} \pi_f(C \mid p)\,\frac{\partial w_{fj}^\star(p \mid C)}{\partial \ln p_k}.
+\]
+Swapping $j$ and $k$ and subtracting cancels every within-set term because $\partial w_{fj}^\star(p \mid C)/\partial \ln p_k = \partial w_{fk}^\star(p \mid C)/\partial \ln p_j$ for all $C \subseteq \mathcal{J}$, establishing~\eqref{eq:aa_asc}.
+
+\medskip
+\noindent\textit{Part~2 (DSC).} Under default-specific consideration, $\bar{w}_{fm}(p) = (1 - \mu_f(p_0))\,w_{fm}^{\mathrm{def}} + \mu_f(p_0)\,w_{fm}^\star(p \mid \mathcal{J})$ for every $m \in \mathcal{J}$, which implies $\bar{w}_{fk}(p) - w_{fk}^{\mathrm{def}} = \mu_f(p_0)\big(w_{fk}^\star(p \mid \mathcal{J}) - w_{fk}^{\mathrm{def}}\big)$. Differentiating $\bar{w}_{fk}(p)$ with respect to $\ln p_0$ and $\bar{w}_{f0}(p)$ with respect to $\ln p_k$ (for $k \neq 0$) gives
+\begin{align*}
+  \frac{\partial \bar{w}_{fk}(p)}{\partial \ln p_0} &= \frac{\partial \mu_f(p_0)}{\partial \ln p_0}\big(w_{fk}^\star(p \mid \mathcal{J}) - w_{fk}^{\mathrm{def}}\big) + \mu_f(p_0)\,\frac{\partial w_{fk}^\star(p \mid \mathcal{J})}{\partial \ln p_0}, \\
+  \frac{\partial \bar{w}_{f0}(p)}{\partial \ln p_k} &= \mu_f(p_0)\,\frac{\partial w_{f0}^\star(p \mid \mathcal{J})}{\partial \ln p_k},
+\end{align*}
+since neither $\mu_f(p_0)$ nor $w_{f0}^{\mathrm{def}}$ depends on $p_k$. Subtracting the second equation from the first cancels the active cross-price terms by conditional symmetry and substituting $w_{fk}^\star(p \mid \mathcal{J}) - w_{fk}^{\mathrm{def}} = (\bar{w}_{fk}(p) - w_{fk}^{\mathrm{def}})/\mu_f(p_0)$ yields~\eqref{eq:aa_dsc}.
+\end{proof}
+
+\begin{proof}[Cutoff concentration and proof of Proposition~\ref{prop:elast}]
+\textit{Cutoff concentration.} For any scalar threshold $\gamma$, let the realised number of selected stocks be
+\[
+  \hat{F}_{ft}(\gamma) = \sum_{k : D_{fk,t-1}=0} C_{fkt}\mathbf{1}\{U_{fkt} > -\gamma\} + \sum_{k : D_{fk,t-1}=1} \big[(1 - W_{fkt}) + W_{fkt}\mathbf{1}\{U_{fkt} > -\gamma\}\big].
+\] Conditional on $(p_t, x_t, z_{ft}, D_{f,t-1})$, the summands are independent $\{0, 1\}$ indicators with expectation $F_{ft}(\gamma) = \E[\hat{F}_{ft}(\gamma)]$ given by~\eqref{eq:slot_clear}. At $\gamma_{ft}^\star$ solving $F_{ft}(\gamma_{ft}^\star) = K_{ft}$, the variance satisfies $\Var(\hat{F}_{ft}(\gamma_{ft}^\star)) = \sum_k P_{fkt}(1 - P_{fkt}) \le K_{ft}$, so $\hat{F}_{ft}(\gamma_{ft}^\star) - K_{ft} = O_p(\sqrt{K_{ft}})$. Meanwhile, $F'_{ft}(\gamma_{ft}^\star) = \sum_{D_{t-1}=0} \phi_{fkt} q_{fkt}^E(1 - q_{fkt}^E) + \sum_{D_{t-1}=1} \mu_{fkt} q_{fkt}^R(1 - q_{fkt}^R) = \Theta(K_{ft})$. Because $\hat{F}_{ft}(\hat{\gamma}_{ft}) = K_{ft}$, a first-order expansion around $\gamma_{ft}^\star$ yields $\hat{\gamma}_{ft} - \gamma_{ft}^\star = O_p(K_{ft}^{-1/2})$, justifying the factored probabilities~\eqref{eq:factored_P}.
+
+\medskip
+\noindent\textit{One-quarter elasticities~\eqref{eq:el_entry} and~\eqref{eq:el_retain}.} Implicitly differentiating the slot-clearing condition $F_{ft}(\gamma_{ft}^\star) = K_{ft}$ with respect to $\ln p_{kt}$ gives
+\[
+  \frac{\partial \gamma_{ft}^\star}{\partial \ln p_{kt}}
+  = -\frac{\partial P_{fkt}/\partial \ln p_{kt}\big|_{\gamma}}{\sum_{m=1}^J \partial P_{fmt}/\partial \gamma},
+\]
+so the total derivative of $P_{fkt}(\gamma_{ft}^\star)$ with respect to $\ln p_{kt}$ is
+\[
+  \frac{d P_{fkt}}{d \ln p_{kt}}
+  = \left.\frac{\partial P_{fkt}}{\partial \ln p_{kt}}\right|_{\gamma}
+  + \frac{\partial P_{fkt}}{\partial \gamma}\,\frac{\partial \gamma_{ft}^\star}{\partial \ln p_{kt}}
+  = (1 - \eta_{fkt})\left.\frac{\partial P_{fkt}}{\partial \ln p_{kt}}\right|_{\gamma},
+\]
+where $\eta_{fkt} = (\partial P_{fkt}/\partial \gamma) \big/ (\sum_m \partial P_{fmt}/\partial \gamma)$. For an unheld stock ($D_{fk,t-1} = 0$), differentiating $\ln P_{fkt}^{\mathrm{entry}} = \ln \phi_{fkt} + \ln q_{fkt}^E$ at fixed $\gamma$ gives
+\[
+  \left.\frac{\partial \ln P_{fkt}^{\mathrm{entry}}}{\partial \ln p_{kt}}\right|_{\gamma} = \psi_p(1 - \phi_{fkt}) + c\,b_{0f}(1 - q_{fkt}^E).
+\] For an incumbent ($D_{fk,t-1} = 1$), differentiating $P_{fkt}^{\mathrm{retain}} = 1 - \mu_{fkt}(1 - q_{fkt}^R)$ at fixed $\gamma$ gives
+\[
+  \left.\frac{\partial \ln P_{fkt}^{\mathrm{retain}}}{\partial \ln p_{kt}}\right|_{\gamma}
+  = \frac{\mu_{fkt} q_{fkt}^R(1 - q_{fkt}^R)}{P_{fkt}^{\mathrm{retain}}}\,c\,b_{0f}
+  - \frac{\mu_{fkt}(1 - \mu_{fkt})(1 - q_{fkt}^R)}{P_{fkt}^{\mathrm{retain}}}\,\tau_p.
+\]
+Substituting into $\varepsilon_{fkt} = 1 - \partial \ln w_{fkt}^\star/\partial \ln p_{kt} - d\ln P_{fkt}/d\ln p_{kt}$ with $\partial \ln w_{fkt}^\star/\partial \ln p_{kt} = b_{0f}(1 - w_{fkt}^\star)$ yields~\eqref{eq:el_entry} and~\eqref{eq:el_retain}. Differentiating the market-clearing identity $\ln Q_{kt}^D = \ln(\sum_f A_{ft} P_{fkt} w_{fkt}^\star / p_{kt})$ yields $\mathcal{E}_{kt} = \sum_f \theta_{fkt}\,\varepsilon_{fkt}$.
+
+\medskip
+\noindent\textit{Stationary horizon~\eqref{eq:el_lr}.} Write the two-state Markov entry and exit hazards as $p_E = \phi q^E$ and $p_X = \mu(1 - q^R)$, so $P^{\mathrm{LR}} = p_E / (p_E + p_X)$. At fixed $\gamma^\star$ (as $\eta_{fkt} = O(K_{ft}^{-1}) \to 0$), differentiating $\ln P^{\mathrm{LR}}$ gives
+\[
+  \frac{\partial \ln P^{\mathrm{LR}}}{\partial \ln p_{kt}}
+  = (1 - P^{\mathrm{LR}})\left(\frac{\partial \ln p_E}{\partial \ln p_{kt}} - \frac{\partial \ln p_X}{\partial \ln p_{kt}}\right),
+\]
+where $\partial \ln p_E/\partial \ln p_{kt} = \psi_p(1 - \phi) + c\,b_{0f}(1 - q^E)$ and $\partial \ln p_X/\partial \ln p_{kt} = \tau_p(1 - \mu) - c\,b_{0f}\,q^R$. Subtracting $\partial \ln P^{\mathrm{LR}}/\partial \ln p_{kt}$ from the Stage-2 intensive elasticity $1 - b_{0f}(1 - w^\star)$ yields~\eqref{eq:el_lr}.
+\end{proof}
+
+\section{Additional Robustness Checks}\label{app:robust}
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lcccccc @{}}
+\toprule
+ & \multicolumn{4}{c}{Extensive margin: entry hazard (bp)} & Off-diag.\ & Continuing \\
+\cmidrule(lr){2-5}
+ & $D^{\mathrm{ext}}_{1 \to 1}$ & $D^{\mathrm{ext}}_{1 \to 0}$ & $D^{\mathrm{ext}}_{0 \to 1}$ & $D^{\mathrm{ext}}_{0 \to 0}$ & asym.\ & holdings \\
+Core / peripheral definition & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+1.\ 5-char Euclidean, median & $4.33$\sym{***} & $0.47$\sym{*} & $4.65$\sym{***} & $0.23$ & $4.18$\sym{***} & $-0.0006$ / $0.0016$ \\
+ & $(1.35)$ & $(0.27)$ & $(1.15)$ & $(0.21)$ & $(1.16)$ & $(0.0024)$ / $(0.0019)$ \\[3pt]
+2.\ 5-char Euclidean, 25th pct & $6.04$\sym{**} & $0.89$\sym{**} & $5.94$\sym{***} & $0.47$\sym{**} & $5.05$\sym{***} & $0.0046$ / $0.0003$ \\
+ & $(2.75)$ & $(0.43)$ & $(1.47)$ & $(0.21)$ & $(1.49)$ & $(0.0035)$ / $(0.0017)$ \\[3pt]
+3.\ 5-char Euclidean, 75th pct & $2.49$\sym{***} & $0.04$ & $3.76$\sym{***} & $0.22$ & $3.72$\sym{***} & $-0.0020$ / $-0.0013$ \\
+ & $(0.71)$ & $(0.18)$ & $(1.01)$ & $(0.21)$ & $(1.02)$ & $(0.0022)$ / $(0.0030)$ \\[3pt]
+4.\ 5-char $L_1$ Manhattan, median & $5.05$\sym{***} & $0.48$\sym{*} & $4.47$\sym{***} & $0.15$ & $3.99$\sym{***} & $-0.0013$ / $0.0047$\sym{**} \\
+ & $(1.31)$ & $(0.27)$ & $(1.10)$ & $(0.21)$ & $(1.11)$ & $(0.0024)$ / $(0.0019)$ \\[3pt]
+5.\ 2D Size + BM Euclidean, median & $4.40$\sym{***} & $0.51$\sym{**} & $5.43$\sym{***} & $0.10$ & $4.92$\sym{***} & $0.0032$ / $-0.0007$ \\
+ & $(1.41)$ & $(0.25)$ & $(1.30)$ & $(0.19)$ & $(1.28)$ & $(0.0024)$ / $(0.0018)$ \\
+\bottomrule
+\end{tabular*}
+\caption{\label{tab:app_core_rob}{\color{ChadRed}\bfseries Robustness of core versus peripheral reallocation to alternative style distances and cutoffs.}\\
+{\small Replication of Table~\ref{tab:ex3} across five definitions of core ($M_{fk} = 1$) versus peripheral ($M_{fk} = 0$) stocks on the 2002--2023 US 100\%-cash merger sample (requiring at least $15$ unheld candidates in each bucket; $89{,}731$ to $91{,}565$ fund-deals across rows). Row~1 uses the baseline five-characteristic Euclidean distance at the fund's median held distance (mean pools: $393$ core, $3{,}384$ peripheral). Rows~2 and~3 tighten and widen the cutoff to the 25th ($159$ core, $3{,}620$ peripheral) and 75th ($852$ core, $2{,}924$ peripheral) percentiles. Row~4 replaces Euclidean distance with $L_1$ Manhattan distance across the same five characteristics ($403$ core, $3{,}374$ peripheral). Row~5 uses two-dimensional Euclidean distance across log market equity and book-to-market ($352$ core, $3{,}424$ peripheral). Columns~(1) through~(4) report candidate-weighted stock-level entry probabilities (in basis points per unheld stock) with deal-by-bucket and fund-by-bucket fixed effects and bucket-interacted controls; Column~(5) reports the off-diagonal Wald difference $D^{\mathrm{ext}}_{0 \to 1} - D^{\mathrm{ext}}_{1 \to 0}$; Column~(6) reports continuing-holdings relative log market-value growth $\Delta \ln(mv_{\mathrm{core}}/mv_{\mathrm{periph}})$ after a core / peripheral target deletion. Standard errors two-way clustered by deal and fund are in parentheses. $*$, $**$, and $***$ indicate statistical significance at the 10\%, 5\%, and 1\% levels.}}
+\end{table}
+
+\subsection{Monte Carlo validation under exact $K_f$-rank selection}\label{sec:mc}
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lccc @{}}
+\toprule
+ & (1) & (2) & (3) \\
+ & True & Factored two-stage & Single-stage / \\
+Target object / parameter & DGP & (Stage-2 / M4 MLE) & full-cons.\ M1 \\
+\midrule
+Stage-2 price slope $b_0$ (IV-PPML) & $0.250$ & $0.248^{***}$ $(0.001)$ & $1.045^{***}$ $(0.007)$ \\
+Implied own-price elasticity $1 - b_0$ & $0.750$ & $0.752$ & $-0.045$ \\
+Switching cost $s$ & $1.500$ & $1.501$ & $7.195$ \\
+Conviction slope $c$ & $0.600$ & $0.482$ & $1.166$ \\
+Attention visibility / distance $(\psi_{\mathrm{lme}}, \psi_{\mathrm{dist}})$ & $(1.100,\; -0.800)$ & $(1.186,\; -0.741)$ & --- \\
+Waking intercept / slope $(\tau_0, \tau_\delta)$ & $(-1.800,\; -0.700)$ & $(-1.929,\; -0.750)$ & --- \\
+Mean consideration $\bar{\phi}$ / waking $\bar{\mu}$ & $7.2\%\; /\; 12.0\%$ & $9.0\%\; /\; 10.6\%$ & $100.0\%\; /\; 100.0\%$ \\
+\bottomrule
+\end{tabular*}
+\caption{\label{tab:mc}{\color{ChadRed}\bfseries Monte Carlo validation under exact $K_f$-rank selection.}\\
+{\small Simulated panel of $300$ funds over $40$ quarters facing $1{,}000$ stocks ($K_f \in [20, 200]$) with persistent log market equity, style distance, and endogenous demand shocks. Portfolios are generated by exact $K_f$-rank order-statistic selection ($U_{fkt} > -\hat{\gamma}_{ft}$) without the scalar-cutoff approximation. Column~(1) lists true data-generating parameters, Column~(2) reports factored Stage-2 IV-PPML and hybrid M4 MLE estimates, and Column~(3) reports single-stage IV-PPML (pooling zero holdings) and full-consideration M1 MLE estimates. Scalar-threshold probabilities $P(\gamma_{ft}^\star)$ match exact $K_f$-rank probabilities with MAE $0.00767$ and correlation $r = 0.99913$ (MAE $0.00488$ for $K_f \in [20, 60]$). Standard errors for IV-PPML estimates are in parentheses. $*$, $**$, and $***$ indicate statistical significance at the 10\%, 5\%, and 1\% levels.}}
+\end{table}
+
+To verify that our scalar-cutoff likelihood~\eqref{eq:factored_P} recovers the true parameters at realistic institutional portfolio sizes, we simulate $300$ funds over $40$ quarters choosing $K_f \in [20, 200]$ stocks out of $1{,}000$ equities using exact $K_f$-rank order-statistic selection ($U_{fkt} > -\hat{\gamma}_{ft}$) with no approximation, persistent log market equity, style distance, and endogenous price-demand shocks. Table~\ref{tab:mc} reports the results across three validation checks.
+
+First, the scalar-cutoff probabilities~\eqref{eq:factored_P} track exact $K_f$-rank selection probabilities with a mean absolute error of $0.00767$ and a correlation of $0.99913$. Even among concentrated funds holding between $20$ and $60$ stocks, the mean absolute error is $0.00488$, confirming that large-$K_f$ concentration holds tightly over the exact range of institutional portfolio sizes observed in CRSP. Second, factored M4 maximum likelihood recovers the true switching cost $s = 1.500$ at $1.501$, along with visibility $(\psi_{\mathrm{lme}} = 1.186$ vs.\ $1.100)$, style distance $(\psi_{\mathrm{dist}} = -0.741$ vs.\ $-0.800)$, and waking parameters $(\tau_0 = -1.929$, $\tau_\delta = -0.750$ vs.\ $-1.800$ and $-0.700)$. By contrast, forcing full consideration ($\phi = \mu = 1$ in M1) inflates the estimated switching cost nearly fivefold to $7.195$ because the model must absorb sleepy incumbents and narrow consideration sets into an artificial preference for inertia. Third, Stage-2 IV-PPML on held stocks recovers the true price slope $b_0 = 0.250$ at $0.248$ (elasticity $0.752$), whereas single-stage IV-PPML pooling zero holdings with positive holdings produces $\tilde{b}_0 = 1.045$ and an apparent upward-sloping elasticity of $-0.045$, confirming~\eqref{eq:zeros_bias} directly in simulated data.
+
+\subsection{Menu-size monotonicity and coarse style-box checks}\label{sec:app_menu_style}
+
+Two additional robustness checks complement Section~\ref{sec:rf}. First, \citet{CMMS20} test random-attention models using observational variation in menu size $|U_{ft}|$, under which enlarging a choice set should weakly reduce the choice probability of any given item. Regressing quarterly mutual fund stock-entry probabilities on log Lipper universe size $\ln |U_{ft}|$ (controlling for stock characteristics, style distance, and fund fixed effects, two-way clustered by fund and quarter) yields a positive slope of $58.5$ bp (SE $21.0$) over 2006 Q2--2016 Q4 and a flat slope of $-1.9$ bp (SE $21.3$) over 2017 Q1--2023 Q4. Because observational shifts in the number of listed stocks in a Lipper category co-move with IPO waves and market-wide turnover cycles, exogenous all-cash acquisitions in Tables~\ref{tab:ex2} and~\ref{tab:ex3} supply far cleaner menu-removal variation.
+
+Second, we verify that the core-versus-peripheral asymmetry in Table~\ref{tab:ex3} does not depend on continuous Euclidean style distances by replacing fund-specific distances with a coarse $5 \times 5$ size-by-book-to-market grid (labelling a fund's top populated cells as core). Under that discrete grid, $91\%$ of held cash-merger targets fall inside core cells, leaving only $1{,}678$ peripheral-cell targets; among core deletions, new entries still concentrate sharply in core cells ($1.925$ bp vs.\ $-0.045$ bp in peripheral cells), confirming the directional pattern of Table~\ref{tab:ex3} while illustrating why continuous fund-specific distances in Table~\ref{tab:ex3} and Table~\ref{tab:app_core_rob} provide balanced core and peripheral target counts.
+
+% =============================================================================
+% REFERENCES
+% =============================================================================
+\clearpage
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}\small
+\bibitem[Abaluck and Adams-Prassl(2021)]{AA21} Abaluck, Jason, and Abi Adams-Prassl (2021). ``What Do Consumers Consider Before They Choose? Identification from Asymmetric Demand Responses.'' \emph{Quarterly Journal of Economics} 136(3), 1611--1663.
+\bibitem[Abel, Eberly, and Panageas(2007)]{AEP07} Abel, Andrew B., Janice C. Eberly, and Stavros Panageas (2007). ``Optimal Inattention to the Stock Market.'' \emph{American Economic Review} 97(2), 244--249.
+\bibitem[Abel, Eberly, and Panageas(2013)]{AEP13} Abel, Andrew B., Janice C. Eberly, and Stavros Panageas (2013). ``Optimal Inattention to the Stock Market with Information Costs and Transactions Costs.'' \emph{Econometrica} 81(4), 1455--1481.
+\bibitem[Aivazian et~al.(1990)]{ACKK90} Aivazian, Varouj A., Jeffrey L. Callen, Itzhak Krinsky, and Clarence C. Y. Kwan (1990). ``Risk versus Return in the Substitutability of Debt and Equity Securities.'' \emph{Journal of Monetary Economics} 26(1), 161--178.
+\bibitem[Alvarez, Guiso, and Lippi(2012)]{AGL12} Alvarez, Fernando, Luigi Guiso, and Francesco Lippi (2012). ``Durable Consumption and Asset Management with Transaction and Observation Costs.'' \emph{American Economic Review} 102(5), 2272--2300.
+\bibitem[Backus et~al.(1980)]{BBST80} Backus, David, William C. Brainard, Gary Smith, and James Tobin (1980). ``A Model of U.S. Financial and Nonfinancial Economic Behavior.'' \emph{Journal of Money, Credit and Banking} 12(2), 259--293.
+\bibitem[Barber and Odean(2008)]{BO08} Barber, Brad M., and Terrance Odean (2008). ``All That Glitters: The Effect of Attention and News on the Buying Behavior of Individual and Institutional Investors.'' \emph{Review of Financial Studies} 21(2), 785--818.
+\bibitem[Barberis and Shleifer(2003)]{BS03} Barberis, Nicholas, and Andrei Shleifer (2003). ``Style Investing.'' \emph{Journal of Financial Economics} 68(2), 161--199.
+\bibitem[Barr and Cuthbertson(1991)]{BC91} Barr, David G., and Keith Cuthbertson (1991). ``Neoclassical Consumer Demand Theory and the Demand for Money.'' \emph{Economic Journal} 101(407), 855--876.
+\bibitem[Barseghyan et~al.(2021)]{BCMT21} Barseghyan, Levon, Maura Coughlin, Francesca Molinari, and Joshua C. Teitelbaum (2021). ``Heterogeneous Choice Sets and Preferences.'' \emph{Econometrica} 89(5), 2015--2048.
+\bibitem[Barseghyan, Molinari, and Thirkettle(2021)]{BMT21} Barseghyan, Levon, Francesca Molinari, and Matthew Thirkettle (2021). ``Discrete Choice Under Risk with Limited Consideration.'' \emph{American Economic Review} 111(6), 1972--2006.
+\bibitem[Berndt, McCurdy, and Rose(1980)]{BMR80} Berndt, Ernst R., Thomas H. McCurdy, and David E. Rose (1980). ``On Testing Theories of Financial Intermediary Portfolio Selection.'' \emph{Review of Economic Studies} 47(5), 861--873.
+\bibitem[Bierwag and Grove(1968)]{BG68} Bierwag, G. O., and M. A. Grove (1968). ``Slutsky Equations for Assets.'' \emph{Journal of Political Economy} 76(1), 114--127.
+\bibitem[Brainard and Tobin(1968)]{BT68} Brainard, William C., and James Tobin (1968). ``Pitfalls in Financial Model Building.'' \emph{American Economic Review} 58(2), 99--122.
+\bibitem[Bretscher et~al.(2026)]{BSSS26} Bretscher, Lorenzo, Lukas Schmid, Ishita Sen, and Varun Sharma (2026). ``Institutional Corporate Bond Pricing.'' \emph{Review of Financial Studies} 39(3), 605--660.
+\bibitem[Cattaneo et~al.(2020)]{CMMS20} Cattaneo, Matias D., Xinwei Ma, Yusufcan Masatlioglu, and Elchin Suleymanov (2020). ``A Random Attention Model.'' \emph{Journal of Political Economy} 128(7), 2796--2836.
+\bibitem[Chang, Hong, and Liskovich(2015)]{CHL15} Chang, Yen-Cheng, Harrison Hong, and Inessa Liskovich (2015). ``Regression Discontinuity and the Price Effects of Stock Market Indexing.'' \emph{Review of Financial Studies} 28(1), 212--246.
+\bibitem[Chaudhry and Davis(2026)]{CD26} Chaudhry, Aditya, and Carter Davis (2026). ``The Origins of the Factor Zoo: Investors Weakly Substitute Across Stocks.'' Working paper.
+\bibitem[Chen, Noronha, and Singal(2004)]{CNS04} Chen, Honghui, Gregory Noronha, and Vijay Singal (2004). ``The Price Response to S\&P 500 Index Additions and Deletions: Evidence of Asymmetry and a New Explanation.'' \emph{Journal of Finance} 59(4), 1901--1929.
+\bibitem[Courakis(1988)]{Cou88} Courakis, Anthony S. (1988). ``Modelling Portfolio Selection.'' \emph{Economic Journal} 98(392), 619--642.
+\bibitem[Crawford, Griffith, and Iaria(2021)]{CGI21} Crawford, Gregory S., Rachel Griffith, and Alessandro Iaria (2021). ``A Survey of Preference Estimation with Unobserved Choice Set Heterogeneity.'' \emph{Journal of Econometrics} 222(1), 4--43.
+\bibitem[Davis, Kargar, and Li(2025)]{DKL25} Davis, Carter, Mahyar Kargar, and Jiacui Li (2025). ``Why Is Asset Demand Inelastic?'' Working paper.
+\bibitem[Denis et~al.(2003)]{DMOY03} Denis, Diane K., John J. McConnell, Alexei V. Ovtchinnikov, and Yun Yu (2003). ``S\&P 500 Index Additions and Earnings Expectations.'' \emph{Journal of Finance} 58(5), 1821--1840.
+\bibitem[Duffie(2010)]{Duf10} Duffie, Darrell (2010). ``Presidential Address: Asset Price Dynamics with Slow-Moving Capital.'' \emph{Journal of Finance} 65(4), 1237--1267.
+\bibitem[Epps(1975)]{Epps75} Epps, Thomas W. (1975). ``Wealth Effects and Slutsky Equations for Assets.'' \emph{Econometrica} 43(2), 301--303.
+\bibitem[Epstein and Zin(1989)]{EZ89} Epstein, Larry G., and Stanley E. Zin (1989). ``Substitution, Risk Aversion, and the Temporal Behavior of Consumption and Asset Returns: A Theoretical Framework.'' \emph{Econometrica} 57(4), 937--969.
+\bibitem[Fischer(1972)]{Fis72} Fischer, Stanley (1972). ``Assets, Contingent Commodities, and the Slutsky Equations.'' \emph{Econometrica} 40(2), 371--385.
+\bibitem[Frankel(1985)]{Fra85} Frankel, Jeffrey A. (1985). ``Portfolio Crowding-Out, Empirically Estimated.'' \emph{Quarterly Journal of Economics} 100(Supplement), 1041--1065.
+\bibitem[Friedman(1977)]{Fri77} Friedman, Benjamin M. (1977). ``Financial Flow Variables and the Short-Run Determination of Long-Term Interest Rates.'' \emph{Journal of Political Economy} 85(4), 661--689.
+\bibitem[Gabaix and Koijen(2021)]{GK21} Gabaix, Xavier, and Ralph S. J. Koijen (2021). ``In Search of the Origins of Financial Fluctuations: The Inelastic Markets Hypothesis.'' NBER Working Paper 28967.
+\bibitem[Graves(2026)]{Graves26} Graves, Daniel (2026). ``What Lies Beneath Zero: Censoring, Demand Estimation, and Hidden Beliefs.'' Working paper, Harvard University.
+\bibitem[Haddad, Huebner, and Loualiche(2025)]{HHL25} Haddad, Valentin, Paul Huebner, and Erik Loualiche (2025). ``How Competitive Is the Stock Market? Theory, Evidence from Portfolios, and Implications for the Rise of Passive Investing.'' \emph{American Economic Review} 115(3), 975--1018.
+\bibitem[Honka(2014)]{Honka14} Honka, Elisabeth (2014). ``Quantifying Search and Switching Costs in the US Auto Insurance Industry.'' \emph{RAND Journal of Economics} 45(4), 847--884.
+\bibitem[Jiang, Richmond, and Zhang(2024)]{JRZ24} Jiang, Zhengyang, Robert J. Richmond, and Tony Zhang (2024). ``A Portfolio Approach to Global Imbalances.'' \emph{Journal of Finance} 79(3), 2025--2076.
+\bibitem[Kacperczyk, Van Nieuwerburgh, and Veldkamp(2016)]{KVNV16} Kacperczyk, Marcin, Stijn Van Nieuwerburgh, and Laura Veldkamp (2016). ``A Rational Theory of Mutual Funds' Attention Allocation.'' \emph{Econometrica} 84(2), 571--626.
+\bibitem[Koijen and Yogo(2019)]{KY19} Koijen, Ralph S. J., and Motohiro Yogo (2019). ``A Demand System Approach to Asset Pricing.'' \emph{Journal of Political Economy} 127(4), 1475--1515.
+\bibitem[Koijen and Yogo(2020)]{KY20} Koijen, Ralph S. J., and Motohiro Yogo (2020). ``Exchange Rates and Asset Prices in a Global Demand System.'' NBER Working Paper 27330.
+\bibitem[Koijen et~al.(2021)]{KKNY21} Koijen, Ralph S. J., Fran\c{c}ois Koulischer, Beno\^{i}t Nguyen, and Motohiro Yogo (2021). ``Inspecting the Mechanism of Quantitative Easing in the Euro Area.'' \emph{Journal of Financial Economics} 140(1), 1--20.
+\bibitem[Koijen, Richmond, and Yogo(2024)]{KRY24} Koijen, Ralph S. J., Robert J. Richmond, and Motohiro Yogo (2024). ``Which Investors Matter for Equity Valuations and Expected Returns?'' \emph{Review of Economic Studies} 91(4), 2387--2424.
+\bibitem[Manzini and Mariotti(2014)]{MM14} Manzini, Paola, and Marco Mariotti (2014). ``Stochastic Choice and Consideration Sets.'' \emph{Econometrica} 82(3), 1153--1176.
+\bibitem[Merton(1987)]{Mer87} Merton, Robert C. (1987). ``A Simple Model of Capital Market Equilibrium with Incomplete Information.'' \emph{Journal of Finance} 42(3), 483--510.
+\bibitem[Nicolai and Risteska(2026)]{NR26} Nicolai, Francesco, and Simona Risteska (2026). ``Substitution in Equity Portfolios.'' Working paper, BI Norwegian Business School and Warwick Business School.
+\bibitem[Parkin(1970)]{Par70} Parkin, Michael (1970). ``Discount House Portfolio and Debt Selection.'' \emph{Review of Economic Studies} 37(4), 469--497.
+\bibitem[Pavlova and Sikorskaya(2023)]{PS23} Pavlova, Anna, and Taisiya Sikorskaya (2023). ``Benchmarking Intensity.'' \emph{Review of Financial Studies} 36(3), 859--903.
+\bibitem[Pollet and Wilson(2008)]{PW08} Pollet, Joshua M., and Mungo Wilson (2008). ``How Does Size Affect Mutual Fund Behavior?'' \emph{Journal of Finance} 63(6), 2941--2969.
+\bibitem[Robinson(1980)]{Rob80} Robinson, Stephen M. (1980). ``Strongly Regular Generalized Equations.'' \emph{Mathematics of Operations Research} 5(1), 43--62.
+\bibitem[Roley(1983)]{Rol83} Roley, V. Vance (1983). ``Symmetry Restrictions in a System of Financial Asset Demands: Theoretical and Empirical Results.'' \emph{Review of Economics and Statistics} 65(1), 124--130.
+\bibitem[Shleifer(1986)]{Shl86} Shleifer, Andrei (1986). ``Do Demand Curves for Stocks Slope Down?'' \emph{Journal of Finance} 41(3), 579--590.
+\bibitem[Silva and Tenreyro(2006)]{ST06} Silva, J. M. C. Santos, and Silvana Tenreyro (2006). ``The Log of Gravity.'' \emph{Review of Economics and Statistics} 88(4), 641--658.
+\bibitem[Stevens(1998)]{Ste98} Stevens, Guy V. G. (1998). ``On the Inverse of the Covariance Matrix in Portfolio Analysis.'' \emph{Journal of Finance} 53(5), 1821--1827.
+\bibitem[Tobin(1969)]{Tob69} Tobin, James (1969). ``A General Equilibrium Approach to Monetary Theory.'' \emph{Journal of Money, Credit and Banking} 1(1), 15--29.
+\bibitem[van Binsbergen, David, and Opp(2025)]{vBDO25} van Binsbergen, Jules H., Benjamin David, and Christian C. Opp (2025). ``How (Not) to Identify Demand Elasticities in Dynamic Asset Markets.'' NBER Working Paper 34528.
+\bibitem[Van Nieuwerburgh and Veldkamp(2010)]{VNV10} Van Nieuwerburgh, Stijn, and Laura Veldkamp (2010). ``Information Acquisition and Under-Diversification.'' \emph{Review of Economic Studies} 77(2), 779--805.
+\bibitem[Wooldridge(2015)]{Woo15} Wooldridge, Jeffrey M. (2015). ``Control Function Methods in Applied Econometrics.'' \emph{Journal of Human Resources} 50(2), 420--445.
+\end{thebibliography}
+
+\end{document}
