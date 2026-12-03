@@ -84,8 +84,9 @@ p_a <- ggplot(dt, aes(y = label_ord)) +
              colour = "white", stroke = 0.45, size = 2.6) +
   geom_point(aes(x = b0_1stage, fill = "Single-stage (with zeros)", shape = "Single-stage (with zeros)"),
              colour = "white", stroke = 0.45, size = 2.8) +
-  annotate("text", x = 1.07, y = 1.75, label = "Upward-sloping\ndemand (b\u2080 \u2265 1)",
-           hjust = 0, vjust = 0.5, colour = col_red, alpha = 0.85,
+  annotate("text", x = 1.07, y = 1.75,
+           label = "atop('Upward-sloping', 'demand (' * b[0] >= 1 * ')')",
+           parse = TRUE, hjust = 0, vjust = 0.5, colour = col_red, alpha = 0.85,
            size = fs(base_pt - 1.3), lineheight = 1.02) +
   scale_fill_manual(name = NULL,
                     values = c("Stage-2 (held only)" = col_blue,

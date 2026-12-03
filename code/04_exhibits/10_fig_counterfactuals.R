@@ -119,7 +119,7 @@ theme_jf <- theme_classic(base_size = base_pt, base_family = "Arial") +
     axis.title        = element_text(size = base_pt + 0.3, colour = col_ink),
     axis.title.x      = element_text(margin = margin(t = 6)),
     axis.title.y      = element_text(margin = margin(r = 6)),
-    plot.margin       = margin(6, 10, 6, 4)
+    plot.margin       = margin(10, 10, 8, 6)
   )
 
 ky_M  <- res_cf$cf2[group == "All US Stocks", M_1s_med]
@@ -149,7 +149,7 @@ p <- ggplot(h_dt, aes(x = h, y = M)) +
   scale_x_continuous(breaks = c(1, 4, 8, 12, 16, 20), limits = c(0.6, 20.4)) +
   scale_y_continuous(limits = c(1.22, 3.82), breaks = seq(1.5, 3.5, by = 0.5)) +
   labs(x = "Horizon (quarters)",
-       y = "Market-clearing price multiplier (M = 1 / elasticity)") +
+       y = "Price multiplier (M = 1 / elasticity)") +
   theme_jf
 
 fig_dir <- file.path(AAD_PROJ, "paper", "figures")
