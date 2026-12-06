@@ -1,6 +1,0 @@
-scenario,ky19_1stage_pct,twostage_1q_pct,vis_share_sr_pct
-"Pure visibility shock (0.10 log-odds, zero passive flow)",0,0.943582145485364,100
-"Pure visibility shock (0.25 log-odds, zero passive flow)",0,2.35895536371341,100
-"Pure visibility shock (0.50 log-odds, zero passive flow)",0,4.71791072742682,100
-Pure 5% passive-index buying (zero visibility shift),12.2322032824883,7.99674674576549,0
-Combined S&P 500 inclusion (5% passive and 0.50 visibility),12.2322032824883,12.7350641367107,37.0853120349915
