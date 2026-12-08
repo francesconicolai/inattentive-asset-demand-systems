@@ -1,0 +1,13 @@
+exhibit,key,value,old_value,note
+F03_horizon_mult,M_h1,1.38119394967595,1.54465869529191,Fig 3 caption / Sec 6.2 / intro
+F03_horizon_mult,M_h4,1.60464655496812,1.87620385355014,Fig 3 caption '1.88 at one year' (old 29 interpolation)
+F03_horizon_mult,M_h8,1.85942590817346,2.33105655080395,old_value = old 29 figure path; Sec 6.2 / intro / conclusion quoted 2.32 (old 35 exact path)
+F03_horizon_mult,M_h20,2.31264504563983,3.45529361720861,Fig 3 caption '3.46 at 20 quarters' (old 29)
+F03_horizon_mult,M_lr,2.52159640995109,4.26,stationary dotted line
+F03_horizon_mult,M_ky19,1.9374667587096,2.47,dashed red line
+F03_horizon_mult,M_ky19_ci_lo,1.8211332742398,2.19,red band
+F03_horizon_mult,M_ky19_ci_hi,2.07912048140845,2.81,red band
+F03_horizon_mult,M_s2,1.30492763455031,1.45,lower dotted line
+F03_horizon_mult,h_cross_ky19,10,9,text: 'crosses the one-stage benchmark near nine quarters'
+F03_horizon_mult,M_h4_text62,1.60464655496812,1.87,same object as M_h4; old Sec 6.2 / intro / conclusion quoted 1.87 (old 35 exact path)
+F03_horizon_mult,M_h20_text62,2.31264504563983,3.4,same object as M_h20; old Sec 6.2 quoted 3.40 (old 35 exact path)

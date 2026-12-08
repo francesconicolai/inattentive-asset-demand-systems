@@ -1,0 +1,62 @@
+exhibit,key,value,old_value,note
+S62_absorption,M_h1,1.38119394967595,1.54417646275936,Sec 6.2 / intro / conclusion; identical to F03 M(h)
+S62_absorption,E_h1,0.724011280410414,0.647594380640316,Sec 6.2
+S62_absorption,shr_inc_h1,80.7002679457119,84.2747120398718,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,shr_ent_h1,5.32332072751373,3.61006429581342,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,shr_hh_h1,13.9764113267744,12.1152236643148,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,inst_inc_pct_h1,93.8117895223655,95.8922757201721,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,inst_ent_pct_h1,6.18821047763448,4.10772427982794,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,M_h4,1.60464655496812,1.87219687194364,Sec 6.2 / intro / conclusion; identical to F03 M(h)
+S62_absorption,E_h4,0.623190195313674,0.534131861336699,Sec 6.2
+S62_absorption,shr_inc_h4,64.4991755855892,71.5906812583494,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,shr_ent_h4,19.5052720198443,13.753757856113,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,shr_hh_h4,15.9955523945665,14.6555608855376,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,inst_inc_pct_h4,76.7806674814885,83.8844123895797,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,inst_ent_pct_h4,23.2193325185115,16.1155876104203,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,M_h8,1.85942590817346,2.3185546412853,Sec 6.2 / intro / conclusion; identical to F03 M(h)
+S62_absorption,E_h8,0.537800401513343,0.431303184403559,Sec 6.2
+S62_absorption,shr_inc_h8,47.6197917045794,56.5908678010884,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,shr_ent_h8,34.0952875366139,25.2859169705709,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,shr_hh_h8,18.2849207588067,18.1232152283407,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,inst_inc_pct_h8,58.2754029571739,69.1171104958638,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,inst_ent_pct_h8,41.7245970428261,30.8828895041362,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,M_h20,2.31264504563983,3.39902055113139,Sec 6.2 / intro / conclusion; identical to F03 M(h)
+S62_absorption,E_h20,0.432405310916763,0.294202398884332,Sec 6.2
+S62_absorption,shr_inc_h20,22.836980442693,28.9238712850073,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,shr_ent_h20,54.9965238501913,44.5690372090116,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,shr_hh_h20,22.1664957071156,26.5070915059811,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,inst_inc_pct_h20,29.3408097838668,39.3560030181159,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,inst_ent_pct_h20,70.6591902161332,60.6439969818841,"Sec 6.2 / intro / conclusion absorption shares, percent"
+S62_absorption,M_h1_pass50,1.34174349735458,1.49865694642376,Sec 6.2 pass-through bounds
+S62_absorption,M_h4_pass50,1.4383189263188,1.62697713528712,Sec 6.2 pass-through bounds
+S62_absorption,M_h8_pass50,1.53502048965793,1.77730392966715,Sec 6.2 pass-through bounds
+S62_absorption,M_h20_pass50,1.67056051790862,2.02520460473996,Sec 6.2 pass-through bounds
+S62_absorption,M_h1_pass25,1.32294551496368,1.47189988123789,Sec 6.2 pass-through bounds
+S62_absorption,M_h4_pass25,1.36789603388083,1.52788132821555,Sec 6.2 pass-through bounds
+S62_absorption,M_h8_pass25,1.40965019488634,1.59045467768783,Sec 6.2 pass-through bounds
+S62_absorption,M_h20_pass25,1.46393881481735,1.68279135014509,Sec 6.2 pass-through bounds
+S62_absorption,M_h1_pass0,1.30492763455031,1.4457354547516,Sec 6.2 pass-through bounds
+S62_absorption,M_h4_pass0,1.30492763455031,1.4457354547516,Sec 6.2 pass-through bounds
+S62_absorption,M_h8_pass0,1.30492763455031,1.4457354547516,Sec 6.2 pass-through bounds
+S62_absorption,M_h20_pass0,1.30492763455031,1.4457354547516,Sec 6.2 pass-through bounds
+S62_absorption,M_h1_bound_lo,1.30492763455031,1.45,"conclusion [1.45, 1.54]"
+S62_absorption,M_h1_bound_hi,1.38119394967595,1.54,"conclusion [1.45, 1.54]"
+S62_absorption,M_h4_bound_lo,1.30492763455031,1.45,"conclusion [1.45, 1.87]"
+S62_absorption,M_h4_bound_hi,1.60464655496812,1.87,"conclusion [1.45, 1.87]"
+S62_absorption,M_sr_b0shift_+0.000,1.38119394967595,1.54,"Sec 6.2 b0 shifts; -0.064/-0.185 are old IBES control-function shifts, update if Section 5 changes them"
+S62_absorption,M_sr_b0shift_-0.064,1.2576547757018,1.4,"Sec 6.2 b0 shifts; -0.064/-0.185 are old IBES control-function shifts, update if Section 5 changes them"
+S62_absorption,M_sr_b0shift_-0.185,1.07966121633869,1.18,"Sec 6.2 b0 shifts; -0.064/-0.185 are old IBES control-function shifts, update if Section 5 changes them"
+S62_absorption,M_sr_b0shift_+0.100,1.63173051004111,1.86,"Sec 6.2 b0 shifts; -0.064/-0.185 are old IBES control-function shifts, update if Section 5 changes them"
+S62_absorption,flow_N,199732,199781,"one flow sample for all flow numbers (old text 199,781 from 32b; AR used 201,703 from 35)"
+S62_absorption,flow_dP_pct,0.44020590471764,0.503978023154151,"+1% MF inflow -> one-quarter price change, percent"
+S62_absorption,flow_dP_se,0.219758550732217,0.21982350236001,"two-way clustered (stock, quarter)"
+S62_absorption,flow_first_stage_F,4.01254681381068,5.06,"(coef/se)^2 of the first stage, same sample"
+S62_absorption,flow_d_inc_pct,-0.0712596484277385,-0.0645940981667101,"existing unrelated owners, percent of shares outstanding"
+S62_absorption,flow_d_inc_se,0.0232495010273327,0.0239484471149879,""
+S62_absorption,flow_d_ent_pct,-0.141102220562352,-0.154650596958699,"new unrelated entrants, percent of shares outstanding"
+S62_absorption,flow_d_ent_se,0.0383198564482962,0.0448395414277676,""
+S62_absorption,flow_d_ln_n_pct,-0.460763917471608,-0.464968175954756,"holder count, percent (old text -0.465 from 35)"
+S62_absorption,flow_d_ln_n_se_pct,0.146945221327008,0.14432067284054,""
+S62_absorption,flow_d_ln_n_t,-3.13561688709996,-3.22,""
+S62_absorption,flow_ar_ci_lo,-Inf,-Inf,"AR 95% set for count-to-price ratio, grid [-5, 2] step 0.05"
+S62_absorption,flow_ar_ci_hi,-0.35,-0.35,""

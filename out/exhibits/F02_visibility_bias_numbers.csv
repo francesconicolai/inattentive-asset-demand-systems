@@ -1,0 +1,9 @@
+exhibit,key,value,old_value,note
+F02_visibility_bias,n_classes,29,15,caption: 15 classes
+F02_visibility_bias,corr_wedge_alpha,0.967394619445393,0.974,caption: r = 0.974
+F02_visibility_bias,ols_intercept,-0.0198757114394122,,""
+F02_visibility_bias,ols_slope,0.880486921931464,,""
+F02_visibility_bias,n_1s_ge1,12,8,text: eight of fifteen
+F02_visibility_bias,s2_min,-0.0958429169131483,-0.01,text: -0.01 to 0.22
+F02_visibility_bias,s2_max,0.534601849307103,0.22,""
+F02_visibility_bias,max_1s,2.79077189152848,2.82,text: 2.82 Large-Cap Growth

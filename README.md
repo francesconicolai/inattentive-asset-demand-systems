@@ -1,150 +1,177 @@
-# Inattentive Asset Demand Systems - Replication Package
+# Inattentive Asset Demand Systems: replication package
 
-**Authors:** Francesco Nicolai (BI Norwegian Business School) and Simona Risteska (Warwick Business School)  
-**Manuscript:** `paper/Inattentive_Asset_Demand_Systems.tex` (`paper/Inattentive_Asset_Demand_Systems.pdf`, 46 pages, December 2026)
+Authors: Francesco Nicolai (BI Norwegian Business School) and Simona Risteska (Warwick Business School).
+Manuscript: `paper/Inattentive_Asset_Demand_Systems.tex` and `.pdf` (compile with
+`pdflatex` twice in `paper/`; it needs the bundled `chadstyle.sty` and the figures in
+`paper/figures/`; the bibliography is inline).
 
-This repository contains the replication package for every table (Tables 1--10 and Appendix Tables B.1--B.2), figure (Figures 1--3), exact numerical theory check, Monte Carlo simulation, sensitivity table, and empirical statistic in *Inattentive Asset Demand Systems*.
+This package replaces the package of 4 December 2026. It rebuilds the data layer from
+the raw sources and reproduces every table, figure and number of the paper on the
+full samples:
 
----
+- Mutual funds: every active US domestic equity fund that passes the eligibility
+  filters (index funds removed with the Sammon-Shim passive screen); no fund sampling.
+- 13F: every typed institution (Banks, Insurers, Investment advisors, Mutual-fund
+  filers, Pension funds, Other); index-like institutions removed with a holdings band;
+  no institution sampling.
+- US common stocks only; no caps on the number of funds, institutions or stocks.
 
-## 1. Overview and Instructions to Replicators
+Row subsampling is used only where a script says so: the builders keep a
+choice-based subsample of non-entrant rows in the training panels, with inverse
+probability weights (`cb_keep`, `ipw`), and the `S76` and `T15` cutoff-units logits
+use all held rows plus a 10% random draw of unheld rows. The holdout panel (2017-2023)
+is never subsampled for evaluation.
 
-Empirical scripts are written in R (using DuckDB and `data.table` over Parquet files for joins, `fixest` for high-dimensional fixed-effect regressions and IV-PPML estimation, and `ggplot2` + `patchwork` for publication figures), with one standalone Python script (`code/00_theory/00b_verify_theory_props.py`) that verifies the analytical proofs numerically. A single master script (`code/run_all.R`) executes the full pipeline in seven modular stages from the repository root:
+## 1. How to run
 
-```bash
-# Preview the complete execution plan without running anything
-Rscript code/run_all.R --dry-run
-
-# Full end-to-end replication (all stages)
-Rscript code/run_all.R
-
-# Run individual stages (add --skip-existing to resume after any step)
-Rscript code/run_all.R --stage=theory           # Stage 0: Exact numerical theory checks (1 Python script)
-Rscript code/run_all.R --stage=diagnostics      # Stage 1: Section 4 & Appendix Table B.1 (7 scripts)
-Rscript code/run_all.R --stage=structural       # Stage 2: Section 5, IBES, SEs, selection & MC (15 scripts)
-Rscript code/run_all.R --stage=counterfactuals  # Stage 3: Section 6, S&P 500 & sensitivity bounds (4 scripts)
-Rscript code/run_all.R --stage=exhibits         # Stage 4: Figures 1-3 (3 scripts)
-Rscript code/run_all.R --stage=verify           # Stage 5: Automated exact-match audit against manuscript
-Rscript code/run_all.R --stage=paper            # Stage 6: Compile paper/Inattentive_Asset_Demand_Systems.pdf
+```
+Rscript code/run_all.R --dry-run        # list the steps
+Rscript code/run_all.R                  # everything, in order
+Rscript code/run_all.R section4         # one stage
+Rscript code/run_all.R T07_oos_hybrid   # one script
 ```
 
-All paths and compute settings are centralised in `code/00_config.R` and overridden via `.Rprofile` or OS environment variables. No other script contains hardcoded paths.
+Run from the package root, or set `AAD_PROJ` to it. Each step runs in a fresh
+`Rscript` process, writes `logs/<step>.log`, and the run stops at the first failure.
+`logs/run_all_timing.csv` records the minutes per step.
 
----
+| Stage | Scripts | Content |
+| --- | --- | --- |
+| `upstream` | `U01`-`U08` (incl. `U06b`, `U06c`) | Raw WRDS + Bushee public classification to base holdings, cash-merger, IV & KY19 tables (into `IIA_WORK`) |
+| `build` | `B01`-`B07` | Data layer (see section 3) |
+| `section4` | `T02_ex1`, `T04_ex2`, `T05_ex3`, `T14_revealed_waking`, `T11_core_rob` | Non-price evidence |
+| `section5` | `T06_prop4`, `F02_visibility_bias`, `T07_oos_hybrid`, `S47_exact_cutoff_mf`, `A_cutoff_checks`, `A_trade_tol`, `T12_mc`, `T08_13f_m4`, `T13_params`, `S73_trigger_mu` | Two-stage estimation |
+| `section6` | `T09_cf1`, `T10_cf2`, `F03_horizon_mult`, `S62_absorption` | Counterfactuals |
+| `appendix` | `T15_sue_symmetry`, `S70_sym_fit`, `S71_sym_held_unheld`, `S72_model_pair_asym`, `S75_portfolio_sym`, `S76_cutoff_units_sym`, `S76_dist_split` | Non-price SUE and price-based symmetry tests |
+| `theory` | `code/theory/00b_verify_theory_props.py` | Numerical checks of the propositions |
+| `figures` | (internal) | Copies Figures 1-2 to `paper/figures/` |
 
-## 2. Data Availability and Provenance Statements
+## 2. Paths and requirements
 
-This paper uses proprietary institutional holdings, equity return, accounting, analyst-coverage, and M&A databases accessed via Wharton Research Data Services (WRDS). Because WRDS licence agreements prohibit redistribution of raw data, replicators must obtain institutional WRDS access to the tables listed below.
+All paths come from environment variables read by `code/00_config.R`:
 
-### Proprietary WRDS Datasets
+| Variable | Default | Content |
+| --- | --- | --- |
+| `AAD_PROJ` | working directory | package root |
+| `AAD_WORK` | `<root>/work` | built panels (`build/`, about 24 GB) and estimates (`results/`) |
+| `IIA_WORK` | `<root>/upstream/iia_work` | upstream holdings, cash-merger & KY19 base tables built by `upstream` (`U01`-`U08`) |
+| `AAD_WRDS` | `<root>/wrds` | local Parquet mirror of the WRDS tables (`<schema>/<table>/*.parquet`), read only |
+| `AAD_BUSHEE` | `<root>/external/bushee/iiclass.dat` | Brian Bushee's public 1981-2025 13F institutional investor classification file (bundled, or download from `https://bjbushee.github.io/iiclassifications/iiclass.dat`) |
+| `AAD_PYTHON` | `python` | Python for the theory checks |
 
-| Dataset | WRDS Library & Tables |
+Software: R 4.5.3 with `data.table`, `arrow`, `duckdb`, `DBI`, `fixest`, `Rcpp`,
+`Matrix`, `MASS`, `tidyselect`, `ggplot2`, `ggrepel`, `patchwork`, `scales`,
+`ragg`; a C++ compiler for `Rcpp` (Rtools on Windows);
+Python 3.11+ with `numpy` and `scipy`. Reference machine: Windows 11, Intel Core
+i9-13900H (20 threads), 96 GB RAM. DuckDB uses up to 40 GB and 12 threads
+(`code/00_config.R`).
+
+Run time on the reference machine, measured on a full end-to-end data-editor run from
+empty `IIA_WORK` and `AAD_WORK` directories (Dec 7-8, 2026; `logs/run_all_timing.csv`):
+21.0 hours across all 45 steps (19.0 min for `upstream` `U01`-`U08`, 5.5 min for `build`
+`B01`-`B07`, and 20.6 hours for analysis, theory checks, and figures). The long steps are
+`T13_params` (13F recent-holdings M4 and M1-Rich, 12.7 h), `T08_13f_m4` (13F exact-cutoff
+M4 for six institution types, 3.8 h), `S71_sym_held_unheld` (1.6 h), `T07_oos_hybrid`
+(44 min), `S47_exact_cutoff_mf` (28 min), `T06_prop4` (16 min), `S73_trigger_mu` (12 min),
+`A_trade_tol` (11 min), and `S76_dist_split` (10 min); every other step takes under 10 minutes.
+
+Reproducibility check: the outputs of this run were compared with the authors' working
+outputs. The DuckDB build aggregates in parallel, so a rebuild differs from the original
+panels by floating-point noise of about 1e-11 in a few averaged columns; keys, weights and
+raw characteristics are identical. The analysis scripts sort their inputs by key and break
+ties by stock id, so this noise cannot change any discrete choice. All other outputs are
+bit-identical or agree to about 1e-7. Every fit reaches max gradient below 2e-6 (the headline M4 fit 6e-8), and the
+log-likelihoods agree to six decimals. The 13F appendix fits (`T13_params`) finish with a
+Newton step on the analytic gradient (max gradient below 1e-12; for `U_11q` pensions only
+the sum of the entry intercept and switching cost `s` is identified, so do not quote `s`
+for `U_11q` pensions), so they reproduce to
+machine precision. `A_cutoff_checks` polishes its linear-cutoff refit the same way and
+rounds the linear-cutoff parameters it reads to six decimals before its exact top-K
+simulation, so the rebuild noise cannot swap boundary ranks; its outputs agree within
+3e-5 relative. Every number in the paper is reproduced at its printed precision.
+
+## 3. Data
+
+The raw data come exclusively from WRDS (licensed, not redistributed) and one public
+dataset (Brian Bushee's Institutional Investor Classification Data, 1981-2025, freely
+hosted at `https://bjbushee.github.io/iiclassifications/iiclass.dat` and bundled in
+`external/bushee/iiclass.dat`). No Koijen & Yogo `.dta` files are required: both the
+counterfactual-AUM market-equity instrument (`U06b_ky19_iv`) and the 6-class 13F
+institution-type panel (`U06c_bushee_manager`) are built from WRDS and Bushee's public
+file. Place each WRDS table as Parquet files under `AAD_WRDS/<schema>/<table>/*.parquet`:
+
+| Source | Exact `AAD_WRDS` paths (`<schema>/<table>/*.parquet`) |
 | --- | --- |
-| **CRSP Survivor-Bias-Free US Mutual Fund Database** | `crsp_q_mutualfunds/{holdings, crsp_portno_map, fund_summary2, monthly_tna_ret_nav, fund_names}` |
-| **SEC Form 13F Institutional Holdings (LSEG s34)** | `tr_13f/{s34, s34type1}` |
-| **CRSP US Stock & Compustat** | `crsp_a_stock/{msf, dsf, msedelist, msenames}`, `crsp_a_ccm/ccmxpf_lnkhist`, `comp_na_daily_all/funda` |
-| **SDC Platinum M&A (100\%-Cash Acquisitions)** | `tr_sdc_ma/wrds_ma_details` |
-| **IBES Summary History & IBES--CRSP Link** | `tr_ibes/statsum_epsus`, `wrdsapps_link_crsp_ibes/ibcrsphist` |
+| CRSP Mutual Fund Database | `crsp_q_mutualfunds`: `holdings`, `crsp_portno_map`, `fund_summary2`, `monthly_tna_ret_nav`, `fund_names` |
+| Thomson-Reuters (LSEG) 13F & S12 | `tr_13f`: `s34`, `s34type1`; `tr_mutualfunds`: `s12type5` |
+| CRSP stocks & indexes | `crsp_a_stock`: `msf`, `msenames`, `msedelist`; `crsp_a_indexes`: `dsp500list` |
+| CRSP-Compustat link & Compustat | `crsp_a_ccm`: `ccmxpf_lnkhist`; `comp_na_daily_all`: `funda`, `fundq`, `idxcst_his` |
+| SDC Mergers and Acquisitions | `tr_sdc_ma`: `wrds_ma_details` (100%-cash acquisitions) |
+| IBES & CRSP-IBES link | `tr_ibes`: `statsum_epsus`; `wrdsapps_link_crsp_ibes`: `ibcrsphist` |
 
-### Upstream Holdings Panels (`IIA_WORK`)
-The pre-cleaned CRSP mutual fund holdings, Form 13F holdings (`iia13f_ky.duckdb`), cash-merger event panel (`iia.duckdb`, `ev.parquet`), and stock-characteristic panels (`demand_stock_q.parquet`, `kslot_stage2.parquet`, `kslot_stage1_cre.parquet`, `kslot_test_2017_2023.parquet`, `t_ky19_replication_and_mf.rds`) are read strictly read-only from `IIA_WORK`, produced by the Stage-1 data builder of our companion replication package (*Substitution in Equity Portfolios*, Nicolai and Risteska 2026). The IBES analyst-coverage panel (`ibes_stock_q.parquet`) is constructed directly from `WRDS_DIR` by `code/02_structural/07_ibes_analyst_coverage_tests.R`.
+Public external source (set `AAD_BUSHEE`, default `<root>/external/bushee/iiclass.dat`):
 
-### Derived Outputs Included in `out/`
-All 25 CSV files included in `out/` are non-confidential aggregate estimation summaries (regression coefficients, symmetry Wald statistics, style-level slopes, Monte Carlo recovery tables, and equilibrium counterfactual summaries); no security-level or fund-level proprietary observations are redistributed.
+| Source | Required file | Used for |
+| --- | --- | --- |
+| Brian Bushee Institutional Investor Classification Data (1981-2025) | `iiclass.dat` (`https://bjbushee.github.io/iiclassifications/iiclass.dat`) | Cleaned 6-type 13F institution classification (`U06c_bushee_manager`, combined with WRDS `tr_mutualfunds/s12type5` for mutual-fund families) |
 
----
+The package is completely self-contained from WRDS and Bushee's public file alone: the `upstream` stage (`code/upstream/U01`-`U08`, including `U06b_ky19_iv` and `U06c_bushee_manager`) builds all base holdings, cash-merger event tables, merger-adjusted flows, stock characteristics/IV, 13F institution types, and KY19 replication inputs directly into `IIA_WORK` (`<root>/upstream/iia_work`). If you already have `IIA_WORK` populated, you can skip `upstream` and run `Rscript code/run_all.R build section4 section5 section6 appendix theory figures`.
 
-## 3. Computational Requirements
+Upstream steps (`code/upstream/`, written into `IIA_WORK`):
 
-### Reference Computing Environment
-
-| Component | Specification |
+| Script | Output |
 | --- | --- |
-| Operating system | Microsoft Windows 11 Enterprise (`10.0.26200`) |
-| CPU | 13th Gen Intel Core i9-13900H (14 cores, 20 logical threads) |
-| Memory | 96 GB RAM (configurable via `AAD_DUCKDB_MEM`) |
-| R runtime | R 4.5.3 (`2026-03-11 ucrt`) |
-| R packages | `arrow`, `data.table`, `DBI`, `duckdb`, `fixest`, `ggplot2`, `patchwork`, `scales` |
-| Python runtime | Python 3.11+ with `numpy` and `scipy` (Stage 0 theory verification only) |
-| LaTeX | MiKTeX 24.1 (`pdflatex`) |
+| `U01_events` | 100%-cash acquisition events (`events.csv`) |
+| `U02_crsp_mf_panel` | cleaned CRSP mutual-fund holdings & event tables (`iia.duckdb`) |
+| `U03_active_sample` | active mutual-fund sample, `fea`, `qfr`, `tna` (`iia.duckdb`, `ps.parquet`) |
+| `U04_peer_benchmarks` | fund attributes & benchmarks (`fattr.parquet`, `fea.parquet`) |
+| `U05_other_investors_13f_ky` | KY19-convention 13F holdings (`iia13f_ky.duckdb`) |
+| `U06_merger_adjusted_flows` | merger-adjusted fund flows (`flows2.parquet`) |
+| `U06b_ky19_iv` | pure-WRDS stock characteristics & counterfactual-AUM IV (`iv_ky19.parquet`) |
+| `U06c_bushee_manager` | 6-type 13F manager classification from Bushee + `s12type5` (`mgr_bushee.parquet`) |
+| `U07_ky19_replication_and_mf` | KY19 Panel A replication (`t_ky19_replication_and_mf.rds`) |
+| `U08_ky19_twostage_13f_full` | residual household GMM slope (`t_ky19_twostage_13f_full.rds`) |
 
-To install all required R packages:
+Build steps (each appends its sample counts to `out/sample_flow.csv`):
 
-```r
-install.packages(c(
-  "arrow", "data.table", "DBI", "duckdb",
-  "fixest", "ggplot2", "patchwork", "scales"
-))
-```
+| Script | Output |
+| --- | --- |
+| `B01_mf_panels` | mutual-fund universe, Stage-1 choice sets (all fund-quarters), Stage-2 panel, training/holdout split |
+| `B02_13f_panels` | 13F universe by institution type, own-universe and fixed top-1,000 panels |
+| `B03_ibes_stock_q` | stock-quarter analyst coverage |
+| `B04_position_trades` | share changes of continuing positions (revealed waking) |
+| `B05_flow_induced_trading` | fund flows and stock flow-induced trading (FIT) |
+| `B06_position_triggers` | leave-own-fund-out FIT and abnormal returns of held positions |
+| `B07_russell_rd` | predicted Russell 1000/2000 membership with banding |
 
-### Path & Resource Configuration (`code/00_config.R`)
+## 4. Outputs
 
-| Environment Variable | Default | Purpose |
-| --- | --- | --- |
-| `AAD_PROJ` | `getwd()` | Repository root |
-| `AAD_WORK` | `./work` | Intermediate `.rds` and Parquet outputs for this paper |
-| `IIA_WORK` | `./work_iia` | Read-only directory containing upstream holdings and merger panels |
-| `AAD_WRDS` (or `IIA_WRDS`) | `./wrds` | Root directory of local WRDS Parquet mirror (for IBES tables) |
-| `AAD_THREADS` | `8` | `fixest` and `data.table` thread count |
-| `AAD_DUCKDB_THREADS` | `12` | DuckDB worker threads |
-| `AAD_DUCKDB_MEM` | `40GB` | DuckDB memory limit |
-| `AAD_DUCKDB_MAX_TEMP` | `25GiB` | DuckDB temp spill cap in `AAD_WORK/tmp` |
+- `out/exhibits/<script>.csv` (and `.tex` body rows for tables): the exhibit.
+- `out/exhibits/<script>_numbers.csv`: every number the paper quotes from that
+  exhibit (`value`), with the value in the 4 December 2026 draft (`old_value`) and the
+  place in the text (`note`). The old values are read from `reference/` (aggregate
+  estimates of the previous draft only).
+- `out/sample_flow.csv`: sample construction, step by step.
+- `paper/figures/`: Figures 1 and 2.
 
-Note that `code/00_theory/00b_verify_theory_props.py`, `code/02_structural/03_montecarlo_validation.R`, `code/02_structural/24_m8_m4_montecarlo_repeated.R`, `code/02_structural/24b_m8_mc_check.R`, `code/04_exhibits/11_fig_symmetry_margins.R`, and `code/verify_paper_numbers.R` run completely standalone without WRDS or `IIA_WORK` access.
+## 5. Exhibit map
 
----
-
-## 4. Complete Exhibit-to-Script Mapping
-
-### Main Paper Tables and Figures
-
-| Exhibit | Title | Producing Script(s) |
-| --- | --- | --- |
-| **Table 1** | Theoretical predictions across five classes of asset-demand models | Analytical summary (`code/00_theory/00b_verify_theory_props.py`) |
-| **Table 2** | Incumbent exits and rival attractiveness | `code/01_diagnostics/01_approachA_asymmetry_and_limits.R`, `01b_refine_A2_A3_within_fund.R`, `01d_attention_cutoff_bands.R`, `20_m1_m2_m2minor_diagnostics.R` |
-| **Table 3** | Multi-group cross-price symmetry tests at the extensive and intensive margins | `code/01_diagnostics/26c_symmetry_G5_G10_robustness.R` |
-| **Figure 1** | Extensive-margin symmetry rejections versus intensive-margin symmetry across group partitions | `code/04_exhibits/11_fig_symmetry_margins.R` |
-| **Table 4** | Portfolio replacement around 100\%-cash acquisitions by pre-deal stake size | `code/01_diagnostics/01_approachA_asymmetry_and_limits.R`, `20_m1_m2_m2minor_diagnostics.R` |
-| **Table 5** | Core versus peripheral reallocation around 100\%-cash acquisitions | `code/01_diagnostics/01c_section44_fund_stylebox_2x2.R`, `20_m1_m2_m2minor_diagnostics.R` |
-| **Table 6** | Single-stage and Stage-2 price slopes across mutual funds and Form 13F institutions | `code/02_structural/02_approachB_attentive_slot_model.R`, `02c_lit_robustness_checks.R`, `04_13f_scaling_prop4_and_m4.R`, `07_ibes_analyst_coverage_tests.R`, `07b_ibes_functional_form_robustness.R`, `17_m6_manager_level_iv_ppml.R`, `23_m8_stage2_selection_and_iv.R` |
-| **Figure 2** | Single-stage price-slope bias and visibility across mutual fund styles | `code/04_exhibits/06_fig_visibility_bias.R` |
-| **Table 7** | Out-of-sample evaluation of nested Stage-1 models on active mutual funds | `code/02_structural/02_approachB_attentive_slot_model.R`, `02b_adversarial_rich_m1_check.R`, `02c_lit_robustness_checks.R`, `07c_m4_ibes_table6.R`, `08_table6_clustered_ses_and_vuong.R`, `22_m3_c_ses_and_13f_m1rich.R` |
-| **Table 8** | Hybrid attentive $K$-slot estimates across Form 13F investor types | `code/02_structural/04_13f_scaling_prop4_and_m4.R`, `09_attention_heterogeneity_validation.R`, `22_m3_c_ses_and_13f_m1rich.R` |
-| **Table 9** | One-quarter price impact of visibility and passive-flow shocks in the S\&P 500 addition band | `code/03_counterfactuals/05_section6_counterfactuals.R`, `05b_cf_uncertainty_bootstrap.R`, `18b_m9_active_only_sp500.R` |
-| **Table 10** | US equity market elasticities and price multipliers across horizons | `code/03_counterfactuals/05_section6_counterfactuals.R`, `05b_cf_uncertainty_bootstrap.R`, `19b_m7_m8_sensitivity_table9.R`, `02_structural/09_attention_heterogeneity_validation.R` |
-| **Figure 3** | Market-clearing price multipliers across horizons | `code/04_exhibits/10_fig_counterfactuals.R` |
-
-### Appendix Tables
-
-| Exhibit | Title | Producing Script(s) |
-| --- | --- | --- |
-| **Table B.1** | Robustness of core versus peripheral reallocation to alternative style distances and cutoffs | `code/01_diagnostics/01e_core_periph_robustness.R` |
-| **Table B.2** | Monte Carlo validation under exact $K_f$-rank selection | `code/02_structural/03_montecarlo_validation.R`, `24_m8_m4_montecarlo_repeated.R`, `24b_m8_mc_check.R` |
-| **Appendix B.2** | Menu-size monotonicity and coarse style-box checks | `code/02_structural/02c_lit_robustness_checks.R`, `01_diagnostics/01c_section44_fund_stylebox_2x2.R` |
-
----
-
-## 5. Directory Layout
-
-```text
-replication_package/
-|-- README.md                                  # Replication guide (this file)
-|-- .gitignore                                 # Excludes work/, wrds/, logs/, .Rprofile, LaTeX aux
-|-- paper/
-|   |-- Inattentive_Asset_Demand_Systems.tex   # Main manuscript + Appendices A-B
-|   |-- Inattentive_Asset_Demand_Systems.pdf   # Compiled manuscript (46 pages)
-|   |-- chadstyle.sty, aernobold.bst, aernobold.sty
-|   `-- figures/                               # Figures 1-3 (generated by Stage 4)
-|-- out/                                       # 25 non-confidential aggregate summary CSVs
-`-- code/
-    |-- 00_config.R                            # Central portable paths & DuckDB helpers
-    |-- run_all.R                              # Master runner (--stage=... --dry-run --skip-existing)
-    |-- verify_paper_numbers.R                 # Automated exact-match audit of manuscript vs out/*.csv
-    |-- lib/
-    |   `-- paperfig.R                         # Publication figure theme (Okabe-Ito palette)
-    |-- 00_theory/                             # Stage 0: Numerical verification of proofs (1 script)
-    |-- 01_diagnostics/                        # Stage 1: Model-free & symmetry tests (7 scripts)
-    |-- 02_structural/                         # Stage 2: Structural estimation, IBES, SEs, MC (15 scripts)
-    |-- 03_counterfactuals/                    # Stage 3: Equilibrium counterfactuals & bounds (4 scripts)
-    `-- 04_exhibits/                           # Stage 4: Figures 1-3 (3 scripts)
-```
+| Paper | Script(s) |
+| --- | --- |
+| Table 1 (predictions of the model classes) | analytical; `code/theory/00b_verify_theory_props.py` checks the propositions |
+| Table 2 (incumbent exits and rival attractiveness) | `T02_ex1` |
+| Table 3 (portfolio replacement around cash acquisitions) | `T04_ex2` |
+| Table 4 (core versus peripheral reallocation, count-level IIA test) | `T05_ex3` |
+| Section 4.5 (portfolio inertia: untouched positions, zero share changes) | `T14_revealed_waking` |
+| Table 5 (single-stage and Stage-2 price slopes) | `T06_prop4` |
+| Figure 1 (single-stage bias and visibility) | `F02_visibility_bias` |
+| Table 6 (out-of-sample evaluation, mutual funds) | `T07_oos_hybrid`, `S47_exact_cutoff_mf`, `A_trade_tol` |
+| Table 7 (13F two-stage estimates) | `T08_13f_m4` |
+| Table 8 (S&P 500 band, visibility and passive-flow shocks) | `T09_cf1` |
+| Table 9 (market elasticities and multipliers) | `T10_cf2`, `S62_absorption` |
+| Figure 2 (price multipliers across horizons) | `F03_horizon_mult` |
+| Table B.1 (earnings-surprise symmetry and busy-day distraction) | `T15_sue_symmetry` |
+| Table B.2 (price-shock symmetry checks under FIT instruments) | `S76_cutoff_units_sym`, `S71_sym_held_unheld` |
+| Table B.3 (core versus peripheral reallocation robustness) | `T11_core_rob` |
+| Table B.4 (Monte Carlo validation) | `T12_mc` |
+| Table B.5 (supplementary 13F Stage-1 and Stage-2 estimates) | `T13_params` |

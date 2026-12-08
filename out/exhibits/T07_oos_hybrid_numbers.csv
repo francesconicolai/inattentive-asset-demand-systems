@@ -1,0 +1,164 @@
+exhibit,key,value,old_value,note
+T07_oos_hybrid,n_train_rows,4770323,703947,"training rows after prep (choice-based subsample; old: 5% draw, now 80 non-entrants per fund-quarter)"
+T07_oos_hybrid,n_train_funds,4244,320,training funds = fund clusters for SEs
+T07_oos_hybrid,n_test_rows,27315275,3559535,holdout rows after prep (unsubsampled)
+T07_oos_hybrid,n_test_funds,2177,256,holdout funds = clusters for Vuong t
+T07_oos_hybrid,mean_unheld_peers,1041.61779896702,946.056692477876,mean unheld peers per holdout fund-quarter (946 in caption)
+T07_oos_hybrid,M1_n_par,4,4,""
+T07_oos_hybrid,M1_ll_all,0.0347128149964719,0.0327915906126525,OOS log-loss
+T07_oos_hybrid,M1_ll_E,0.0225480058821574,0.0213831114313532,entry log-loss
+T07_oos_hybrid,M1_ll_R,0.325243148495953,0.314389164670353,retention log-loss
+T07_oos_hybrid,M1_top10,0.348006714638881,0.384928339756867,top-decile entry hit rate
+T07_oos_hybrid,M1_mean_phi,1,1,""
+T07_oos_hybrid,M1_mean_C,1041.61779896702,946.056692477876,E|C|
+T07_oos_hybrid,M1_s_hat,6.75475222462614,6.89661380852058,switching cost
+T07_oos_hybrid,M1_se_s,0.0312777602019845,0.102659179227196,fund-clustered sandwich
+T07_oos_hybrid,M1_c_hat,1.94537299358709,2.38183593106552,conviction slope
+T07_oos_hybrid,M1_se_c,0.0259992565883572,0.0845612704139986,""
+T07_oos_hybrid,M1_convergence,0,0,0 = converged
+T07_oos_hybrid,M1Rich_n_par,11,11,""
+T07_oos_hybrid,M1Rich_ll_all,0.0333936949756114,0.0315696243065305,OOS log-loss
+T07_oos_hybrid,M1Rich_ll_E,0.0215575388469943,0.0204535195648528,entry log-loss
+T07_oos_hybrid,M1Rich_ll_R,0.316074857917382,0.305950466703024,retention log-loss
+T07_oos_hybrid,M1Rich_top10,0.41258788366791,0.436210852742508,top-decile entry hit rate
+T07_oos_hybrid,M1Rich_mean_phi,1,1,""
+T07_oos_hybrid,M1Rich_mean_C,1041.61779896702,946.056692477876,E|C|
+T07_oos_hybrid,M1Rich_s_hat,5.87682520695938,6.2823813472684,s_eff incl. delta_s2:D_l1 term at mean incumbent covariates; old table 6.282 omitted that term (08 gave 6.073)
+T07_oos_hybrid,M1Rich_se_s,0.0291432410384531,0.0903027487681547,"old SE 0.090 belonged to the 6.073 estimate (08), not to the 6.282 shown"
+T07_oos_hybrid,M1Rich_c_hat,-1.8657588319112,-1.08798745151516,M1-Rich: unheld slope on delta_s2
+T07_oos_hybrid,M1Rich_se_c,0.0794295075077797,0.260919644853203,""
+T07_oos_hybrid,M1Rich_convergence,0,0,0 = converged
+T07_oos_hybrid,M2_n_par,7,7,""
+T07_oos_hybrid,M2_ll_all,0.0346020322938325,0.0323164168621626,OOS log-loss
+T07_oos_hybrid,M2_ll_E,0.0224762859721961,0.0212351733099097,entry log-loss
+T07_oos_hybrid,M2_ll_R,0.324199434904097,0.305836774156759,retention log-loss
+T07_oos_hybrid,M2_top10,0.348006714638881,0.384928339756867,top-decile entry hit rate
+T07_oos_hybrid,M2_mean_phi,1,1,""
+T07_oos_hybrid,M2_mean_C,1041.61779896702,946.056692477876,E|C|
+T07_oos_hybrid,M2_s_hat,6.03444960319878,4.28489184664007,switching cost
+T07_oos_hybrid,M2_se_s,0.0299661908472281,1.23170672925188,fund-clustered sandwich
+T07_oos_hybrid,M2_c_hat,2.06960285956545,3.86350359966806,conviction slope
+T07_oos_hybrid,M2_se_c,0.028248189592655,0.109907781297885,""
+T07_oos_hybrid,M2_convergence,0,1,0 = converged
+T07_oos_hybrid,M3_n_par,8,8,""
+T07_oos_hybrid,M3_ll_all,0.0334886470938181,0.0316646481861775,OOS log-loss
+T07_oos_hybrid,M3_ll_E,0.0215885689979376,0.020494813342778,entry log-loss
+T07_oos_hybrid,M3_ll_R,0.317696448907802,0.307371720490994,retention log-loss
+T07_oos_hybrid,M3_top10,0.41031047162065,0.437873932293184,top-decile entry hit rate
+T07_oos_hybrid,M3_mean_phi,0.102529907361281,0.087311178495946,""
+T07_oos_hybrid,M3_mean_C,106.79697643395,82.6013247442201,E|C|
+T07_oos_hybrid,M3_s_hat,4.81723112738008,4.92519834961007,switching cost
+T07_oos_hybrid,M3_se_s,0.0488540976524844,0.141944334667159,fund-clustered sandwich
+T07_oos_hybrid,M3_c_hat,0.574504892138667,0.733846276908443,conviction slope
+T07_oos_hybrid,M3_se_c,0.0276542012167172,0.0905122852238868,""
+T07_oos_hybrid,M3_se_phi,0.00410656557576319,0.0104203187860758,delta-method SE of holdout mean phi
+T07_oos_hybrid,M3_convergence,0,1,0 = converged
+T07_oos_hybrid,M4_n_par,11,11,""
+T07_oos_hybrid,M4_ll_all,0.0334795657267388,0.0315216678247833,OOS log-loss
+T07_oos_hybrid,M4_ll_E,0.0215583512703726,0.0204083433751235,entry log-loss
+T07_oos_hybrid,M4_ll_R,0.318192164106222,0.305833883765905,retention log-loss
+T07_oos_hybrid,M4_top10,0.410613429598576,0.438729075326344,top-decile entry hit rate
+T07_oos_hybrid,M4_mean_phi,0.100970217968255,0.104132118382151,""
+T07_oos_hybrid,M4_mean_C,105.172376201314,98.5148874973323,E|C|
+T07_oos_hybrid,M4_s_hat,4.11958119002385,1.18877450974924,switching cost
+T07_oos_hybrid,M4_se_s,0.0477287854601685,0.750859508337372,fund-clustered sandwich
+T07_oos_hybrid,M4_c_hat,0.522729407800557,0.286816768245398,conviction slope
+T07_oos_hybrid,M4_se_c,0.0287218944892099,0.573977698798326,""
+T07_oos_hybrid,M4_se_phi,0.00401401558773867,0.0277150074088332,delta-method SE of holdout mean phi
+T07_oos_hybrid,M4_convergence,0,1,0 = converged
+T07_oos_hybrid,M4PrefDep_n_par,12,12,""
+T07_oos_hybrid,M4PrefDep_ll_all,0.0334136157502381,0.0314699129030468,OOS log-loss
+T07_oos_hybrid,M4PrefDep_ll_E,0.0214872472769584,0.0203573172666581,entry log-loss
+T07_oos_hybrid,M4PrefDep_ll_R,0.318249306751946,0.305764139413165,retention log-loss
+T07_oos_hybrid,M4PrefDep_top10,0.411086058307902,0.429676334594367,old value used the 02c rank(-p)<=0.10 definition
+T07_oos_hybrid,M4PrefDep_mean_phi,0.119454372698498,0.0787176421730029,""
+T07_oos_hybrid,M4PrefDep_mean_C,124.425800767196,75,old value from paper table (not stored)
+T07_oos_hybrid,M4PrefDep_s_hat,4.24233260238182,-0.330751064430076,switching cost
+T07_oos_hybrid,M4PrefDep_se_s,0.03981869561269,4.15152512696895,fund-clustered sandwich
+T07_oos_hybrid,M4PrefDep_c_hat,0.775895394432721,0.595264991517268,conviction slope
+T07_oos_hybrid,M4PrefDep_se_c,0.0293223866702887,3.45214626574075,""
+T07_oos_hybrid,M4PrefDep_se_phi,0.00378301029574782,0.155111974921608,delta-method SE of holdout mean phi
+T07_oos_hybrid,M4PrefDep_convergence,0,1,0 = converged
+T07_oos_hybrid,M4IBES_n_par,12,12,""
+T07_oos_hybrid,M4IBES_ll_all,0.033459094503615,0.0314641077577022,OOS log-loss
+T07_oos_hybrid,M4IBES_ll_E,0.0215371658739361,0.0203519709229826,entry log-loss
+T07_oos_hybrid,M4IBES_ll_R,0.318188749378501,0.305747009582475,retention log-loss
+T07_oos_hybrid,M4IBES_top10,0.411640513794989,0.441920419601094,top-decile entry hit rate
+T07_oos_hybrid,M4IBES_mean_phi,0.0988158424681606,0.0759678025197153,""
+T07_oos_hybrid,M4IBES_mean_C,102.928340334758,71.8698479866143,E|C|
+T07_oos_hybrid,M4IBES_s_hat,4.1012133550716,0.163835830295723,switching cost
+T07_oos_hybrid,M4IBES_se_s,0.0491186131650228,0.660584529970834,fund-clustered sandwich
+T07_oos_hybrid,M4IBES_c_hat,0.506569950648364,-0.265987833055755,conviction slope
+T07_oos_hybrid,M4IBES_se_c,0.0288867824576349,0.410598478331308,""
+T07_oos_hybrid,M4IBES_se_phi,0.00406942498412676,0.0151259380411957,delta-method SE of holdout mean phi
+T07_oos_hybrid,M4IBES_convergence,0,1,0 = converged
+T07_oos_hybrid,M4Rich_ll_all,0.0332984944416102,,"new model, no old counterpart"
+T07_oos_hybrid,M4Rich_ll_E,0.021504022816463,,"new model, no old counterpart"
+T07_oos_hybrid,M4Rich_ll_R,0.314984112563806,,"new model, no old counterpart"
+T07_oos_hybrid,M4Rich_top10,0.41004773196671,,"new model, no old counterpart"
+T07_oos_hybrid,M4Rich_mean_phi,0.0533148290060589,,"new model, no old counterpart"
+T07_oos_hybrid,M4Rich_mean_mu,0.577942549016908,,"new model, no old counterpart"
+T07_oos_hybrid,M4Rich_par_g0,-0.802368884847879,,SE 0.0649
+T07_oos_hybrid,M4Rich_par_g_slot,0.347974446485203,,SE 0.0098
+T07_oos_hybrid,M4Rich_par_c_s2,-1.23516125147266,,SE 0.0689
+T07_oos_hybrid,M4Rich_par_s_cost,2.82497261360165,,SE 0.0658
+T07_oos_hybrid,M4Rich_par_psi0,-2.61474333150883,,SE 0.0649
+T07_oos_hybrid,M4Rich_par_psi_Dfk0,1.53626189419106,,SE 0.0374
+T07_oos_hybrid,M4Rich_par_psi_style_dist,-0.725278359770469,,SE 0.0127
+T07_oos_hybrid,M4Rich_par_psi_lme,0.802460498928786,,SE 0.0125
+T07_oos_hybrid,M4Rich_par_tau0,0.380298804383134,,SE 0.0201
+T07_oos_hybrid,M4Rich_par_tau_delta,-0.280155824114418,,SE 0.0318
+T07_oos_hybrid,M4Rich_par_tau_style_dist,0.0274978377599687,,SE 0.0069
+T07_oos_hybrid,M4Rich_par_cR_delta_diff,-0.900077211013575,,SE 0.0927
+T07_oos_hybrid,M4Rich_par_rx_Dfk0,0.313638467797027,,SE 0.0137
+T07_oos_hybrid,M4Rich_par_rx_style_dist,-0.188547497192213,,SE 0.0081
+T07_oos_hybrid,M4Rich_par_rx_lme,0.564743630060881,,SE 0.0120
+T07_oos_hybrid,M4Rich_convergence,0,,0 = converged
+T07_oos_hybrid,M4RichX_ll_all,0.033501113258381,,"new model, no old counterpart"
+T07_oos_hybrid,M4RichX_ll_E,0.0215103297437681,,"new model, no old counterpart"
+T07_oos_hybrid,M4RichX_ll_R,0.319875219147248,,"new model, no old counterpart"
+T07_oos_hybrid,M4RichX_top10,0.40989092808509,,"new model, no old counterpart"
+T07_oos_hybrid,M4RichX_mean_phi,0.0534229165546591,,"new model, no old counterpart"
+T07_oos_hybrid,M4RichX_mean_mu,0.577942549016908,,"new model, no old counterpart"
+T07_oos_hybrid,M4RichX_par_g0,-0.851482167302487,,SE 0.0638
+T07_oos_hybrid,M4RichX_par_g_slot,0.332768011970428,,SE 0.0097
+T07_oos_hybrid,M4RichX_par_c_s2,-1.23143394305108,,SE 0.0688
+T07_oos_hybrid,M4RichX_par_s_cost,2.78703582114061,,SE 0.0639
+T07_oos_hybrid,M4RichX_par_psi0,-2.61382542932223,,SE 0.0647
+T07_oos_hybrid,M4RichX_par_psi_Dfk0,1.54355717868306,,SE 0.0374
+T07_oos_hybrid,M4RichX_par_psi_style_dist,-0.725187570509761,,SE 0.0126
+T07_oos_hybrid,M4RichX_par_psi_lme,0.802867816626469,,SE 0.0125
+T07_oos_hybrid,M4RichX_par_tau0,0.380298804383134,,SE 0.0201
+T07_oos_hybrid,M4RichX_par_tau_delta,-0.280155824114418,,SE 0.0318
+T07_oos_hybrid,M4RichX_par_tau_style_dist,0.0274978377599687,,SE 0.0069
+T07_oos_hybrid,M4RichX_par_cR_delta_diff,1.88598376712118,,SE 0.0770
+T07_oos_hybrid,M4RichX_par_rx_Dfk0,0.328749306869826,,SE 0.0133
+T07_oos_hybrid,M4RichX_par_rx_style_dist,-0.116249073197234,,SE 0.0074
+T07_oos_hybrid,M4RichX_convergence,0,,0 = converged
+T07_oos_hybrid,M1Rich_D_l1_raw,6.29120024151248,6.7128622081457,raw D_l1 coefficient (22 reported 6.713 as s_hat)
+T07_oos_hybrid,M4IBES_psi_cov,0.310530348096364,0.346102235360433,IBES coverage loading in phi
+T07_oos_hybrid,M4PrefDep_psi_del,-3.63108195107884,-2.22194371940797,""
+T07_oos_hybrid,M4_mean_mu,0.577942549016908,0.136359059401362,holdout mean waking probability (linear cutoff)
+T07_oos_hybrid,t_M4_vs_M1,26.8411435366506,10.3110005109217,fund-clustered holdout LL-difference t
+T07_oos_hybrid,gain_M4_vs_M1,33686.5429463105,4520.33461071788,holdout LL points
+T07_oos_hybrid,t_M4_vs_M1Rich,-3.34830164404086,0.702337191862544,fund-clustered holdout LL-difference t
+T07_oos_hybrid,gain_M4_vs_M1Rich,-2345.58318149983,170.702775255173,holdout LL points
+T07_oos_hybrid,t_M4PrefDep_vs_M4,4.40042740875578,1.88478948402436,fund-clustered holdout LL-difference t
+T07_oos_hybrid,gain_M4PrefDep_vs_M4,1801.44174435894,184.223455343401,holdout LL points
+T07_oos_hybrid,t_M4IBES_vs_M4,8.17158074778184,4.13175492413826,fund-clustered holdout LL-difference t
+T07_oos_hybrid,gain_M4IBES_vs_M4,559.177089210853,204.887073377704,holdout LL points
+T07_oos_hybrid,t_M4Rich_vs_M1Rich,11.9159238772884,,fund-clustered holdout LL-difference t (new model)
+T07_oos_hybrid,gain_M4Rich_vs_M1Rich,2600.4287663893,,holdout LL points (new model)
+T07_oos_hybrid,t_M4Rich_vs_M4,8.7938715603713,,fund-clustered holdout LL-difference t (new model)
+T07_oos_hybrid,gain_M4Rich_vs_M4,4946.01194788913,,holdout LL points (new model)
+T07_oos_hybrid,t_M4Rich_vs_M1,25.8587518037726,,fund-clustered holdout LL-difference t (new model)
+T07_oos_hybrid,gain_M4Rich_vs_M1,38632.5548941997,,holdout LL points (new model)
+T07_oos_hybrid,t_M4RichX_vs_M1Rich,-6.43550501493305,,fund-clustered holdout LL-difference t (new model)
+T07_oos_hybrid,gain_M4RichX_vs_M1Rich,-2934.1599338778,,holdout LL points (new model)
+T07_oos_hybrid,t_M4RichX_vs_M4,-1.67039707803032,,fund-clustered holdout LL-difference t (new model)
+T07_oos_hybrid,gain_M4RichX_vs_M4,-588.576752377972,,holdout LL points (new model)
+T07_oos_hybrid,t_M4RichX_vs_M1,24.6753071464096,,fund-clustered holdout LL-difference t (new model)
+T07_oos_hybrid,gain_M4RichX_vs_M1,33097.9661939326,,holdout LL points (new model)
+T07_oos_hybrid,odds_M1,858.127100781734,988.920365858227,exp(s_hat M1): '989-fold' in intro and Section 5
+T07_oos_hybrid,odds_M1Rich,356.675072746905,535.061314712507,exp(s_hat M1-Rich): '535-fold' in intro
+T07_oos_hybrid,s_cut_M4_vs_M1Rich,0.299012469326906,0.810776448604776,'cutting implied switching costs by 81%'

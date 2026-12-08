@@ -1,0 +1,134 @@
+exhibit,key,value,old_value,note
+T08_13f_m4,n_te_Banks,5665174,960112,holdout rows
+T08_13f_m4,n_inst_tr_Banks,280,117,training institutions (caption); old caption printed 120/69/120/120/63/120
+T08_13f_m4,n_inst_te_Banks,277,,holdout institutions
+T08_13f_m4,exit_rate_Banks,0.058833885587324,0.0548638408023243,holdout quarterly exit rate
+T08_13f_m4,hold_rate_Banks,0.231837539323594,0.255800364957422,holdout holding rate P (also Table 13 col 2)
+T08_13f_m4,ll_m1_Banks,0.113860936575674,0.1253264267598,""
+T08_13f_m4,ll_m1r_Banks,0.112855782041241,0.1246626742302,""
+T08_13f_m4,ll_m4_Banks,0.113000776896556,0.121979216447119,""
+T08_13f_m4,gain_m1_Banks,4872.95424999273,3213.69678772795,LL points M4 vs M1
+T08_13f_m4,gain_m1r_Banks,-821.42108446022,2576.4200190288,LL points M4 vs M1-Rich
+T08_13f_m4,t_m1_Banks,7.15491141525985,3.28301612382846,"institution-clustered OOS t, M4 vs M1"
+T08_13f_m4,t_m1r_Banks,-1.61481644908659,4.61646249567487,"institution-clustered OOS t, M4 vs M1-Rich"
+T08_13f_m4,mean_phi_Banks,0.447461820596783,0.228013309165227,""
+T08_13f_m4,mean_mu_Banks,0.670486331944228,0.0918312505056053,""
+T08_13f_m4,s_m1_Banks,5.36279879542529,5.34170316123655,"exact-cutoff M1 switching cost; paper Table 8 prints 5.69, which matches neither the old csv s_m1 nor s_m1r"
+T08_13f_m4,s_m4_Banks,4.07129063240055,-0.873833018169322,""
+T08_13f_m4,se_s_Banks,0.113928359393168,0.382520350032896,""
+T08_13f_m4,c_m4_Banks,0.959005706960989,1.27330645728033,Table 13 col 1
+T08_13f_m4,se_c_Banks,0.0273486722683737,0.0656557211485526,Table 13 col 1
+T08_13f_m4,t_c_Banks,35.0658963459076,19.3936862623037,text: t range of c
+T08_13f_m4,n_te_Insurers,1179431,419379,holdout rows
+T08_13f_m4,n_inst_tr_Insurers,82,68,training institutions (caption); old caption printed 120/69/120/120/63/120
+T08_13f_m4,n_inst_te_Insurers,61,,holdout institutions
+T08_13f_m4,exit_rate_Insurers,0.0495036107510647,0.0394655036421844,holdout quarterly exit rate
+T08_13f_m4,hold_rate_Insurers,0.238734610163715,0.262881546286295,holdout holding rate P (also Table 13 col 2)
+T08_13f_m4,ll_m1_Insurers,0.0995452149042125,0.105887504418272,""
+T08_13f_m4,ll_m1r_Insurers,0.0988896395472557,0.103754254670774,""
+T08_13f_m4,ll_m4_Insurers,0.0987579873092923,0.100809310112306,""
+T08_13f_m4,gain_m1_Insurers,928.48062950428,2129.68804984166,LL points M4 vs M1
+T08_13f_m4,gain_m1r_Insurers,155.274730673351,1235.04790398569,LL points M4 vs M1-Rich
+T08_13f_m4,t_m1_Insurers,2.55142999853434,3.578339689683,"institution-clustered OOS t, M4 vs M1"
+T08_13f_m4,t_m1r_Insurers,0.556316732559396,3.05581181626589,"institution-clustered OOS t, M4 vs M1-Rich"
+T08_13f_m4,mean_phi_Insurers,0.343970330015696,0.197078350473428,""
+T08_13f_m4,mean_mu_Insurers,0.562802399399064,0.0967898739789556,""
+T08_13f_m4,s_m1_Insurers,5.80789738097934,5.5260452537697,"exact-cutoff M1 switching cost; paper Table 8 prints 5.91, which matches neither the old csv s_m1 nor s_m1r"
+T08_13f_m4,s_m4_Insurers,4.01651393585301,-0.755295398023742,""
+T08_13f_m4,se_s_Insurers,0.570435346214107,0.501228298158177,""
+T08_13f_m4,c_m4_Insurers,0.852401136046253,1.40961223961909,Table 13 col 1
+T08_13f_m4,se_c_Insurers,0.0933617746313619,0.179678869498908,Table 13 col 1
+T08_13f_m4,t_c_Insurers,9.13008711982984,7.84517535951915,text: t range of c
+T08_13f_m4,n_te_InvAdvisors,78084532,936458,holdout rows
+T08_13f_m4,n_inst_tr_InvAdvisors,3207,114,training institutions (caption); old caption printed 120/69/120/120/63/120
+T08_13f_m4,n_inst_te_InvAdvisors,4935,,holdout institutions
+T08_13f_m4,exit_rate_InvAdvisors,0.11677154544009,0.0887025044862292,holdout quarterly exit rate
+T08_13f_m4,hold_rate_InvAdvisors,0.133262270176634,0.141904922591296,holdout holding rate P (also Table 13 col 2)
+T08_13f_m4,ll_m1_InvAdvisors,0.11843321759467,0.116524260785583,""
+T08_13f_m4,ll_m1r_InvAdvisors,0.116792604467379,0.115124941293804,""
+T08_13f_m4,ll_m4_InvAdvisors,0.116824646250802,0.113520444291215,""
+T08_13f_m4,gain_m1_InvAdvisors,125604.540574607,2812.94798668323,LL points M4 vs M1
+T08_13f_m4,gain_m1r_InvAdvisors,-2501.96766301431,1502.54405405081,LL points M4 vs M1-Rich
+T08_13f_m4,t_m1_InvAdvisors,26.0861236630151,1.68697849673139,"institution-clustered OOS t, M4 vs M1"
+T08_13f_m4,t_m1r_InvAdvisors,-1.02271647064096,0.922737092961909,"institution-clustered OOS t, M4 vs M1-Rich"
+T08_13f_m4,mean_phi_InvAdvisors,0.545982667204881,0.544264945662001,""
+T08_13f_m4,mean_mu_InvAdvisors,0.692434093124361,0.146861437246512,""
+T08_13f_m4,s_m1_InvAdvisors,4.95222728977525,4.87735245992245,"exact-cutoff M1 switching cost; paper Table 8 prints 5.13, which matches neither the old csv s_m1 nor s_m1r"
+T08_13f_m4,s_m4_InvAdvisors,4.04165838160185,-1.55838872048627,""
+T08_13f_m4,se_s_InvAdvisors,0.055007101640374,3.39303568785385,""
+T08_13f_m4,c_m4_InvAdvisors,1.06717589880753,1.744071501657,Table 13 col 1
+T08_13f_m4,se_c_InvAdvisors,0.01473693859781,0.126412116621961,Table 13 col 1
+T08_13f_m4,t_c_InvAdvisors,72.4150332665511,13.7967114882879,text: t range of c
+T08_13f_m4,n_te_MutualFunds,6242517,854554,holdout rows
+T08_13f_m4,n_inst_tr_MutualFunds,315,119,training institutions (caption); old caption printed 120/69/120/120/63/120
+T08_13f_m4,n_inst_te_MutualFunds,416,,holdout institutions
+T08_13f_m4,exit_rate_MutualFunds,0.0811960876342408,0.0770930210122137,holdout quarterly exit rate
+T08_13f_m4,hold_rate_MutualFunds,0.195819410664,0.249320698282379,holdout holding rate P (also Table 13 col 2)
+T08_13f_m4,ll_m1_MutualFunds,0.124091832448338,0.163682924248896,""
+T08_13f_m4,ll_m1r_MutualFunds,0.122929558580741,0.162340328974018,""
+T08_13f_m4,ll_m4_MutualFunds,0.123068283302296,0.158250886853749,""
+T08_13f_m4,gain_m1_MutualFunds,6389.52294450277,4641.96928417257,LL points M4 vs M1
+T08_13f_m4,gain_m1r_MutualFunds,-865.991432629991,3494.64912164456,LL points M4 vs M1-Rich
+T08_13f_m4,t_m1_MutualFunds,11.9352859348194,4.99664874560815,"institution-clustered OOS t, M4 vs M1"
+T08_13f_m4,t_m1r_MutualFunds,-2.53987914719202,4.3102398669145,"institution-clustered OOS t, M4 vs M1-Rich"
+T08_13f_m4,mean_phi_MutualFunds,0.672217483037081,0.326497283640531,""
+T08_13f_m4,mean_mu_MutualFunds,0.732922482616852,0.132025047209194,""
+T08_13f_m4,s_m1_MutualFunds,5.28805344385279,5.06915349873076,"exact-cutoff M1 switching cost; paper Table 8 prints 5.29, which matches neither the old csv s_m1 nor s_m1r"
+T08_13f_m4,s_m4_MutualFunds,4.57464296834232,-0.329578699654229,""
+T08_13f_m4,se_s_MutualFunds,0.0854450006028484,0.686539805390256,""
+T08_13f_m4,c_m4_MutualFunds,0.847496394492821,0.948542879474376,Table 13 col 1
+T08_13f_m4,se_c_MutualFunds,0.0302458733322375,0.0877084627865102,Table 13 col 1
+T08_13f_m4,t_c_MutualFunds,28.0202322208868,10.8147247065909,text: t range of c
+T08_13f_m4,n_te_Pensions,1295070,527943,holdout rows
+T08_13f_m4,n_inst_tr_Pensions,82,63,training institutions (caption); old caption printed 120/69/120/120/63/120
+T08_13f_m4,n_inst_te_Pensions,61,,holdout institutions
+T08_13f_m4,exit_rate_Pensions,0.0375154135227973,0.0433176569683782,holdout quarterly exit rate
+T08_13f_m4,hold_rate_Pensions,0.424862748731729,0.443610389757985,holdout holding rate P (also Table 13 col 2)
+T08_13f_m4,ll_m1_Pensions,0.138355130598993,0.173500931770394,""
+T08_13f_m4,ll_m1r_Pensions,0.137993925663246,0.173226793221928,""
+T08_13f_m4,ll_m4_Pensions,0.137051662198381,0.171545013317411,""
+T08_13f_m4,gain_m1_Pensions,1688.08282158151,1032.6134558233,LL points M4 vs M1
+T08_13f_m4,gain_m1r_Pensions,1220.29714544295,887.883928130732,LL points M4 vs M1-Rich
+T08_13f_m4,t_m1_Pensions,3.59799156911087,3.08383431617619,"institution-clustered OOS t, M4 vs M1"
+T08_13f_m4,t_m1r_Pensions,2.40639105285987,4.9344336658854,"institution-clustered OOS t, M4 vs M1-Rich"
+T08_13f_m4,mean_phi_Pensions,0.161376960047884,0.190039989597822,""
+T08_13f_m4,mean_mu_Pensions,0.537946293945559,0.29946901673198,""
+T08_13f_m4,s_m1_Pensions,5.40556265786984,4.97654366008229,"exact-cutoff M1 switching cost; paper Table 8 prints 5.44, which matches neither the old csv s_m1 nor s_m1r"
+T08_13f_m4,s_m4_Pensions,2.51475697858635,1.27031329835205,""
+T08_13f_m4,se_s_Pensions,0.433590878675662,0.60910792353607,""
+T08_13f_m4,c_m4_Pensions,0.776791847824329,0.988447689122668,Table 13 col 1
+T08_13f_m4,se_c_Pensions,0.0506650616177005,0.10287068963949,Table 13 col 1
+T08_13f_m4,t_c_Pensions,15.3319037423799,9.60864258407015,text: t range of c
+T08_13f_m4,n_te_Other,3094633,686803,holdout rows
+T08_13f_m4,n_inst_tr_Other,260,113,training institutions (caption); old caption printed 120/69/120/120/63/120
+T08_13f_m4,n_inst_te_Other,151,,holdout institutions
+T08_13f_m4,exit_rate_Other,0.100183237906078,0.121346886912325,holdout quarterly exit rate
+T08_13f_m4,hold_rate_Other,0.148014643416521,0.189440057774937,holdout holding rate P (also Table 13 col 2)
+T08_13f_m4,ll_m1_Other,0.114588447932504,0.165265493913537,""
+T08_13f_m4,ll_m1r_Other,0.112715655848478,0.163136982997479,""
+T08_13f_m4,ll_m4_Other,0.113131389459513,0.159114112063383,""
+T08_13f_m4,gain_m1_Other,4509.06123344769,4224.78750883158,LL points M4 vs M1
+T08_13f_m4,gain_m1r_Other,-1286.54295191652,2762.91982615023,LL points M4 vs M1-Rich
+T08_13f_m4,t_m1_Other,5.61681350529358,2.90318264410953,"institution-clustered OOS t, M4 vs M1"
+T08_13f_m4,t_m1r_Other,-3.68860101709701,2.10825009656995,"institution-clustered OOS t, M4 vs M1-Rich"
+T08_13f_m4,mean_phi_Other,0.552332494110991,0.368313129621273,""
+T08_13f_m4,mean_mu_Other,0.679955544033676,0.230022433825875,""
+T08_13f_m4,s_m1_Other,4.96832120693438,4.16444982004227,"exact-cutoff M1 switching cost; paper Table 8 prints 4.57, which matches neither the old csv s_m1 nor s_m1r"
+T08_13f_m4,s_m4_Other,4.03440714199712,0.567246533580753,""
+T08_13f_m4,se_s_Other,0.183896938726728,1.1894565337723,""
+T08_13f_m4,c_m4_Other,0.913439589802672,0.682913742356935,Table 13 col 1
+T08_13f_m4,se_c_Other,0.044032715137252,0.186919376331331,Table 13 col 1
+T08_13f_m4,t_c_Other,20.7445665559219,3.65352033459822,text: t range of c
+T08_13f_m4,n_te_total,95561357,4385249,text: 4.39 million holdout rows
+T08_13f_m4,c_min,0.776791847824329,0.682913742356935,"caption/text: c range [0.68, 1.74]"
+T08_13f_m4,c_max,1.06717589880753,1.744071501657,""
+T08_13f_m4,t_c_min,9.13008711982984,3.65352033459822,text: t = 3.65 to 19.3
+T08_13f_m4,t_c_max,72.4150332665511,19.3936862623037,""
+T08_13f_m4,s_m1_min,4.95222728977525,4.57,text: M1 switching costs 4.57 to 5.91 (old_value = paper; old csv range 4.16-5.53)
+T08_13f_m4,s_m1_max,5.80789738097934,5.91,""
+T08_13f_m4,gain_m1_min,928.48062950428,1032.6134558233,"text: gains 1,033 (pensions) to 4,642 (MF families)"
+T08_13f_m4,gain_m1_max,125604.540574607,4641.96928417257,""
+T08_13f_m4,mean_phi_min,0.161376960047884,0.190039989597822,text: 19.0% to 54.4%
+T08_13f_m4,mean_phi_max,0.672217483037081,0.544264945662001,""
+T08_13f_m4,n_types_m4_beats_m1r_5pct,1,5,text/intro: five of six classes
+T08_13f_m4,n_types_s_m4_le0_or_insig,0,5,text: s zero or negative in five of six classes

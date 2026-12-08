@@ -1,0 +1,6 @@
+exhibit,key,value,old_value,note
+T14_revealed_waking,mf_n_positions,45122445,,continuing MF positions
+T14_revealed_waking,mf_share_untouched_pct,54.9747625599632,,|rel| < TRADE_TOL
+T14_revealed_waking,mf_share_zero_change_pct,25.7471065674743,,dl = 0
+T14_revealed_waking,f13_share_untouched_pct,34.9529855776369,,"13F, |rel| < TRADE_TOL"
+T14_revealed_waking,f13_share_zero_change_pct,18.2890442648775,,"13F, dl = 0"

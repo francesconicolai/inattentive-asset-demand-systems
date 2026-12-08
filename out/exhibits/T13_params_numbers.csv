@@ -1,0 +1,87 @@
+exhibit,key,value,old_value,note
+T13_params,c_Banks,0.959005706960989,1.27330645728033,col 1 (from T08)
+T13_params,se_c_Banks,0.0273486722683737,0.0656557211485526,col 1 (from T08)
+T13_params,hold_rate_Banks,0.231837539323594,0.255800364957422,col 2 (from T08)
+T13_params,ew_1s_ge1_Banks,35.4961832061069,42.7184466019417,"col 3, percent (from T06)"
+T13_params,ew_s2_ge1_Banks,16.793893129771,17.4757281553398,"col 3, percent (from T06)"
+T13_params,med_1s_Banks,0.635983649202218,0.81494540542554,col 4 (from T06)
+T13_params,med_s2_Banks,-0.00274319746669843,0.0937892393020192,col 4 (from T06)
+T13_params,n_mgr_Banks,262,206,caption: N managers (from T06)
+T13_params,u11_phi_Banks,0.0649136787352807,0.46637578639746,col 5 (old: script 04 section53_13f_m4.csv)
+T13_params,u11_mu_Banks,0.639624126037614,0.253710542658034,col 5 (old: script 04 section53_13f_m4.csv)
+T13_params,u11_t_m1r_Banks,-4.42789340525295,2.69409181527856,col 6 (old: script 22 m3_table7_13f_m1rich_vuong.csv)
+T13_params,c_Insurers,0.852401136046253,1.40961223961909,col 1 (from T08)
+T13_params,se_c_Insurers,0.0933617746313619,0.179678869498908,col 1 (from T08)
+T13_params,hold_rate_Insurers,0.238734610163715,0.262881546286295,col 2 (from T08)
+T13_params,ew_1s_ge1_Insurers,32.8767123287671,37.2881355932203,"col 3, percent (from T06)"
+T13_params,ew_s2_ge1_Insurers,9.58904109589041,11.864406779661,"col 3, percent (from T06)"
+T13_params,med_1s_Insurers,0.607268809987022,0.676527928045376,col 4 (from T06)
+T13_params,med_s2_Insurers,0.101963313042508,0.299677368669946,col 4 (from T06)
+T13_params,n_mgr_Insurers,73,59,caption: N managers (from T06)
+T13_params,u11_phi_Insurers,0.182149180046741,0.30575837568475,col 5 (old: script 04 section53_13f_m4.csv)
+T13_params,u11_mu_Insurers,0.544687220608197,0.418363304399118,col 5 (old: script 04 section53_13f_m4.csv)
+T13_params,u11_t_m1r_Insurers,1.00251921723917,2.18922347339126,col 6 (old: script 22 m3_table7_13f_m1rich_vuong.csv)
+T13_params,c_InvAdvisors,1.06717589880753,1.744071501657,col 1 (from T08)
+T13_params,se_c_InvAdvisors,0.01473693859781,0.126412116621961,col 1 (from T08)
+T13_params,hold_rate_InvAdvisors,0.133262270176634,0.141904922591296,col 2 (from T08)
+T13_params,ew_1s_ge1_InvAdvisors,24.4292237442922,38.135593220339,"col 3, percent (from T06)"
+T13_params,ew_s2_ge1_InvAdvisors,12.5856164383562,16.9491525423729,"col 3, percent (from T06)"
+T13_params,med_1s_InvAdvisors,0.509994012387215,0.756772466526841,col 4 (from T06)
+T13_params,med_s2_InvAdvisors,0.211873294676376,0.344704779944386,col 4 (from T06)
+T13_params,n_mgr_InvAdvisors,3504,236,caption: N managers (from T06)
+T13_params,u11_phi_InvAdvisors,0.0936718026527718,0.242685700207404,col 5 (old: script 04 section53_13f_m4.csv)
+T13_params,u11_mu_InvAdvisors,0.693184818567251,0.784321453130597,col 5 (old: script 04 section53_13f_m4.csv)
+T13_params,u11_t_m1r_InvAdvisors,3.03785196545373,1.12462959885873,col 6 (old: script 22 m3_table7_13f_m1rich_vuong.csv)
+T13_params,c_MutualFunds,0.847496394492821,0.948542879474376,col 1 (from T08)
+T13_params,se_c_MutualFunds,0.0302458733322375,0.0877084627865102,col 1 (from T08)
+T13_params,hold_rate_MutualFunds,0.195819410664,0.249320698282379,col 2 (from T08)
+T13_params,ew_1s_ge1_MutualFunds,36.0824742268041,36.3636363636364,"col 3, percent (from T06)"
+T13_params,ew_s2_ge1_MutualFunds,19.9312714776632,19.4214876033058,"col 3, percent (from T06)"
+T13_params,med_1s_MutualFunds,0.840075004216979,0.846468017479429,col 4 (from T06)
+T13_params,med_s2_MutualFunds,0.449468042779797,0.452261827304105,col 4 (from T06)
+T13_params,n_mgr_MutualFunds,291,242,caption: N managers (from T06)
+T13_params,u11_phi_MutualFunds,0.0943631473104926,0.422264606492179,col 5 (old: script 04 section53_13f_m4.csv)
+T13_params,u11_mu_MutualFunds,0.723268814346766,0.640982094175272,col 5 (old: script 04 section53_13f_m4.csv)
+T13_params,u11_t_m1r_MutualFunds,1.53034401367889,0.0170477126105923,col 6 (old: script 22 m3_table7_13f_m1rich_vuong.csv)
+T13_params,c_Pensions,0.776791847824329,0.988447689122668,col 1 (from T08)
+T13_params,se_c_Pensions,0.0506650616177005,0.10287068963949,col 1 (from T08)
+T13_params,hold_rate_Pensions,0.424862748731729,0.443610389757985,col 2 (from T08)
+T13_params,ew_1s_ge1_Pensions,51.5625,50.9803921568627,"col 3, percent (from T06)"
+T13_params,ew_s2_ge1_Pensions,20.3125,23.5294117647059,"col 3, percent (from T06)"
+T13_params,med_1s_Pensions,1.00311344947395,1.04329181809127,col 4 (from T06)
+T13_params,med_s2_Pensions,0.313039678646113,0.381406088581595,col 4 (from T06)
+T13_params,n_mgr_Pensions,64,51,caption: N managers (from T06)
+T13_params,u11_phi_Pensions,0.0847512469080006,0.261743704547648,col 5 (old: script 04 section53_13f_m4.csv)
+T13_params,u11_mu_Pensions,0.572500860546992,0.613283333406669,col 5 (old: script 04 section53_13f_m4.csv)
+T13_params,u11_t_m1r_Pensions,-1.71630055138081,2.04100337553585,col 6 (old: script 22 m3_table7_13f_m1rich_vuong.csv)
+T13_params,c_Other,0.913439589802672,0.682913742356935,col 1 (from T08)
+T13_params,se_c_Other,0.044032715137252,0.186919376331331,col 1 (from T08)
+T13_params,hold_rate_Other,0.148014643416521,0.189440057774937,col 2 (from T08)
+T13_params,ew_1s_ge1_Other,34.3173431734317,36.5384615384615,"col 3, percent (from T06)"
+T13_params,ew_s2_ge1_Other,15.1291512915129,18.75,"col 3, percent (from T06)"
+T13_params,med_1s_Other,0.622874575399614,0.701307805857756,col 4 (from T06)
+T13_params,med_s2_Other,0.277125697192322,0.285464906721498,col 4 (from T06)
+T13_params,n_mgr_Other,271,208,caption: N managers (from T06)
+T13_params,u11_phi_Other,0.0955800925696078,0.985789014478082,col 5 (old: script 04 section53_13f_m4.csv)
+T13_params,u11_mu_Other,0.704411242527507,0.81730205204924,col 5 (old: script 04 section53_13f_m4.csv)
+T13_params,u11_t_m1r_Other,0.153926778296958,-1.46670198159831,col 6 (old: script 22 m3_table7_13f_m1rich_vuong.csv)
+T13_params,med_b0_shift_min,0.298120717710839,0.37685055937543,intro: median b0 falls by 0.38 to 0.72
+T13_params,med_b0_shift_max,0.690073770827839,0.721156166123521,""
+T13_params,u11_phi_Other_text,0.0955800925696078,0.985789014478082,text Sec 5.3: other institutions re-screen 98.6%
+T13_params,u11_n_types_m4_beats_m1r,4,5,footnote: M4 higher OOS fit in all but other institutions
+T13_params,mf_high_mu,0.674604703359296,0.206881606935932,text Sec 5.3: high-turnover funds wake 20.7%
+T13_params,mf_low_mu,0.49010144799226,0.0637261294575052,text Sec 5.3: low-turnover funds wake 6.4%
+T13_params,mf_high_phi,0.109998601928863,0.0646603142721768,text Sec 5.3: screen 6.5%
+T13_params,mf_low_phi,0.0706646773651349,0.0734414360534027,text Sec 5.3: screen 7.3%
+T13_params,mf_mu_ratio_high_low,1.37645931494973,3.24641726552509,text: more than three times as often
+T13_params,b0_HH,,0.341,caption: household GMM slope; owned by the Section 6 counterfactual scripts
+T13_params,mf_m1rich_slope_unheld,,0.598,caption: from old script 27 (M1 broker-closure / M1-Rich); not computed here
+T13_params,mf_m1rich_slope_held,,0.162,caption: from old script 27; not computed here
+T13_params,mf_m1rich_dbar_gh,,0.022,caption: from old script 27; not computed here
+T13_params,sampling_T06B_rows,,1313516,caption sampling details: owned by T06 Panel B
+T13_params,sampling_T06B_held,,58057,caption sampling details: owned by T06 Panel B
+T13_params,sampling_T07_train_rows,,703947,caption sampling details: owned by T07
+T13_params,sampling_T07_holdout_rows,,3559535,caption sampling details: owned by T07
+T13_params,sampling_T06D_cap,,250,caption: 'Panel D caps each 13F type at 250 institutions' is obsolete (no caps)
+T13_params,sampling_T08_cap,,120,caption: 'caps each training type at 120 institutions' and '15% non-holder subsampling' are obsolete; see T08 numbers
+T13_params,sampling_T08_holdout_rows,95561357,4385249,caption: 4.39M holdout rows (from T08)

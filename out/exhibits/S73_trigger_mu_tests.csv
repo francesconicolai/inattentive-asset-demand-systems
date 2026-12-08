@@ -1,0 +1,11 @@
+key,value,what
+m4t vs m4,18.2093836494599,Vuong t
+m4tx vs m4,20.7172026461579,Vuong t
+m4tq vs m4,7.22163465859536,Vuong t
+m4tq vs m4t,0.892178846098896,Vuong t
+m4tx vs m4t,-1.34096847189826,Vuong t
+tau_fit (m4t),3.24265585014187,Wald t
+tau_ar (m4t),35.4499739352904,Wald t
+tau_dl (m4tx),-3.91116958689751,Wald t
+kq_fit (m4tq),4.04130552616788,Wald t
+kq_ar (m4tq),-39.0935342215277,Wald t

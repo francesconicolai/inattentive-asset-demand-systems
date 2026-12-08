@@ -1,0 +1,73 @@
+time,script,step,description,entity,n_entities,n_entity_quarters,n_rows
+2026-12-07 09:59:36,B01_mf_panels,S01,"CRSP common stocks (shrcd 10/11, NYSE/AMEX/Nasdaq), quarter-ends 2002-2023",stocks,10843,365354,
+2026-12-07 09:59:37,B01_mf_panels,F01,"CRSP MF active domestic-equity portfolio-quarters with holdings (upstream qfr: ED objective, no CRSP index/ETF flag), 2002Q4-2023Q4",funds,8509,219465,
+2026-12-07 09:59:37,B01_mf_panels,F01a,passive by CRSP index/ETF flag in that year (Sammon-Shim),funds,0,0,
+2026-12-07 09:59:37,B01_mf_panels,F01b,passive by fund-name index string in that year (Sammon-Shim / AGK),funds,140,1774,
+2026-12-07 09:59:37,B01_mf_panels,F01c,active after the Sammon-Shim passive screen,funds,8394,217691,
+2026-12-07 09:59:40,B01_mf_panels,F02,with Lipper class,funds,8394,217691,
+2026-12-07 09:59:40,B01_mf_panels,F03,and 20-200 holdings,funds,7066,174809,
+2026-12-07 09:59:40,B01_mf_panels,F04,and quarter >= 2006Q1 (12-quarter lookback) with lagged 20-200 holdings,funds,6648,149748,
+2026-12-07 09:59:40,B01_mf_panels,F05,"  of which event quarters (cash/stock merger, manager change, launch)",funds,5385,78171,
+2026-12-07 09:59:40,B01_mf_panels,F06,"  non-event, training 2006Q1-2016Q4",funds,4759,41951,
+2026-12-07 09:59:40,B01_mf_panels,F07,"  non-event, holdout 2017Q1-2023Q4",funds,2644,29626,
+2026-12-07 09:59:40,B01_mf_panels,S02,"  stock-quarters with lme, lbe, op, inv, dbe, beta",stocks,9264,297402,
+2026-12-07 09:59:42,B01_mf_panels,H01,Holdings (mv > 0) of those fund-quarters,funds,8394,217691,24027903
+2026-12-07 09:59:47,B01_mf_panels,P01,Stage-2 panel: positive holdings with characteristics and instrument (2005Q4-2023Q4),funds,6918,164463,9508739
+2026-12-07 09:59:49,B01_mf_panels,F08,Stage-1 universe: funds in Lipper classes with >= 10 training funds (no fund sampling),funds,6503,,
+2026-12-07 09:59:49,B01_mf_panels,F09,of which with >= 12 clean training quarters (old candidacy rule; flag cand12),funds,1371,,
+2026-12-07 10:00:36,B01_mf_panels,P02,"Stage-1 choice sets (12q Lipper peers + own 12q holdings), all fund-quarters",funds,6503,147362,198432407
+2026-12-07 10:00:36,B01_mf_panels,P03,choice sets cover 99.34% of actual holdings with characteristics,funds,,,8327029
+2026-12-07 10:00:54,B01_mf_panels,P04,"Stage-1 FE panel: training switching pairs (T >= 8, both states seen)",funds,1855,29508,2749109
+2026-12-07 10:01:26,B01_mf_panels,P05,"Stage-1 training panel 2006-2016, non-event; all incumbents and entries, 80 non-entrants per fund-quarter (IPW)",funds,4336,38211,4863356
+2026-12-07 10:01:31,B01_mf_panels,P06,Holdout 2017-2023 non-event fund-quarters in the Stage-1 universe,funds,2578,28896,
+2026-12-07 10:01:31,B01_mf_panels,P07,with a 2006-2016 training history (needed for Mundlak means); unsubsampled,funds,2218,26217,27494543
+2026-12-07 10:01:51,B01_mf_panels,P08,"  holdout choice-based subsample (80 non-entrants per fund-quarter, IPW)",funds,2218,26217,3252743
+2026-12-07 10:01:56,B02_13f_panels,H00,All holdings of typed institutions (no holdings band; for ownership shares and flows),institutions,9990,313233,58800639
+2026-12-07 10:01:56,B02_13f_panels,I01,"13F institution-quarters (KY19 conventions: fresh reports, manager spells), 2002Q1-2023Q4",institutions,11807,325590,
+2026-12-07 10:01:56,B02_13f_panels,I02,with a KY19 institution type (99.5% of 13F equity AUM),institutions,9990,313233,
+2026-12-07 10:01:56,B02_13f_panels,I03,and 20-1000 holdings,institutions,8671,243570,
+2026-12-07 10:01:56,B02_13f_panels,I03_t1,type 1 Banks,institutions,381,15143,
+2026-12-07 10:01:56,B02_13f_panels,I03_t2,type 2 Insurers,institutions,101,3584,
+2026-12-07 10:01:56,B02_13f_panels,I03_t3,type 3 InvAdvisors,institutions,7163,185929,
+2026-12-07 10:01:56,B02_13f_panels,I03_t4,type 4 MutualFunds,institutions,589,21155,
+2026-12-07 10:01:56,B02_13f_panels,I03_t5,type 5 Pensions,institutions,89,3537,
+2026-12-07 10:01:56,B02_13f_panels,I03_t6,type 6 Other,institutions,348,14222,
+2026-12-07 10:02:00,B02_13f_panels,H01,Positive holdings of stocks with full characteristics,institutions,8671,243536,33959665
+2026-12-07 10:02:07,B02_13f_panels,P01_t1,"Choice panel 2005-2023, type 1 Banks (own 12q universe)",institutions,358,13409,4371080
+2026-12-07 10:02:07,B02_13f_panels,P02_t1,"  choice-based subsample, type 1 Banks (80 non-entrants, IPW)",institutions,,,3793615
+2026-12-07 10:02:08,B02_13f_panels,P01_t2,"Choice panel 2005-2023, type 2 Insurers (own 12q universe)",institutions,91,3065,1001451
+2026-12-07 10:02:08,B02_13f_panels,P02_t2,"  choice-based subsample, type 2 Insurers (80 non-entrants, IPW)",institutions,,,865192
+2026-12-07 10:02:29,B02_13f_panels,P01_t3,"Choice panel 2005-2023, type 3 InvAdvisors (own 12q universe)",institutions,6967,174073,37736081
+2026-12-07 10:02:29,B02_13f_panels,P02_t3,"  choice-based subsample, type 3 InvAdvisors (80 non-entrants, IPW)",institutions,,,30920133
+2026-12-07 10:02:33,B02_13f_panels,P01_t4,"Choice panel 2005-2023, type 4 MutualFunds (own 12q universe)",institutions,543,17697,6895347
+2026-12-07 10:02:33,B02_13f_panels,P02_t4,"  choice-based subsample, type 4 MutualFunds (80 non-entrants, IPW)",institutions,,,5293936
+2026-12-07 10:02:35,B02_13f_panels,P01_t5,"Choice panel 2005-2023, type 5 Pensions (own 12q universe)",institutions,79,3114,1440977
+2026-12-07 10:02:35,B02_13f_panels,P02_t5,"  choice-based subsample, type 5 Pensions (80 non-entrants, IPW)",institutions,,,1224747
+2026-12-07 10:02:37,B02_13f_panels,P01_t6,"Choice panel 2005-2023, type 6 Other (own 12q universe)",institutions,319,12069,2994349
+2026-12-07 10:02:37,B02_13f_panels,P02_t6,"  choice-based subsample, type 6 Other (80 non-entrants, IPW)",institutions,,,2300064
+2026-12-07 10:02:37,B02_13f_panels,P01,"Choice panel 2005-2023, all types",institutions,8357,223427,54439285
+2026-12-07 10:02:45,B02_13f_panels,X01,"Fixed top-1,000 universe: institution-quarters with 20-900 universe holdings at q and q-1, 2005-2023",institutions,7313,195935,
+2026-12-07 10:02:55,B02_13f_panels,X02_t1,"Fixed top-1,000 grid 2005-2023, type 1 Banks",institutions,371,13684,13505279
+2026-12-07 10:02:59,B02_13f_panels,X02_t2,"Fixed top-1,000 grid 2005-2023, type 2 Insurers",institutions,96,3257,3213937
+2026-12-07 10:04:06,B02_13f_panels,X02_t3,"Fixed top-1,000 grid 2005-2023, type 3 InvAdvisors",institutions,5970,147841,145944538
+2026-12-07 10:04:16,B02_13f_panels,X02_t4,"Fixed top-1,000 grid 2005-2023, type 4 MutualFunds",institutions,520,17285,17056220
+2026-12-07 10:04:20,B02_13f_panels,X02_t5,"Fixed top-1,000 grid 2005-2023, type 5 Pensions",institutions,88,3716,3667589
+2026-12-07 10:04:27,B02_13f_panels,X02_t6,"Fixed top-1,000 grid 2005-2023, type 6 Other",institutions,268,10152,10015862
+2026-12-07 10:04:27,B02_13f_panels,X02,"Fixed top-1,000 grid 2005-2023, all types",institutions,7313,195935,193403425
+2026-12-07 10:04:31,B03_ibes_stock_q,S01,Stock-quarters with IBES FY1 coverage merged (numest = 0 if uncovered),stocks,10843,365354,
+2026-12-07 10:04:31,B03_ibes_stock_q,S02,of which covered by at least one analyst,stocks,8871,285733,
+2026-12-07 10:04:36,B04_position_trades,T01,MF continuing positions (held at q-1 and q) with share change,funds,17267,374847,45122445
+2026-12-07 10:04:36,B04_position_trades,T02,untouched relative to fund scaling (|rel| < 0.02): 55.0%; shares exactly unchanged: 25.8%,positions,,,
+2026-12-07 10:04:44,B04_position_trades,T03,13F continuing positions (held at q-1 and q) with share change,institutions,9913,298658,49577659
+2026-12-07 10:04:45,B04_position_trades,T04,untouched relative to institution scaling (|rel| < 0.02): 35.0%; shares exactly unchanged: 18.3%,positions,,,
+2026-12-07 10:04:47,B05_flow_induced_trading,W01,"Fund-quarter flows (CRSP TNA and returns, all share classes, portfolio level)",funds,25987,666194,666194
+2026-12-07 10:04:50,B05_flow_induced_trading,W02,Stock-quarters with flow-induced trading (lagged MF weights x fund flows / ME),stocks,9723,305162,305162
+2026-12-07 10:04:51,B06_position_triggers,W01,"Stock-quarters with abnormal return (VW market, lagged ME)",stocks,10241,338408,338408
+2026-12-07 10:04:56,B06_position_triggers,W02,Positions held at q-1 with leave-own-fund-out FIT and abnormal return at q,funds,15004,338787,46186482
+2026-12-07 10:04:58,B07_russell_rd,W01,"Stock-years ranked for Russell RD (May cap, banding); predicted switches 930, actual NA, actual matched NA%",stocks,8950,71534,71534
+2026-12-08 04:44:08,S71_sym_held_unheld,S01,"Choice rows with industry, lagged ME, FIT and characteristics (all fund-quarters)",funds,6503,147360,195855199
+2026-12-08 06:17:02,S71_sym_held_unheld,S02,"Held-unheld pairs, same FF12 industry, 2 unheld partners per held position",funds,6447,145260,16759946
+2026-12-08 06:17:22,S71_sym_held_unheld,S03,"Placebo held-held pairs, same FF12 industry, up to 2 partners per held position (k = larger)",funds,6307,140548,14746909
+2026-12-08 06:21:24,S75_portfolio_sym,S01,"Fund-quarters with >= 10 held and >= 10 unheld menu stocks, price changes and fund flow",funds,5933,122485,122485
+2026-12-08 06:23:02,S76_cutoff_units_sym,S01,"Holdout rows with price change and FIT: all held rows, random share of unheld rows",funds,2177,25170,3714518
+2026-12-08 06:31:21,S76_dist_split,S01,"Holdout rows with price change and FIT: all held rows, random share of unheld rows",funds,2177,25170,3714518
