@@ -1,6 +1,6 @@
 # Replication Package: Inattentive Asset Demand Systems
 
-**Authors:** Francesco Nicolai and Simona Risteska  
+**Authors:** Francesco Nicolai and Simona Risteska 
 **Manuscript:** `paper/Inattentive_Asset_Demand_Systems.tex` (compile with `pdflatex` twice in `paper/`)
 
 ## 1. Data Inputs
