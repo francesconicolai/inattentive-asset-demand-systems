@@ -259,7 +259,8 @@ for (b in seq_len(D$B)) {
   v5 <- s6_eval_cf1(OM_b, hh_e, eb, 0.00, 0.05)
   kr_cf1[b, 4] <- v5[["two_stage"]]; kr_cf1[b, 5] <- v5[["ky19"]]
 }
-cf1_ci <- data.table(draw = colnames(kr_cf1), lo = apply(kr_cf1, 2, quantile, 0.025), hi = apply(kr_cf1, 2, quantile, 0.975))
+cf1_ci <- data.table(draw = colnames(kr_cf1), se = apply(kr_cf1, 2, sd),
+                     lo = apply(kr_cf1, 2, quantile, 0.025), hi = apply(kr_cf1, 2, quantile, 0.975))
 print(cf1_ci)
 
 res <- list(sp_emp = sp_emp, cf1 = cf1, kr_cf1 = kr_cf1, cf1_ci = cf1_ci, migr = migr, did_ret = did_ret,
@@ -269,23 +270,23 @@ save_exhibit(EX, cf1, res)
 
 # .tex body rows
 g <- function(s, col) cf1[scenario == s][[col]]
-ci <- function(d) sprintf("$[%.2f,\\; %.2f]$", cf1_ci[draw == d, lo], cf1_ci[draw == d, hi])
+se_f <- function(d) sprintf("$(%.2f)$", cf1_ci[draw == d, se])
 pc <- function(x, d = 2) sprintf("$%.*f\\%%$", d, x)
 tex <- c(
   sprintf("\\multicolumn{4}{@{}l}{\\textit{Panel A: Active-only S\\&P~500 addition benchmarks (2005--2017, $N = %d$)}} \\\\[2pt]", se0$N),
-  sprintf("Active 13F shift ($\\widehat{\\Delta\\psi} = %+.3f$, SE $%.3f$) & %s & %s & %s \\\\", se0$act13f_dlogit, se0$act13f_se,
+  sprintf("Active 13F shift ($\\widehat{\\Delta\\psi} = %.3f$, SE $%.3f$) & %s & %s & %s \\\\", se0$act13f_dlogit, se0$act13f_se,
           pc(g("Active_13F", "dp_ky19")), pc(g("Active_13F", "dp_2s")), pc(g("Active_13F", "vis_share"), 1)),
-  sprintf("Uniform shock, MF scale ($\\widehat{\\Delta\\psi} = %+.3f$, SE $%.3f$) & %s & %s & %s \\\\", se0$actmf_dlogit, se0$actmf_se,
+  sprintf("Uniform shock, MF scale ($\\widehat{\\Delta\\psi} = %.3f$, SE $%.3f$) & %s & %s & %s \\\\", se0$actmf_dlogit, se0$actmf_se,
           pc(g("Active_MF", "dp_ky19")), pc(g("Active_MF", "dp_2s")), pc(g("Active_MF", "vis_share"), 1)),
   "\\addlinespace[5pt]",
-  sprintf("\\multicolumn{4}{@{}l}{\\textit{Panel B: Stylized sensitivity grid (ranks 401--600, 2015 Q4--2017 Q4, $N = %d$)}} \\\\[2pt]", nrow(band)),
+  sprintf("\\multicolumn{4}{@{}l}{\\textit{Panel B: Stylised sensitivity grid (ranks 401--600, 2015 Q4--2017 Q4, $N = %d$)}} \\\\[2pt]", nrow(band)),
   unlist(lapply(c("0.10", "0.25", "0.50"), function(v) c(
     sprintf("Pure visibility shock ($%s$ log-odds, zero flow) & %s & %s & %s \\\\", v, pc(g(paste0("Vis_", v), "dp_ky19")),
             pc(g(paste0("Vis_", v), "dp_2s")), pc(g(paste0("Vis_", v), "vis_share"), 1)),
-    sprintf(" & & %s & \\\\[3pt]", ci(paste0("Vis_", v)))))),
+    sprintf(" & & %s & \\\\[3pt]", se_f(paste0("Vis_", v)))))),
   sprintf("Pure $5\\%%$ passive-index buying (zero visibility shift) & %s & %s & %s \\\\", pc(g("Pass_5pct", "dp_ky19")),
           pc(g("Pass_5pct", "dp_2s")), pc(g("Pass_5pct", "vis_share"), 1)),
-  sprintf(" & %s & %s & \\\\[3pt]", ci("Pass5_1S"), ci("Pass5_2S")),
+  sprintf(" & %s & %s & \\\\[3pt]", se_f("Pass5_1S"), se_f("Pass5_2S")),
   sprintf("Combined ($5\\%%$ passive + $0.10$ / $0.25$ / $0.50$ vis.) & %s & %s / %s / %s & %s / %s / %s \\\\",
           pc(g("Comb_0.10", "dp_ky19")), pc(g("Comb_0.10", "dp_2s")), pc(g("Comb_0.25", "dp_2s")), pc(g("Comb_0.50", "dp_2s")),
           pc(g("Comb_0.10", "vis_share"), 1), pc(g("Comb_0.25", "vis_share"), 1), pc(g("Comb_0.50", "vis_share"), 1)))

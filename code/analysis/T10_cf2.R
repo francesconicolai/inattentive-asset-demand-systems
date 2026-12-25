@@ -112,6 +112,7 @@ gap_sr_lr <- cf2[1, E_sr_med - E_lr_med]; t_sr_lr <- gap_sr_lr / sd(kr_E[, 3] - 
 
 # ---- Save -------------------------------------------------------------------------
 cis <- data.table(col = c("KY19", "Stage2", "SR", "LR"),
+                  E_se = apply(kr_E, 2, sd), M_se = apply(kr_M, 2, sd),
                   E_lo = apply(kr_E, 2, q_lo), E_hi = apply(kr_E, 2, q_hi),
                   M_lo = apply(kr_M, 2, q_lo), M_hi = apply(kr_M, 2, q_hi))
 res <- list(pars = pars, hh_b0 = L$hh_b0, hh_src = L$hh_src, own_src = hp$src, clamp = L$clamp,
@@ -128,12 +129,11 @@ f3 <- function(x) sprintf("$%.3f$", x); f2 <- function(x) sprintf("%.2f", x)
 lab <- c("All US stocks", "Q1 Small-cap", "Q2", "Q3 Mid-cap", "Q4", "Q5 Mega-cap")
 rows <- vapply(seq_len(nrow(cf2)), function(i) {
   r <- cf2[i]
-  sprintf("%s ($%.1f\\%%$ inst.) & $%.3f$ ($%s$) & $%.3f$ ($%s$) & $%.3f$ ($%s$) & $%.3f$ ($%s$) \\\\%s",
+  sprintf("%s ($%.1f\\%%$ inst.) & $%.3f\\; /\\; %s$ & $%.3f\\; /\\; %s$ & $%.3f\\; /\\; %s$ & $%.3f\\; /\\; %s$ \\\\%s",
           lab[i], 100 * r$inst_share, r$E_1s_med, f2(r$M_1s_med), r$E_s2_med, f2(r$M_s2_med),
           r$E_sr_med, f2(r$M_sr_med), r$E_lr_med, f2(r$M_lr_med),
-          if (i == 1) sprintf("\n & $[%.3f,\\; %.3f]$ & $[%.3f,\\; %.3f]$ & $[%.3f,\\; %.3f]$ & $[%.3f,\\; %.3f]$ \\\\[3pt]",
-                              cis$E_lo[1], cis$E_hi[1], cis$E_lo[2], cis$E_hi[2], cis$E_lo[3], cis$E_hi[3],
-                              cis$E_lo[4], cis$E_hi[4]) else if (i < nrow(cf2)) "[2pt]" else "")
+          if (i == 1) sprintf("\n & $(%.3f)$ & $(%.3f)$ & $(%.3f)$ & $(%.3f)$ \\\\[3pt]",
+                              cis$E_se[1], cis$E_se[2], cis$E_se[3], cis$E_se[4]) else if (i < nrow(cf2)) "[2pt]" else "")
 }, character(1))
 writeLines(rows, p_exh(sprintf("%s.tex", EX)))
 

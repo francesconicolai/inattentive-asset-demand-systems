@@ -235,14 +235,14 @@ save_exhibit(EX, res, list(res = res, design = list(
   se = "two-way clustered by fund and industry x quarter")))
 
 stars <- function(p) fifelse(p < 0.01, "\\sym{***}", fifelse(p < 0.05, "\\sym{**}", fifelse(p < 0.10, "\\sym{*}", "")))
-f4 <- function(x) sprintf("$%+.4f$", x)
+f4 <- function(x) sprintf("$%.4f$", x)
 tex <- character()
 for (ins in c("FIT", "KY_lagctl")) for (sp_ in SPECS$spec) {
   e <- res[instrument == ins & spec == sp_ & margin == "Ext_N_held"]; n <- res[instrument == ins & spec == sp_ & margin == "Int_dW_cont"]
   tex <- c(tex,
     sprintf("%s, %s & %s & %s & %s%s & %s & %s & %s%s & %.1f \\\\", ins, sp_, f4(e$b_HL), f4(e$b_LH), f4(e$diff), stars(e$p_val),
             f4(n$b_HL), f4(n$b_LH), f4(n$diff), stars(n$p_val), e$min_fs_t),
-    sprintf(" & $(%.4f)$ & $(%.4f)$ & $(%+.2f)$ & $(%.4f)$ & $(%.4f)$ & $(%+.2f)$ & \\\\[2pt]",
+    sprintf(" & $(%.4f)$ & $(%.4f)$ & $(%.2f)$ & $(%.4f)$ & $(%.4f)$ & $(%.2f)$ & \\\\[2pt]",
             e$se_HL, e$se_LH, e$t_diff, n$se_HL, n$se_LH, n$t_diff))
 }
 writeLines(tex, p_exh(paste0(EX, ".tex")))
