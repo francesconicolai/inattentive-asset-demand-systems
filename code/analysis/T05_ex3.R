@@ -6,11 +6,8 @@
 #       target type x destination type, off-diagonal asymmetry, and continuing-
 #       holdings relative growth, fund-specific 5-characteristic Euclidean style
 #       distance (Definition A).
-#   (b) In-text count-level entries per holder and the deleted-type x destination-
-#       type IIA interaction test (Section 4.4).
-#   (c) Appendix B.2 box check: coarse 5x5 size-by-B/M cells (Definition B).
+#   (b) Appendix B.2 box check: coarse 5x5 size-by-B/M cells (Definition B).
 # Ports: code/01c_section44_fund_stylebox_2x2.R (all of it)
-#        code/20_m1_m2_m2minor_diagnostics.R Part B (count-level, IIA test)
 # Inputs: iia.duckdb fea/ev/h, flows2.parquet, IN$mf_fq (fund universe),
 #   IN$stock_q (characteristics). Via code/analysis/_cash_merger_base.R.
 # Outputs: AAD_WORK/results/T05_ex3.rds, out/exhibits/T05_ex3.csv, T05_ex3.tex,
@@ -19,11 +16,7 @@
 #   N_euc, n_holders_euc, n_h_euc1, n_h_euc0, mean_cand_euc1, mean_cand_euc0,
 #   euc_haz_w, euc_haz_unw, euc_cnt (data.tables cell/est/se), euc_int_h, euc_int_w
 #   (coeftables), N_box, n_h_box1, n_h_box0, mean_cand_box1, mean_cand_box0,
-#   box_haz_w, box_int_h
-#   plus new elements: m1_counts (= old out/m1_count_level_table4.csv), iia_test
-#   (est/se/t/p), N_cnt, n_holders_cnt (count-level sample), m1_counts_aligned and
-#   iia_test_aligned (count-level test on the Table 5 classification, see notes),
-#   flow (sample flow), univ_rule.
+#   box_haz_w, box_int_h, nobs, flow, univ_rule.
 # Changes vs old scripts:
 #   * Fund universe: funds must be in IN$mf_fq (active, Sammon-Shim passive screen)
 #     in the year of r0 (old: every fund in iia.fea; no fund sampling either way).
@@ -34,12 +27,6 @@
 #     because the B01 demand_stock_q does not carry it.
 #   * No bootstrap or optimiser (OLS / WLS with two-way clustered SEs).
 # Notes on the old code (kept for comparability, flagged):
-#   * The count-level test quoted in the text (old script 20 Part B) classifies
-#     core/peripheral with an EQUAL-weighted centroid, scores the target against
-#     the full (not leave-target-out) centroid, and does not impose the >= 25
-#     candidate filter, whereas Table 5 uses a value-weighted, leave-target-out
-#     centroid. The old version is ported as m1_counts / iia_test (paper numbers);
-#     m1_counts_aligned / iia_test_aligned repeat it on the Table 5 classification.
 #   * Old 01c box definition counts any held stock with a style25 cell as core in
 #     n_held_box1 (sum(n_s25 >= 1)); ported unchanged.
 # ==============================================================================
@@ -203,53 +190,7 @@ box_int_tab <- if (nrow(dt_bi) > 100L) coeftable(feols(int_diff_box ~ h_box1 + h
                                                          dt_bi, cluster = ~eid + f))[1:2, ] else NULL
 toc("Definitions A and B done")
 
-# ---- 8. Count-level entries and IIA interaction (old script 20 Part B) ----------------------
-# Old design: equal-weighted centroid from all r0 holdings with characteristics, median
-# Euclidean distance of held stocks; target scored against the full centroid.
-run_counts <- function(d) {
-  m_c  <- feols(n_ent_core   ~ h_core_del + h_periph_del + M_j + flow2 + lnh0 + win_d | eid + f, d, cluster = ~eid + f, notes = FALSE)
-  m_p  <- feols(n_ent_periph ~ h_core_del + h_periph_del + M_j + flow2 + lnh0 + win_d | eid + f, d, cluster = ~eid + f, notes = FALSE)
-  m_d  <- feols(ent_diff     ~ h_core_del + h_periph_del + M_j + flow2 + lnh0 + win_d | eid + f, d, cluster = ~eid + f, notes = FALSE)
-  list(tab = data.table(
-    outcome = c("n_ent_core", "n_ent_periph", "diff_core_minus_periph"),
-    after_core_del   = c(cm_b(m_c, "h_core_del"), cm_b(m_p, "h_core_del"), cm_b(m_d, "h_core_del")),
-    se_core_del      = c(cm_se(m_c, "h_core_del"), cm_se(m_p, "h_core_del"), cm_se(m_d, "h_core_del")),
-    after_periph_del = c(cm_b(m_c, "h_periph_del"), cm_b(m_p, "h_periph_del"), cm_b(m_d, "h_periph_del")),
-    se_periph_del    = c(cm_se(m_c, "h_periph_del"), cm_se(m_p, "h_periph_del"), cm_se(m_d, "h_periph_del"))),
-    iia = cm_diff(m_d, "h_core_del", "h_periph_del"))
-}
-h0_e <- merge(h0_dt[, .(f, r0, qtr0, k)], sq[, c("k", "qtr", zc), with = FALSE][, qtr0 := qtr][, qtr := NULL], by = c("k", "qtr0"))
-fc <- h0_e[, .(c_lme = mean(z_lme), c_bm = mean(z_bm), c_op = mean(z_op), c_inv = mean(z_inv), c_beta = mean(z_beta)), by = .(f, r0, qtr0)]
-h0_e <- merge(h0_e, fc, by = c("f", "r0", "qtr0"))
-h0_e[, d5 := sqrt((z_lme - c_lme)^2 + (z_bm - c_bm)^2 + (z_op - c_op)^2 + (z_inv - c_inv)^2 + (z_beta - c_beta)^2)]
-fc <- merge(fc, h0_e[, .(med_d = median(d5)), by = .(f, r0, qtr0)], by = c("f", "r0", "qtr0"))
-rm(h0_e)
-cnt_c <- merge(cnt, fc, by = c("f", "r0", "qtr0"))
-cnt_c <- merge(cnt_c, sq[, .(j = k, qtr0 = qtr, j_lme = z_lme, j_bm = z_bm, j_op = z_op, j_inv = z_inv, j_beta = z_beta)], by = c("j", "qtr0"))
-cnt_c[, M_j := as.integer(sqrt((j_lme - c_lme)^2 + (j_bm - c_bm)^2 + (j_op - c_op)^2 + (j_inv - c_inv)^2 + (j_beta - c_beta)^2) <= med_d)]
-fr_pairs <- unique(cnt_c[, .(f, r0, r1, qtr0, c_lme, c_bm, c_op, c_inv, c_beta, med_d)])
-ent_dt <- merge(fr_pairs[, .(f, r0, r1, qtr0)], h1_dt[, .(f, r1, k)], by = c("f", "r1"), allow.cartesian = TRUE)
-ent_dt <- ent_dt[!h0_dt, on = .(f, r0, k)]
-ent_dt <- merge(ent_dt, sq[, c("k", "qtr", zc), with = FALSE][, qtr0 := qtr][, qtr := NULL], by = c("k", "qtr0"))
-ent_dt <- merge(ent_dt, fr_pairs[, .(f, r0, r1, c_lme, c_bm, c_op, c_inv, c_beta, med_d)], by = c("f", "r0", "r1"))
-ent_dt[, d5 := sqrt((z_lme - c_lme)^2 + (z_bm - c_bm)^2 + (z_op - c_op)^2 + (z_inv - c_inv)^2 + (z_beta - c_beta)^2)]
-ent_agg <- ent_dt[, .(n_ent_core = sum(d5 <= med_d), n_ent_periph = sum(d5 > med_d)), by = .(f, r0, r1)]
-rm(ent_dt)
-cnt_c <- merge(cnt_c, ent_agg, by = c("f", "r0", "r1"), all.x = TRUE)
-cnt_c[is.na(n_ent_core), n_ent_core := 0L][is.na(n_ent_periph), n_ent_periph := 0L]
-cnt_c[, `:=`(h_core_del = holder * M_j, h_periph_del = holder * (1L - M_j), ent_diff = n_ent_core - n_ent_periph)]
-rc <- run_counts(cnt_c)
-print(rc$tab); print(rc$iia)
-
-# Aligned variant: Table 5 sample and classification (value-weighted, leave-target-out)
-# NOTE: as in old 20, entries counted here include stocks entering the h1 set only
-# (target excluded), classified against the fund centroid.
-dta <- copy(dt)[, `:=`(n_ent_core = ent_euc1, n_ent_periph = ent_euc0, M_j = M_j_euc,
-                       h_core_del = h_euc1, h_periph_del = h_euc0, ent_diff = ent_euc1 - ent_euc0)]
-rc_al <- run_counts(dta)
-toc("count-level done")
-
-# ---- 9. Save ----------------------------------------------------------------------------
+# ---- 8. Save ----------------------------------------------------------------------------
 res <- list(
   N_euc = nrow(dt), n_holders_euc = sum(dt$holder), n_h_euc1 = sum(dt$h_euc1), n_h_euc0 = sum(dt$h_euc0),
   mean_cand_euc1 = mean(dt$n_cand_euc1), mean_cand_euc0 = mean(dt$n_cand_euc0),
@@ -258,8 +199,6 @@ res <- list(
   N_box = nrow(dt_b), n_h_box1 = sum(dt_b$h_box1), n_h_box0 = sum(dt_b$h_box0),
   mean_cand_box1 = mean(dt_b$n_cand_box1), mean_cand_box0 = mean(dt_b$n_cand_box0),
   box_haz_w = box_haz_w, box_int_h = box_int_tab,
-  m1_counts = rc$tab, iia_test = rc$iia, N_cnt = nrow(cnt_c), n_holders_cnt = sum(cnt_c$holder),
-  m1_counts_aligned = rc_al$tab, iia_test_aligned = rc_al$iia,
   nobs = c(haz_w = nobs(m_euc_w), int_h = nobs(m_int_euc_h)),
   flow = attr(cnt, "flow"), univ_rule = CM_UNIV_RULE)
 
@@ -289,15 +228,13 @@ writeLines(c(
   sprintf("Fund-deals & $%s$ & $%s$ & $%s$ \\\\", format(nrow(dt), big.mark = "{,}"), format(nrow(dt), big.mark = "{,}"),
           format(nrow(dt), big.mark = "{,}"))), p_exh(paste0(EX, ".tex")))
 
-# ---- 10. Numbers quoted in the paper ------------------------------------------------------
+# ---- 9. Numbers quoted in the paper ------------------------------------------------------
 o44 <- readRDS(file.path(OLD_WORK, "res_section44_stylebox_2x2.rds"))
-oc  <- old_csv("m1_count_level_table4.csv")
 nb <- function(key, value, old, note = "") data.table(key_ = key, value = value, old_value = old, note = note)
 cells <- c("1->1" = "d11", "1->0" = "d10", "0->1" = "d01", "0->0" = "d00", "asym_01_minus_10" = "asym")
 num_cells <- rbindlist(lapply(names(cells), function(cl) rbind(
   nb(paste0("haz_", cells[[cl]]), euc_haz_w[cell == cl, est], o44$euc_haz_w[cell == cl, est], "Table 5 cols 1-2 / intro"),
   nb(paste0("haz_", cells[[cl]], "_se"), euc_haz_w[cell == cl, se], o44$euc_haz_w[cell == cl, se]))))
-ctab <- rc$tab
 nums <- rbindlist(list(
   num_cells,
   nb("int_core_del", it["h_euc1", 1], o44$euc_int_h["h_euc1", 1], "Table 5 col 3; text -0.0007"),
@@ -311,25 +248,6 @@ nums <- rbindlist(list(
   nb("mean_pool_core", mean(dt$n_cand_euc1), o44$mean_cand_euc1, "text 393"),
   nb("mean_pool_periph", mean(dt$n_cand_euc0), o44$mean_cand_euc0, "text 3,384"),
   nb("pool_ratio", mean(dt$n_cand_euc0) / mean(dt$n_cand_euc1), o44$mean_cand_euc0 / o44$mean_cand_euc1, "text 8.6 times"),
-  nb("cnt_N", nrow(cnt_c), 92716, "text N = 92,716 fund-deals; old from paper"),
-  nb("cnt_holders", sum(cnt_c$holder), 17974, "text 17,974 holders; old from paper"),
-  nb("cnt_core_after_periph", ctab[1, after_periph_del], oc[1, after_periph_del], "text +0.179"),
-  nb("cnt_core_after_periph_se", ctab[1, se_periph_del], oc[1, se_periph_del], "text 0.053"),
-  nb("cnt_periph_after_periph", ctab[2, after_periph_del], oc[2, after_periph_del], "text +0.063"),
-  nb("cnt_periph_after_periph_se", ctab[2, se_periph_del], oc[2, se_periph_del], "text 0.070"),
-  nb("cnt_diff_after_periph", ctab[3, after_periph_del], oc[3, after_periph_del], "text +0.115"),
-  nb("cnt_diff_after_periph_se", ctab[3, se_periph_del], oc[3, se_periph_del], "text 0.069"),
-  nb("cnt_core_after_core", ctab[1, after_core_del], oc[1, after_core_del], "text +0.034"),
-  nb("cnt_core_after_core_se", ctab[1, se_core_del], oc[1, se_core_del], "text 0.072"),
-  nb("cnt_periph_after_core", ctab[2, after_core_del], oc[2, after_core_del], "text +0.291"),
-  nb("cnt_periph_after_core_se", ctab[2, se_core_del], oc[2, se_core_del], "text 0.085"),
-  nb("cnt_diff_after_core", ctab[3, after_core_del], oc[3, after_core_del], "text -0.257"),
-  nb("cnt_diff_after_core_se", ctab[3, se_core_del], oc[3, se_core_del], "text 0.084"),
-  nb("iia_interaction", rc$iia[["est"]], oc[3, after_core_del] - oc[3, after_periph_del], "text -0.372"),
-  nb("iia_interaction_se", rc$iia[["se"]], 0.103, "text SE 0.103; old from paper"),
-  nb("iia_interaction_t", rc$iia[["t"]], -3.62, "text t = -3.62; old from paper"),
-  nb("iia_interaction_aligned", rc_al$iia[["est"]], NA, "NEW: same test on Table 5 classification (not in paper)"),
-  nb("iia_interaction_aligned_se", rc_al$iia[["se"]], NA, "NEW"),
   nb("box_share_core_targets_pct", 100 * sum(dt_b$h_box1) / sum(dt_b$holder), 100 * o44$n_h_box1 / (o44$n_h_box1 + o44$n_h_box0), "App. B.2 text 91%"),
   nb("box_n_periph_targets", sum(dt_b$h_box0), o44$n_h_box0, "App. B.2 text 1,678"),
   nb("box_haz_d11", box_haz_w[cell == "1->1", est], o44$box_haz_w[cell == "1->1", est], "App. B.2 text 1.925 bp"),
