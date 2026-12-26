@@ -34,11 +34,11 @@ STAGES <- list(
                "U07_ky19_replication_and_mf", "U08_ky19_twostage_13f_full"),
   build    = c("B01_mf_panels", "B02_13f_panels", "B03_ibes_stock_q", "B04_position_trades",
                "B05_flow_induced_trading", "B06_position_triggers", "B07_russell_rd"),
-  section4 = c("T02_ex1", "T04_ex2", "T05_ex3", "T14_revealed_waking", "T11_core_rob"),
+  section4 = c("T02_ex1", "T04_ex2", "T05_ex3", "T14_revealed_waking", "T16_default_passivity", "T11_core_rob"),
   section5 = c("T06_prop4", "F02_visibility_bias", "T07_oos_hybrid", "S47_exact_cutoff_mf",
                "A_cutoff_checks", "A_trade_tol", "T12_mc", "T08_13f_m4", "T13_params", "S73_trigger_mu"),
   section6 = c("T09_cf1", "T10_cf2", "F03_horizon_mult", "S62_absorption"),
-  appendix = c("T15_sue_symmetry", "S70_sym_fit", "S71_sym_held_unheld", "S72_model_pair_asym", "S75_portfolio_sym", "S76_cutoff_units_sym", "S76_dist_split"),
+  appendix = c("T15_sue_symmetry", "T17_dhj_pairwise", "S70_sym_fit", "S71_sym_held_unheld", "S72_model_pair_asym", "S75_portfolio_sym", "S76_cutoff_units_sym", "S76_dist_split"),
   theory   = "00b_verify_theory_props",
   figures  = "copy_figures")
 

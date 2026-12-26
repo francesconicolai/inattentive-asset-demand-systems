@@ -1,0 +1,9 @@
+ev_type,T_def,subsample,n_kept,exact_zero_share,within2pct_share
+Spinoff,1,All events,13972,0.390781563126253,0.461279702261666
+Spinoff,0,All events,3002,0.268487674883411,0.328780812791472
+Spinoff,1,Off-style: new_k < fund p10 size,2483,0.445831655255739,0.509061619009263
+Spinoff,0,Off-style: new_k < fund p10 size,434,0.350230414746544,0.405529953917051
+StockMerger,1,All events,12267,0.316214233308878,0.394146898182115
+StockMerger,0,All events,8216,0.216407010710808,0.284201557935735
+StockMerger,1,Off-style: new_k < fund p10 size,354,0.370056497175141,0.443502824858757
+StockMerger,0,Off-style: new_k < fund p10 size,284,0.225352112676056,0.306338028169014
